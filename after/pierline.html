@@ -11,9 +11,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"Pierline Physio","address":{"@type":"PostalAddress","streetAddress":"14 Pearse Street","addressLocality":"Dublin 2","addressCountry":"IE"}}</script>
 <!-- Same brand as before: stethoscope + "Pierline Physio" in Inter 700, cyan #0891B2, light cyan #ECFEFF, dark #1A202C, background #F7FAFC. The cyan-to-blue gradient and emoji are removed. -->
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
-:root{--bg:#F7FAFC;--white:#FFFFFF;--cyan:#0891B2;--cyan-d:#0E7490;--cyan-l:#ECFEFF;--dark:#1A202C;--text:#4A5568;--muted:#718096;--line:#E2E8F0;--r:12px;--rb:8px}
+:root{--bg:#F7FAFC;--white:#FFFFFF;--cyan:#0891B2;--cyan-d:#0E7490;--cyan-l:#ECFEFF;--dark:#1A202C;--text:#4A5568;--muted:#718096;--line:#E2E8F0;--r:12px;--rb:8px;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
@@ -22,34 +23,36 @@ h1,h2,h3{color:var(--dark);letter-spacing:-.02em;text-wrap:balance;line-height:1
 .num{font-variant-numeric:tabular-nums}
 header{background:var(--white);border-bottom:1px solid var(--line)}
 nav{height:76px;display:flex;align-items:center;gap:32px}
-.logo{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;color:var(--cyan);text-decoration:none;margin-right:auto}
-nav a.l{color:var(--text);text-decoration:none;font-weight:500;font-size:16px}
-.btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:var(--rb);background:var(--cyan);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:background .15s}
+.logo{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;color:var(--cyan);text-decoration:none;margin-right:auto}
+nav a.l{color:var(--text);text-decoration:none;font-weight:500;font-size:16px;display:inline-flex;align-items:center;min-height:44px}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:var(--rb);background:var(--cyan);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:background 180ms var(--ease),transform 120ms var(--ease)}
+.btn:active,.time:active,.day:active{transform:translateY(1px)}
+.btn.line{background:transparent;color:var(--cyan-d);border:1px solid #A5D8E6}.btn.line:hover{background:var(--cyan-l)}
 .btn:hover{background:var(--cyan-d)}
-.btn.sm{height:42px;padding:0 20px;font-size:15px}
+.btn.sm{height:44px;padding:0 16px;font-size:15px}
 .hero{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center;padding:72px 0 96px}
 .eyebrow{font-size:14px;font-weight:600;color:var(--cyan)}
-.hero h1{font-size:56px;line-height:1.08;font-weight:800;margin:14px 0 22px}
+.hero h1{font-size:56px;line-height:1.08;font-weight:800;margin:16px 0 24px}
 .hero p{font-size:19px;max-width:38ch;margin-bottom:32px}
 .row{display:flex;align-items:center;gap:24px}
 .row span{font-size:15px;color:var(--muted)}
 .photo{position:relative}
 .photo img{width:100%;height:560px;object-fit:cover;border-radius:var(--r);display:block}
-.next{position:absolute;left:-32px;bottom:32px;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;gap:20px;align-items:center;box-shadow:0 8px 24px rgba(26,32,44,.08)}
+.next{position:absolute;left:-32px;bottom:32px;background:var(--white);border:1px solid var(--line);border-radius:24px;padding:16px 16px 16px 24px;display:flex;gap:24px;align-items:center;box-shadow:0 8px 24px rgba(26,32,44,.08)}
 .next small{display:block;font-size:13px;color:var(--muted)}
 .next strong{color:var(--dark);font-size:18px}
 .cond{background:var(--white);padding:96px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cond .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px}
 .cond h2{font-size:40px;font-weight:800;margin:12px 0 16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
-.grid div{padding:18px 0;border-top:1px solid var(--line)}
+.grid div{padding:16px 0;border-top:1px solid var(--line)}
 .grid h3{font-size:17px;margin-bottom:2px}
 .grid p{font-size:15px;color:var(--muted)}
 .visit{padding:96px 0}
 .visit .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
 .visit img{width:100%;height:440px;object-fit:cover;border-radius:var(--r);display:block}
-.visit h2{font-size:40px;font-weight:800;margin:12px 0 28px}
-.steps{display:grid;gap:22px}
+.visit h2{font-size:40px;font-weight:800;margin:12px 0 24px}
+.steps{display:grid;gap:24px}
 .steps>div{display:grid;grid-template-columns:96px 1fr;gap:16px}
 .steps b{font-size:14px;color:var(--cyan);font-weight:600;padding-top:2px}
 .steps h3{font-size:17px;margin-bottom:2px}
@@ -59,7 +62,7 @@ nav a.l{color:var(--text);text-decoration:none;font-weight:500;font-size:16px}
 .prices h2{font-size:40px;font-weight:800;margin-bottom:12px}
 .prices p{margin-bottom:24px}
 table{width:100%;border-collapse:collapse;background:var(--white);border-radius:var(--r);overflow:hidden}
-td{padding:20px 24px;border-bottom:1px solid var(--line)}
+td{padding:16px 24px;border-bottom:1px solid var(--line)}
 tr:last-child td{border-bottom:0}
 td b{color:var(--dark);display:block}
 td small{color:var(--muted);font-size:14px}
@@ -72,74 +75,94 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 .btn.ghost{background:transparent;color:var(--dark);border:1px solid var(--line)}
 .btn.ghost:hover{background:var(--bg)}
 .btn[aria-busy=true]{pointer-events:none;background:var(--cyan-d)}
-.next{box-shadow:none}
-dialog.bk{border:0;border-radius:16px;padding:0;width:min(640px,calc(100% - 32px));max-height:calc(100% - 48px);margin:auto;color:var(--text);background:var(--white)}
+
+dialog.bk{border:0;border-radius:32px;overflow:hidden;padding:0;width:min(640px,calc(100% - 32px));max-height:calc(100% - 48px);margin:auto;color:var(--text);background:var(--white)}
 dialog.bk::backdrop{background:rgba(26,32,44,.55)}
-.bk header{position:sticky;top:0;background:var(--white);border-bottom:1px solid var(--line);padding:20px 28px;display:flex;align-items:center;gap:16px;z-index:1}
+dialog.bk[open]{animation:dlg 220ms var(--ease)}
+dialog.bk[open]::backdrop{animation:fade 200ms var(--ease)}
+dialog.bk.closing{animation:dlgout 160ms var(--ease) forwards}
+dialog.bk.closing::backdrop{animation:fade 160ms var(--ease) reverse forwards}
+@keyframes dlg{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes dlgout{to{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes fade{from{opacity:0}}
+.pane.fwd>*{animation:inR 200ms var(--ease)}
+.pane.back>*{animation:inL 200ms var(--ease)}
+@keyframes inR{from{opacity:0;transform:translateX(16px)}}
+@keyframes inL{from{opacity:0;transform:translateX(-16px)}}
+.alert.shake{animation:shake 150ms linear}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.ok path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw 320ms 120ms var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity 320ms var(--ease),transform 320ms var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.bk header{position:sticky;top:0;background:var(--white);border-bottom:1px solid var(--line);padding:16px 24px;display:flex;align-items:center;gap:16px;z-index:1}
 .bk header h2{font-size:20px;font-weight:700;margin-right:auto}
-.x{all:unset;cursor:pointer;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.x{all:unset;cursor:pointer;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
 .x:hover{background:var(--bg)}.x:focus-visible{outline:2px solid var(--cyan)}
-.prog{display:flex;gap:6px;padding:16px 28px 0;font-size:13px;color:var(--muted);list-style:none}
+.prog{display:flex;gap:8px;padding:16px 24px 0;font-size:13px;color:var(--muted);list-style:none}
 .prog li{flex:1}
-.prog li i{display:block;height:4px;border-radius:2px;background:var(--line);margin-bottom:6px}
-.prog li.on i,.prog li.done i{background:var(--cyan)}
+.prog li i{display:block;height:4px;border-radius:2px;background:var(--line);margin-bottom:8px;overflow:hidden;position:relative}
+.prog li i::after{content:"";position:absolute;inset:0;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform 250ms var(--ease)}
+.prog li.on i::after,.prog li.done i::after{transform:scaleX(1)}
+
 .prog li.on{color:var(--dark);font-weight:600}
-.pane{padding:24px 28px 28px}
-.pane h3{font-size:22px;margin-bottom:6px;outline:0}
-.pane>p.sub{font-size:15px;color:var(--muted);margin-bottom:20px}
-.opts{display:grid;gap:10px;margin-bottom:24px}
-.opt{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 16px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer}
+.pane{padding:24px 24px 24px}
+.pane h3{font-size:22px;margin-bottom:8px;outline:0}
+.pane>p.sub{font-size:15px;color:var(--muted);margin-bottom:16px}
+.opts{display:grid;gap:12px;margin-bottom:24px}
+.opt{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 16px;border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;transition:border-color 180ms var(--ease),background 180ms var(--ease)}
 .opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .opt b{color:var(--dark)}.opt small{color:var(--muted);font-size:14px;grid-column:1}
 .opt em{font-style:normal;font-weight:700;color:var(--dark);grid-row:1/3;grid-column:2;align-self:center;font-size:18px}
-.opt:has(input:checked){border:2px solid var(--cyan);padding:15px 17px;background:var(--cyan-l)}
+.opt:has(input:checked){border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan);background:var(--cyan-l)}
 .opt:has(input:focus-visible){outline:2px solid var(--cyan);outline-offset:2px}
-.days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:20px}
-.day{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 4px;text-align:center;font-size:13px;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px}
+.day{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 4px;transition:border-color 180ms var(--ease),background 180ms var(--ease),transform 120ms var(--ease);text-align:center;font-size:13px;color:var(--muted)}
 .day b{display:block;font-size:17px;color:var(--dark);font-weight:700}
-.day[aria-pressed=true]{border:2px solid var(--cyan);padding:9px 3px;background:var(--cyan-l)}
+.day[aria-pressed=true]{border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan);background:var(--cyan-l)}
 .day:disabled{cursor:not-allowed;opacity:.5}
 .day:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.time{all:unset;box-sizing:border-box;cursor:pointer;height:44px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--dark);font-variant-numeric:tabular-nums}
+.time{all:unset;box-sizing:border-box;cursor:pointer;height:44px;transition:background 180ms var(--ease),border-color 180ms var(--ease),transform 120ms var(--ease);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--dark);font-variant-numeric:tabular-nums}
 .time:hover{border-color:var(--cyan)}
 .time[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#fff}
 .time:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .note{font-size:14px;color:var(--muted);margin-bottom:24px}
-.acts{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:20px}
+.acts{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:16px}
 .acts .tot{font-size:14px;color:var(--muted)}.acts .tot b{display:block;color:var(--dark);font-size:16px}
 .f{margin-bottom:16px}
-.f label{display:block;font-size:14px;font-weight:600;color:var(--dark);margin-bottom:6px}
+.f label{display:block;font-size:14px;font-weight:600;color:var(--dark);margin-bottom:8px}
 .f label span{font-weight:400;color:var(--muted)}
 .f input,.f select{width:100%;height:46px;border:1px solid #CBD5E0;border-radius:8px;padding:0 12px;font:16px Inter,system-ui,sans-serif;color:var(--dark);background:#fff}
 .f input:focus,.f select:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:var(--cyan)}
 .f input[aria-invalid=true]{border-color:#C53030}
 .err{display:block;color:#C53030;font-size:14px;margin-top:4px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.alert{border:1px solid #FEB2B2;background:#FFF5F5;border-radius:10px;padding:14px 16px;margin-bottom:20px;font-size:15px;color:#742A2A}
+.alert{border:1px solid #FEB2B2;background:#FFF5F5;border-radius:24px;padding:16px;margin-bottom:16px;font-size:15px;color:#742A2A}
 .alert b{display:block;color:#742A2A}
-.alts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.alts .time{width:auto;padding:0 14px;background:#fff;height:40px;font-size:14px}
-.recap{background:var(--bg);border-radius:10px;padding:14px 16px;margin-bottom:20px;font-size:15px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.alts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.alts .time{width:auto;padding:0 16px;background:#fff;height:40px;font-size:14px}
+.recap{background:var(--bg);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:15px;display:flex;justify-content:space-between;gap:12px;align-items:center}
 .recap b{color:var(--dark)}
-.linkbtn{all:unset;cursor:pointer;color:var(--cyan-d);font-weight:600;text-decoration:underline;text-underline-offset:3px;border-radius:4px}
+.linkbtn{all:unset;position:relative;cursor:pointer;color:var(--cyan-d);font-weight:600;text-decoration:underline;text-underline-offset:3px;border-radius:4px}
 .linkbtn:focus-visible{outline:2px solid var(--cyan)}
 .ok{width:52px;height:52px;border-radius:50%;background:var(--cyan-l);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-.conf{list-style:none;border:1px solid var(--line);border-radius:12px;margin:20px 0;font-size:15px}
+.conf{list-style:none;border:1px solid var(--line);border-radius:12px;margin:16px 0;font-size:15px}
 .conf li{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-top:1px solid var(--line)}
 .conf li:first-child{border-top:0}.conf li span{color:var(--muted)}.conf li b{color:var(--dark);text-align:right}
-.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;margin-right:10px;animation:spin .7s linear infinite}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;margin-right:12px;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.spin{animation:none}}
-@media (max-width:640px){dialog.bk{width:100%;max-width:100%;max-height:100%;height:100%;border-radius:0}.days{grid-template-columns:repeat(3,1fr)}.times{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.pane,.bk header{padding-left:20px;padding-right:20px}.prog{padding:14px 20px 0}}
-@media (max-width:900px){.wrap{padding:0 20px}.hero,.cond .wrap,.visit .wrap,.prices .wrap{grid-template-columns:1fr;gap:32px}.grid{grid-template-columns:1fr}.hero h1{font-size:38px}nav a.l{display:none}.photo img{height:360px}.next{left:16px;bottom:16px}.cond h2,.visit h2,.prices h2{font-size:30px}td{padding:16px}}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}*,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important}}
+.linkbtn::after{content:"";position:absolute;top:-12px;bottom:-12px;left:-8px;right:-8px}
+@media (max-width:640px){dialog.bk{width:100%;max-width:100%;max-height:100%;height:100%;border-radius:0}.days{grid-template-columns:repeat(3,1fr)}.times{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.pane,.bk header{padding-left:16px;padding-right:16px}.prog{padding:16px 16px 0}}
+@media (max-width:900px){.wrap{padding:0 16px}.hero,.cond .wrap,.visit .wrap,.prices .wrap{grid-template-columns:1fr;gap:32px}.grid{grid-template-columns:1fr}.hero h1{font-size:38px}nav a.l{display:none}.photo img{height:360px}.next{left:16px;bottom:16px}.cond h2,.visit h2,.prices h2{font-size:30px}td{padding:16px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
   <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v5a5 5 0 0010 0V3"/><path d="M10 13v2a5 5 0 0010 0v-1"/><circle cx="20" cy="12" r="2"/></svg>Pierline Physio</a>
   <a class="l" href="#conditions">Conditions</a><a class="l" href="#visit">First visit</a><a class="l" href="#prices">Prices</a>
-  <button class="btn sm" data-book>Book now</button>
+  <button class="btn sm line" data-book>Book now</button>
 </nav></div></header>
 
 <div class="wrap">
@@ -152,7 +175,7 @@ dialog.bk::backdrop{background:rgba(26,32,44,.55)}
   </div>
   <div class="photo">
     <img src="../img/p_hero.jpg" alt="Physiotherapist assessing a patient's shoulder">
-    <div class="next"><div><small>Next free appointment</small><strong id="nextfree">Tue 12, 9:15</strong></div><button class="btn sm" data-book="next" aria-describedby="nextfree">Book</button></div>
+    <div class="next reveal"><div><small>Next free appointment</small><strong id="nextfree">Tue 12, 9:15</strong></div><button class="btn sm line" data-book="next" aria-describedby="nextfree">Book</button></div>
   </div>
 </section>
 </div>
@@ -160,12 +183,12 @@ dialog.bk::backdrop{background:rgba(26,32,44,.55)}
 <section class="cond" id="conditions"><div class="wrap">
   <div><span class="eyebrow">Conditions we treat</span><h2>Where it hurts</h2><p>Not listed? Email us and we will tell you honestly whether physio is the right first step.</p></div>
   <div class="grid">
-    <div><h3>Back and neck pain</h3><p>Desk posture, sciatica, morning stiffness</p></div>
-    <div><h3>Sports injuries</h3><p>Sprains, strains, getting back to training</p></div>
-    <div><h3>Shoulder</h3><p>Pain lifting overhead, frozen shoulder</p></div>
-    <div><h3>Knee and hip</h3><p>Runner's knee, ligament sprains, arthritis</p></div>
-    <div><h3>After surgery</h3><p>Joint replacements, ACL and shoulder repairs</p></div>
-    <div><h3>Ankle and foot</h3><p>Repeat sprains, Achilles and heel pain</p></div>
+    <div class="reveal"><h3>Back and neck pain</h3><p>Desk posture, sciatica, morning stiffness</p></div>
+    <div class="reveal"><h3>Sports injuries</h3><p>Sprains, strains, getting back to training</p></div>
+    <div class="reveal"><h3>Shoulder</h3><p>Pain lifting overhead, frozen shoulder</p></div>
+    <div class="reveal"><h3>Knee and hip</h3><p>Runner's knee, ligament sprains, arthritis</p></div>
+    <div class="reveal"><h3>After surgery</h3><p>Joint replacements, ACL and shoulder repairs</p></div>
+    <div class="reveal"><h3>Ankle and foot</h3><p>Repeat sprains, Achilles and heel pain</p></div>
   </div>
 </div></section>
 
@@ -175,16 +198,16 @@ dialog.bk::backdrop{background:rgba(26,32,44,.55)}
     <span class="eyebrow">Your first visit</span>
     <h2>What happens in the 60 minutes</h2>
     <div class="steps">
-      <div><b class="num">0 - 15 min</b><div><h3>Your history</h3><p>When it started and what makes it worse.</p></div></div>
-      <div><b class="num">15 - 40 min</b><div><h3>Assessment and first treatment</h3><p>Movement and strength tests, then hands-on treatment.</p></div></div>
-      <div><b class="num">40 - 60 min</b><div><h3>Your plan</h3><p>How many sessions to expect, and exercises sent to your phone.</p></div></div>
+      <div><b class="num">0 - 15 min</b><div class="reveal"><h3>Your history</h3><p>When it started and what makes it worse.</p></div></div>
+      <div><b class="num">15 - 40 min</b><div class="reveal"><h3>Assessment and first treatment</h3><p>Movement and strength tests, then hands-on treatment.</p></div></div>
+      <div><b class="num">40 - 60 min</b><div class="reveal"><h3>Your plan</h3><p>How many sessions to expect, and exercises sent to your phone.</p></div></div>
     </div>
   </div>
 </div></section>
 
 <section class="prices" id="prices"><div class="wrap">
   <div><h2>Prices</h2><p>Pay by card after each visit. We email a receipt for your health insurer. Free to cancel up to 24 hours before.</p><button class="btn" data-book>Book now</button></div>
-  <table class="num">
+  <table class="num reveal">
     <tr><td><b>Initial assessment</b><small>Assessment, first treatment and plan</small></td><td class="m">60 min</td><td class="p">€80</td></tr>
     <tr><td><b>Follow-up session</b><small>Treatment and exercise progress</small></td><td class="m">45 min</td><td class="p">€65</td></tr>
     <tr><td><b>Sports massage</b><small>For training load</small></td><td class="m">45 min</td><td class="p">€60</td></tr>
@@ -221,7 +244,7 @@ const $=id=>document.getElementById(id),dlg=$("bk"),pane=$("pane");
 function firstFree(v){for(const d of days()){const s=slots(d,v);if(s.length)return{d,t:s[0]}}return null}
 const nf=firstFree("initial");if(nf)$("nextfree").textContent=short(nf.d)+", "+nf.t;
 function prog(){[...$("prog").children].forEach((li,i)=>{li.className=i+1<st.step?"done":i+1===st.step?"on":"";li.setAttribute("aria-current",i+1===st.step?"step":"false")})}
-function show(step){st.step=step;prog();({1:visit,2:time,3:details,4:done})[step]();const h=pane.querySelector("h3");if(h){h.tabIndex=-1;h.focus()}}
+function show(step){const dir=step>=st.step?"fwd":"back";pane.classList.remove("fwd","back");void pane.offsetWidth;pane.classList.add(dir);st.step=step;prog();({1:visit,2:time,3:details,4:done})[step]();const h=pane.querySelector("h3");if(h){h.tabIndex=-1;h.focus()}}
 function visit(){pane.innerHTML='<h3>What kind of visit?</h3><p class="sub">Not sure? Start with an initial assessment.</p><div class="opts" role="radiogroup" aria-label="Visit type">'+
   Object.entries(VISITS).map(([k,v])=>'<label class="opt"><input type="radio" name="visit" value="'+k+'"'+(st.visit===k?" checked":"")+'><b>'+v.n+'</b><small>'+v.d+' min - '+v.s+'</small><em>€'+v.p+'</em></label>').join("")+
   '</div><div class="acts"><span class="tot">No GP referral needed</span><button class="btn" id="n1">Choose a time</button></div>';
@@ -259,7 +282,7 @@ function details(conflict){const v=VISITS[st.visit];
         details('<div class="alert" role="alert"><b>'+lost+' on '+label(st.day)+' was booked a moment ago.</b>Your details are saved. These are the nearest free times:<div class="alts">'+alts.map(t=>'<button class="time" data-alt="'+t+'">'+short(st.day)+', '+t+'</button>').join("")+(extra?'<button class="time" data-altd="'+key(extra.d)+'" data-alt="'+extra.t+'">'+short(extra.d)+', '+extra.t+'</button>':'')+'</div></div>');
         pane.querySelector(".recap").innerHTML='<span><b>'+VISITS[st.visit].n+'</b><br>Pick a new time above</span>';$("n3").setAttribute("aria-disabled","true");
         pane.querySelectorAll("[data-alt]").forEach(a=>a.onclick=()=>{if(a.dataset.altd)st.day=days().find(d=>key(d)===a.dataset.altd);st.time=a.dataset.alt;details();$("n3").focus()});
-        pane.querySelector(".alert").focus&&pane.querySelector("[data-alt]").focus();return}
+        const al=pane.querySelector(".alert");al.classList.add("shake");pane.querySelector("[data-alt]").focus();return}
       show(4)},1100)};
   pane.querySelector("#n3").addEventListener("click",e=>{if(!st.time){e.preventDefault();pane.querySelector("[data-alt]").focus()}})}
 function keep(){if(!$("fn"))return;st.name=$("fn").value.trim();st.email=$("fe").value.trim();st.phone=$("fp").value.trim();st.area=$("fa").value}
@@ -268,7 +291,7 @@ function done(){const v=VISITS[st.visit],cancel=new Date(st.day.getTime()-864e5)
   pane.innerHTML='<div class="ok" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>You are booked in, '+esc(st.name.split(" ")[0])+'</h3><p class="sub">A confirmation is on its way to '+esc(st.email)+'.</p>'+
   '<ul class="conf"><li><span>Visit</span><b>'+v.n+', '+v.d+' min</b></li><li><span>When</span><b>'+label(st.day)+', '+st.time+'</b></li><li><span>Where</span><b>14 Pearse Street, Dublin 2</b></li><li><span>Price</span><b>€'+v.p+', paid after the visit</b></li><li><span>Free to cancel until</span><b>'+label(cancel)+', '+st.time+'</b></li></ul>'+
   '<div class="acts"><button class="btn ghost" id="ics">Add to calendar</button><button class="btn" id="fin">Done</button></div>';
-  $("fin").onclick=()=>dlg.close();
+  $("fin").onclick=()=>shut();
   $("ics").onclick=()=>{const [h,m]=st.time.split(":").map(Number),d=st.day,p=n=>String(n).padStart(2,"0"),dt=(hh,mm)=>d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+"T"+p(hh)+p(mm)+"00";
     const e=new Date(Date.UTC(2000,0,1,h,m+v.d));
     const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Pierline Physio//EN","BEGIN:VEVENT","UID:"+Date.now()+"@pierline.example","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART;TZID=Europe/Dublin:"+dt(h,m),"DTEND;TZID=Europe/Dublin:"+dt(e.getUTCHours(),e.getUTCMinutes()),"SUMMARY:"+v.n+" - Pierline Physio","LOCATION:14 Pearse Street\\, Dublin 2","END:VEVENT","END:VCALENDAR"].join("\r\n");
@@ -277,8 +300,12 @@ let opener=null;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(!b)return;opener=b;
   if(st.step===4)Object.assign(st,{step:1,time:null,day:null});
   if(b.dataset.book==="next"&&nf){st.visit="initial";st.day=nf.d;st.time=nf.t;dlg.showModal();show(3)}else{dlg.showModal();show(st.time?3:1)}});
-$("close").onclick=()=>dlg.close();
-dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+function shut(){if(!dlg.open||dlg.classList.contains("closing"))return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){dlg.close();return}dlg.classList.add("closing");setTimeout(()=>{dlg.classList.remove("closing");dlg.close()},160)}
+$("close").onclick=shut;
+dlg.addEventListener("cancel",e=>{e.preventDefault();shut()});
+dlg.addEventListener("click",e=>{if(e.target===dlg)shut()});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".reveal").forEach(el=>{const sib=[...el.parentNode.children].filter(c=>c.classList.contains("reveal"));el.style.transitionDelay=(40*Math.max(0,sib.indexOf(el)))+"ms";io.observe(el)});
 dlg.addEventListener("close",()=>{if(opener)opener.focus()});
 })();
 </script>

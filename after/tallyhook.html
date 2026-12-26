@@ -12,6 +12,7 @@
 <!-- Colour system. Same brand as before: bolt + purple-to-pink wordmark, navy #0F0C29, purple #A855F7, pink #EC4899.
      Reframed on a light base: navy is the ink and the product stage, purple is the only action colour
      (#9333EA fill so white text passes contrast), pink marks items that need attention. Gradient on the logo only. -->
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{
@@ -25,7 +26,7 @@
   --ok:#047857;--ok-bg:#ECFDF3;--warn:#B45309;--warn-bg:#FEF3E2;
   /* On navy: lighter purple with navy text (7.2:1) */
   --on-navy:#F5F3FF;--on-navy-2:#A9A6C9;
-  --r:12px;--rb:8px}
+  --r:12px;--rb:8px;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased}
 :focus-visible{outline:2px solid var(--p500);outline-offset:3px}
@@ -35,24 +36,25 @@ h1,h2,h3{color:var(--navy);letter-spacing:-.025em;line-height:1.12;text-wrap:bal
 nav{height:76px;display:flex;align-items:center;gap:32px}
 .logo{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:800;text-decoration:none;margin-right:auto;letter-spacing:-.02em}
 .logo span{background:linear-gradient(90deg,#A855F7,#EC4899);-webkit-background-clip:text;background-clip:text;color:transparent}
-nav a.l{color:var(--text);text-decoration:none;font-size:15px;font-weight:500}
-.btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:var(--rb);background:var(--p600);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:background .15s}
+nav a.l{color:var(--text);text-decoration:none;font-size:15px;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:var(--rb);background:var(--p600);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:background 180ms var(--ease),transform 120ms var(--ease)}
+.btn:active,button.tag:active,.side button:active{transform:translateY(1px)}
 .btn:hover{background:var(--p700)}
-.btn.sm{height:40px;padding:0 18px;font-size:15px}
+.btn.sm{height:44px;padding:0 16px;font-size:15px}
 .btn.quiet{background:var(--white);color:var(--navy);border:1px solid var(--line)}
 .hero{padding:72px 0 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:end}
 .hero h1{font-size:64px;font-weight:800}
-.hero p{font-size:19px;margin-bottom:28px;max-width:40ch}
+.hero p{font-size:19px;margin-bottom:24px;max-width:40ch}
 .row{display:flex;gap:12px}
 .stage{background:var(--navy);padding:56px 0 0;margin-top:24px}
-.app{background:var(--white);border-radius:16px 16px 0 0;overflow:hidden;display:grid;grid-template-columns:240px 1fr;max-width:1104px;margin:0 auto}
-.side{background:var(--tint);border-right:1px solid var(--line);padding:24px 16px;font-size:14px}
+.app{background:var(--white);border-radius:20px 20px 0 0;overflow:hidden;display:grid;grid-template-columns:240px 1fr;max-width:1104px;margin:0 auto}
+.side{background:var(--tint);border-right:1px solid var(--line);padding:12px;font-size:14px}
 .side b{display:block;color:var(--navy);font-size:13px;margin:0 8px 12px}
 .side a{display:flex;justify-content:space-between;padding:8px;border-radius:6px;color:var(--text);text-decoration:none}
 .side a.on{background:var(--white);color:var(--navy);font-weight:600;box-shadow:0 1px 2px rgba(15,12,41,.06)}
 .side a span{color:var(--muted)}
 .side a .p{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-weight:600;font-size:12px}
-.main{padding:28px 32px}
+.main{padding:24px 32px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}
 .top small{display:block;font-size:13px;color:var(--muted)}
 .top strong{font-size:44px;color:var(--navy);letter-spacing:-.02em;line-height:1.1}
@@ -61,9 +63,9 @@ nav a.l{color:var(--text);text-decoration:none;font-size:15px;font-weight:500}
 .top .meta{text-align:right;font-size:14px;line-height:1.9}
 .top .meta b{color:var(--navy)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--line)}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:12px 0;border-bottom:1px solid var(--line)}
 th.c,td.c{text-align:center}th.r,td.r{text-align:right}
-td{padding:13px 0;border-bottom:1px solid var(--line);color:var(--navy)}
+td{padding:12px 0;border-bottom:1px solid var(--line);color:var(--navy)}
 td small{display:block;color:var(--muted);font-size:12px}
 .tag{display:inline-flex;align-items:center;justify-content:center;width:120px;height:24px;border-radius:6px;font-size:12px;font-weight:600;background:var(--tint);color:var(--text)}
 .tag.in{background:var(--ok-bg);color:var(--ok)}
@@ -71,16 +73,16 @@ td small{display:block;color:var(--muted);font-size:12px}
 .how{padding:104px 0 88px}
 .how h2{font-size:40px;font-weight:800;max-width:20ch;margin-bottom:48px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
-.steps div{border-top:2px solid var(--navy);padding-top:20px}
+.steps div{border-top:2px solid var(--navy);padding-top:16px}
 .steps .n{font-size:14px;font-weight:700;color:var(--p700)}
-.steps h3{font-size:20px;margin:6px 0 8px}
+.steps h3{font-size:20px;margin:8px 0 8px}
 .steps p{font-size:16px}
 .pricing{padding:0 0 104px}
 .pricing .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
 .pricing h2{font-size:40px;font-weight:800;margin-bottom:12px}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.plan{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:28px}
-.plan.main{border:2px solid var(--navy)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plan{background:var(--white);border:1px solid var(--line);border-radius:32px;padding:24px}
+.plan.main{border-color:var(--p300);box-shadow:inset 0 0 0 1px var(--p300)}
 .plan h3{font-size:17px}
 .plan .pr{font-size:40px;font-weight:800;color:var(--navy);margin:4px 0 16px;letter-spacing:-.02em}
 .plan .pr span{font-size:15px;font-weight:500;color:var(--muted)}
@@ -91,63 +93,75 @@ td small{display:block;color:var(--muted);font-size:12px}
 .end .btn{background:var(--p400);color:var(--navy)}.end .btn:hover{background:var(--p300)}
 .end .wrap{display:flex;justify-content:space-between;align-items:center;gap:48px}
 .end h2{color:var(--on-navy);font-size:36px;font-weight:800;max-width:22ch}
-.end p{color:var(--on-navy-2);margin-top:10px}
+.end p{color:var(--on-navy-2);margin-top:12px}
 footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.08);color:var(--on-navy-2);font-size:14px;padding:24px 0}
 footer .wrap{display:flex;justify-content:space-between}
 
 .app{position:relative;overflow:clip!important}
 td.r{white-space:nowrap}
-.side button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px;border-radius:6px;color:var(--text);cursor:pointer}
+.side button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:40px;padding:0 12px;border-radius:8px;transition:background 180ms var(--ease);color:var(--text);cursor:pointer}
 .side button:hover{background:rgba(255,255,255,.6)}
 .side button.on{background:var(--white);color:var(--navy);font-weight:600}
 .side button:focus-visible{outline:2px solid var(--p500)}
 .side button span{color:var(--muted)}
 .side .p{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;border-radius:10px;background:var(--warn-bg);color:var(--warn)!important;font-weight:600;font-size:12px}
 .side .p.zero{background:var(--ok-bg);color:var(--ok)!important}
-.qsel{all:unset;display:flex;align-items:center;gap:6px;color:var(--navy);font-size:13px;font-weight:700;margin:0 8px 12px;cursor:pointer;border-radius:4px}
+.qsel{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;padding:0 12px;margin-bottom:8px;color:var(--navy);font-size:13px;font-weight:700;cursor:pointer;border-radius:8px}
+.qsel:hover{background:rgba(255,255,255,.6)}
 .qsel:focus-visible{outline:2px solid var(--p500)}
 .top strong{display:block}
 .rate{font-size:13px;color:var(--muted)}
-.bar i{transition:width .5s ease}
-.sync{all:unset;cursor:pointer;color:var(--p700);font-weight:600;border-radius:4px;display:inline-flex;align-items:center;gap:6px}
+.bar i{transition:width 320ms var(--ease)}
+.sync{all:unset;position:relative;cursor:pointer;color:var(--p700);font-weight:600;border-radius:4px;display:inline-flex;align-items:center;gap:8px}
+.sync::after{content:"";position:absolute;top:-8px;bottom:-8px;left:0;right:0}
 .sync:focus-visible{outline:2px solid var(--p500)}
 .sync[hidden]{display:none}
 .sync[disabled]{color:var(--muted);cursor:default}
 .spin{width:12px;height:12px;border:2px solid var(--p100);border-top-color:var(--p600);border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-button.tag{border:0;cursor:pointer;font-family:inherit;gap:4px}
+button.tag{position:relative;border:0;cursor:pointer;font-family:inherit;gap:4px;transition:background 180ms var(--ease),color 180ms var(--ease),transform 120ms var(--ease)}
+button.tag::after{content:"";position:absolute;top:-8px;bottom:-8px;left:0;right:0}
 button.tag:hover{filter:brightness(.97)}
 button.tag svg{opacity:.6}
 .tag.none{background:var(--p50);color:var(--p700);outline:1px dashed var(--p300);outline-offset:-1px}
-.menu{position:absolute;z-index:5;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:6px;min-width:210px;list-style:none;font-size:14px}
-.menu li{padding:8px 10px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;gap:16px;color:var(--navy)}
+.menu{position:absolute;z-index:5;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:8px;transform-origin:top center;animation:pop 140ms var(--ease);min-width:210px;list-style:none;font-size:14px}
+.menu li{min-height:40px;display:flex;align-items:center;padding:0 12px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:16px;color:var(--navy)}
 .menu li small{color:var(--muted);font-size:12px}
 .menu li[aria-selected=true]{background:var(--p100)}
 .menu li.cur{font-weight:600}
-.rcpt{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--warn);margin-top:2px;border-radius:4px}
+.rcpt{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--warn);margin-top:2px;border-radius:4px}
 .rcpt:focus-within{outline:2px solid var(--p500)}
 .rcpt input{position:absolute;opacity:0;width:1px;height:1px}
 .rcpt.ok{color:var(--ok);cursor:default}
 .prog{display:inline-block;width:80px;height:4px;border-radius:2px;background:var(--tint);overflow:hidden;vertical-align:middle}
 .prog b{display:block;height:100%;width:0;background:var(--p600);transition:width .2s}
 .rcpt-err{display:block;color:#B42318;font-size:12px}
-tr.new td{animation:hl 2.4s ease}
+tr.new td{animation:hl 1.6s var(--ease)}
+tr.flash td{animation:fl 400ms var(--ease)}
+@keyframes fl{0%{background:var(--p50)}100%{background:transparent}}
+#fig.bump{animation:fig 400ms var(--ease)}
+@keyframes fig{40%{color:var(--p600)}}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(-4px)}}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity 320ms var(--ease),transform 320ms var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+@media (pointer:coarse){button.tag::after,.sync::after{top:-12px;bottom:-12px}}
 @keyframes hl{0%,30%{background:var(--p50)}100%{background:transparent}}
-.emptyrow td{padding:36px 0;text-align:center;color:var(--muted);border-bottom:0}
+.emptyrow td{padding:32px 0;text-align:center;color:var(--muted);border-bottom:0}
 .emptyrow b{display:block;color:var(--navy);font-size:15px;margin-bottom:2px}
 .sk{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--tint),#ECEAF4,var(--tint));background-size:200% 100%;animation:sh 1.2s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
-.closed{background:var(--tint);border-radius:10px;padding:14px 16px;font-size:14px;margin-bottom:16px;color:var(--navy)}
-.toast{position:absolute;left:50%;bottom:20px;transform:translate(-50%,12px);opacity:0;background:var(--navy);color:var(--on-navy);font-size:14px;border-radius:10px;padding:12px 16px;display:flex;gap:16px;align-items:center;transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}
+.closed{background:var(--tint);border-radius:12px;padding:16px 16px;font-size:14px;margin-bottom:16px;color:var(--navy)}
+.toast{position:absolute;left:50%;bottom:24px;transform:translate(-50%,12px);opacity:0;background:var(--navy);color:var(--on-navy);font-size:14px;border-radius:12px;padding:12px 16px;display:flex;gap:16px;align-items:center;transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button[hidden]{display:none}
-.toast button{all:unset;cursor:pointer;color:var(--p300);font-weight:600;border-radius:4px}
+.toast button{all:unset;position:relative;cursor:pointer;color:var(--p300);font-weight:600;border-radius:4px;padding:0 4px}
+.toast button::after{content:"";position:absolute;top:-12px;bottom:-12px;left:-8px;right:-8px}
 .toast button:focus-visible{outline:2px solid var(--p300)}
-.hint{font-size:13px;color:var(--on-navy-2);text-align:center;padding:0 0 18px}
+.hint{font-size:13px;color:var(--on-navy-2);text-align:center;padding:0 0 16px}
 .hint b{color:var(--on-navy);font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (prefers-reduced-motion:reduce){.spin,.sk,tr.new td{animation:none}.bar i,.toast{transition:none}}
-@media (max-width:900px){.tag{width:auto;padding:0 8px}.toast{white-space:normal;width:calc(100% - 32px)}.hint{padding:0 20px 14px}.wrap{padding:0 20px}.hero,.pricing .wrap,.plans,.steps{grid-template-columns:1fr;gap:28px}.hero h1{font-size:40px}nav a.l{display:none}.app{grid-template-columns:1fr;margin:0 20px}.side{display:none}.main{padding:20px}.bar{width:100%}.top{flex-direction:column;gap:12px}.top .meta{text-align:left}.end .btn{background:var(--p400);color:var(--navy)}.end .btn:hover{background:var(--p300)}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}*,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important}}
+@media (max-width:900px){.tag{width:104px}.toast{white-space:normal;width:calc(100% - 32px)}.hint{padding:0 16px 16px}.wrap{padding:0 16px}.hero,.pricing .wrap,.plans,.steps{grid-template-columns:1fr;gap:24px}.hero h1{font-size:40px}nav a.l{display:none}.app{grid-template-columns:1fr;margin:0 16px}.side{display:none}.main{padding:16px}.bar{width:100%}.top{flex-direction:column;gap:12px}.top .meta{text-align:left}.end .btn{background:var(--p400);color:var(--navy)}.end .btn:hover{background:var(--p300)}
 .end .wrap{flex-direction:column;align-items:flex-start}.how h2,.pricing h2,.end h2{font-size:30px}}
 </style>
 </head>
@@ -156,9 +170,9 @@ tr.new td{animation:hl 2.4s ease}
 <nav>
   <a class="logo" href="#"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs><path d="M13.5 2L4 13.5h6.5L9.5 22 20 9.5h-6.5z" fill="url(#g)"/></svg><span>Tallyhook</span></a>
   <a class="l" href="#how">How it works</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#">Log in</a>
-  <a class="btn sm" href="#">Start free</a>
+  <a class="btn sm quiet" href="#">Start free</a>
 </nav>
-<section class="hero">
+<section class="hero reveal">
   <h1>Know what to set aside for tax, every quarter.</h1>
   <div>
     <p>Tallyhook reads your business bank account, sorts every payment into an expense category and keeps a running tax figure for the quarter.</p>
@@ -169,7 +183,7 @@ tr.new td{animation:hl 2.4s ease}
 
 <div class="stage">
   <p class="hint">This is the product, live. <b>Re-sort a payment, attach a receipt or sync the bank</b> and watch the tax figure follow.</p>
-  <section class="app" aria-label="Tallyhook demo, quarter view">
+  <section class="app reveal" aria-label="Tallyhook demo, quarter view">
     <div class="side">
       <button class="qsel" id="qsel" aria-label="Switch quarter">Q1 2027 <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <button class="on" data-view="all">Overview</button>
@@ -196,17 +210,17 @@ tr.new td{animation:hl 2.4s ease}
 <section class="how" id="how"><div class="wrap">
   <h2>From a card payment to a number you can put aside</h2>
   <div class="steps">
-    <div><span class="n">01</span><h3>Connect your account</h3><p>Read-only access through Open Banking. Tallyhook can see payments, never move money.</p></div>
-    <div><span class="n">02</span><h3>Payments sort themselves</h3><p>Each morning new payments are filed by merchant. Change one and the rest from that merchant follow.</p></div>
-    <div><span class="n">03</span><h3>Watch the tax figure</h3><p>Income minus allowable expenses, at your tax band, updated every day of the quarter.</p></div>
+    <div class="reveal"><span class="n">01</span><h3>Connect your account</h3><p>Read-only access through Open Banking. Tallyhook can see payments, never move money.</p></div>
+    <div class="reveal"><span class="n">02</span><h3>Payments sort themselves</h3><p>Each morning new payments are filed by merchant. Change one and the rest from that merchant follow.</p></div>
+    <div class="reveal"><span class="n">03</span><h3>Watch the tax figure</h3><p>Income minus allowable expenses, at your tax band, updated every day of the quarter.</p></div>
   </div>
 </div></section>
 
 <section class="pricing" id="pricing"><div class="wrap">
   <div><h2>Pricing</h2><p>Free for one account. Pro adds the tax figure, receipts and exports.</p></div>
   <div class="plans">
-    <div class="plan"><h3>Free</h3><div class="pr num">€0<span> / month</span></div><ul><li>1 bank account</li><li>Automatic categories</li><li class="no">Quarterly tax figure</li><li class="no">Receipts and exports</li></ul><a class="btn quiet" href="#">Start free</a></div>
-    <div class="plan main"><h3>Pro</h3><div class="pr num">€12<span> / month</span></div><ul><li>Up to 5 bank accounts</li><li>Automatic categories</li><li>Quarterly tax figure</li><li>Receipts and exports</li></ul><a class="btn" href="#">Try Pro for 30 days</a></div>
+    <div class="plan reveal"><h3>Free</h3><div class="pr num">€0<span> / month</span></div><ul><li>1 bank account</li><li>Automatic categories</li><li class="no">Quarterly tax figure</li><li class="no">Receipts and exports</li></ul><a class="btn quiet" href="#">Start free</a></div>
+    <div class="plan main reveal"><h3>Pro</h3><div class="pr num">€12<span> / month</span></div><ul><li>Up to 5 bank accounts</li><li>Automatic categories</li><li>Quarterly tax figure</li><li>Receipts and exports</li></ul><a class="btn" href="#">Try Pro for 30 days</a></div>
   </div>
 </div></section>
 
@@ -229,9 +243,10 @@ const fmt=v=>"€"+Math.round(v).toLocaleString("en-IE");
 const money=v=>(v<0?"−":"+")+"€"+Math.abs(v).toLocaleString("en-IE",{minimumFractionDigits:2});
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function totals(){let inc=BASE_INC,exp=BASE_EXP;for(const r of rows){const t=r.a+(r.grp?r.grp.reduce((x,y)=>x+y,0):0);if(r.c==="income")inc+=t;else if(CATS[r.c].ok)exp-=t}return{inc,exp,fig:Math.max(0,(inc-exp)*RATE)}}
-function tween(el,key,to){const from=shown[key];shown[key]=to;if(reduce||from===to){el.textContent=fmt(to);return}const t0=performance.now();
-  (function f(t){const k=Math.min(1,(t-t0)/550),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}
+function tween(el,key,to){const from=shown[key];shown[key]=to;if(key==='fig'&&Math.round(from)!==Math.round(to)&&from){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}if(reduce||from===to){el.textContent=fmt(to);return}const t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/380),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}
 const needs=()=>rows.filter(r=>r.c==="none").reduce((n,r)=>n+1+(r.grp?r.grp.length:0),0);
+let flashId=null;
 function render(newId){
   if(q!=="Q1")return;
   const T=totals();tween($("fig"),"fig",T.fig);tween($("inc"),"inc",T.inc);tween($("exp"),"exp",T.exp);
@@ -245,7 +260,7 @@ function render(newId){
     if(r.rc===true)sub+='<span class="rcpt ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Receipt matched</span>';
     if(r.err)sub+='<span class="rcpt-err">'+r.err+'</span>';
     const tag=r.c==="income"?'<span class="tag in">Income</span>':'<button class="tag '+(C.cls||"")+'" data-cat="'+r.id+'" aria-haspopup="listbox" aria-expanded="false" aria-label="Category for '+r.m+': '+C.n+'. Change">'+C.n+' <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>';
-    return '<tr'+(r.id===newId?' class="new"':'')+'><td>'+r.m+sub+'</td><td class="c">'+tag+'</td><td class="r">'+money(r.a)+'</td></tr>'}).join("")
+    return '<tr'+(r.id===newId?' class="new"':r.id===flashId?' class="flash"':'')+'><td>'+r.m+sub+'</td><td class="c">'+tag+'</td><td class="r">'+money(r.a)+'</td></tr>'}).join("")
    :'<tr class="emptyrow"><td colspan="3"><b>All caught up</b>Nothing needs you this quarter.</td></tr>';
   document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view===view&&(view==="review"?b.textContent.startsWith("Needs"):b.textContent.startsWith("Overview"))));
 }
@@ -263,7 +278,7 @@ function openMenu(btn){closeMenu();const r=rows.find(x=>x.id==btn.dataset.cat);
   menu.onmousemove=e=>{const li=e.target.closest("li");if(li)hi(PICK.indexOf(li.dataset.k))};
   menu.onclick=e=>{const li=e.target.closest("li");if(li)choose(r,li.dataset.k)};
 }
-function choose(r,k){const prev=r.c;closeMenu();if(prev===k)return;r.c=k;last={r,prev};render();
+function choose(r,k){const prev=r.c;closeMenu();if(prev===k)return;r.c=k;last={r,prev};flashId=r.id;render();flashId=null;
   const n=1+(r.grp?r.grp.length:0);toast((n>1?n+" "+r.m+" payments":r.m)+" moved to "+CATS[k].n+". Future ones will follow.",true);
   const b=document.querySelector('[data-cat="'+r.id+'"]');if(b)b.focus();else $("main").focus({preventScroll:true})}
 let tt;function toast(m,undo){$("toastmsg").textContent=m;$("undo").hidden=!undo;$("toast").classList.add("show");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("show"),6000)}
@@ -287,6 +302,8 @@ $("qsel").onclick=()=>{q=q==="Q1"?"Q4":"Q1";$("qsel").firstChild.textContent=(q=
       $("rows").innerHTML=[["Client payment - Morrow Studio","18 Dec",2400],["Adobe","15 Dec",-24.59],["Client payment - Tessel","2 Dec",1800]].map(x=>'<tr><td>'+x[0]+'<small>'+x[1]+'</small></td><td class="c"><span class="tag '+(x[2]>0?"in":"")+'">'+(x[2]>0?"Income":"Software")+'</span></td><td class="r">'+money(x[2])+'</td></tr>').join("")}
     else{$("figlabel").textContent="Set aside for tax this quarter";$("pot").textContent="€2,320 already moved to your tax pot";$("closed").innerHTML="";shown.fig=0;render()}},650)};
 render();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".reveal").forEach(el=>{const sib=[...el.parentNode.children].filter(c=>c.classList.contains("reveal"));el.style.transitionDelay=(60*sib.indexOf(el))+"ms";io.observe(el)});
 })();
 </script>
 </body>
