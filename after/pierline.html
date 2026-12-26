@@ -211,7 +211,7 @@ dialog.bk.closing::backdrop{animation:fade 160ms var(--ease) reverse forwards}
 
 /* cut-outs at exaggerated scale, no boxes (Odoo culture deck approach) */
 html{overflow-x:hidden}body{overflow-x:clip}
-.stage canvas{-webkit-mask-image:radial-gradient(120% 100% at 45% 50%,#000 62%,transparent 98%);mask-image:radial-gradient(120% 100% at 45% 50%,#000 62%,transparent 98%)}
+.stage canvas{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent),linear-gradient(to right,transparent,#000 12%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent),linear-gradient(to right,transparent,#000 12%,#000 86%,transparent);mask-composite:intersect}
 .hero{position:relative;z-index:2;padding-bottom:0;align-items:end}
 .hero>div:first-child{padding-bottom:120px}
 .photo{align-self:end;margin-right:calc((100vw - 1200px)/-2 - 48px);margin-bottom:0;line-height:0}
@@ -446,7 +446,7 @@ if(!gl){document.documentElement.classList.add('no3d')}else{
   const host=$('scan3d');
   const start=()=>import('./js/body-scan.js').then(({mountScan})=>mountScan(host,{data:'./data/'})).then(api=>{scan=api;
     const bs=[...hots.children];
-    api.onFrame=()=>{bs.forEach(b=>{const a=api.anchors[b.dataset.area];if(!a)return;b.style.transform='translate('+a.x.toFixed(1)+'px,'+a.y.toFixed(1)+'px)';if(b.style.opacity==='0')b.style.opacity=''})};
+    api.onFrame=()=>{const W=host.clientWidth,H=host.clientHeight;bs.forEach(b=>{const a=api.anchors[b.dataset.area];if(!a)return;const inside=a.on&&a.x>W*.1&&a.x<W*.88&&a.y>H*.12&&a.y<H*.88;b.style.transform='translate('+a.x.toFixed(1)+'px,'+a.y.toFixed(1)+'px)';b.style.visibility=inside?'visible':'hidden';if(b.style.opacity==='0')b.style.opacity=''})};
     if(cur)api.select(cur)}).catch(()=>document.documentElement.classList.add('no3d'));
   const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();start()}},{rootMargin:'400px'});io.observe(host)}
 </script>

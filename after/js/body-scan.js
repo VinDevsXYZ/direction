@@ -11,17 +11,23 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const RIGHT = -1;   // patient's right is -x
 
-export const AREAS = {
-  back:     { center: V(-0.024, 1.035, -0.052), paths: [6], hot: V(-0.03, 1.04, -0.1),  local: 0.0,  ring: 0.24, view: { t: V(-0.03, 0.66, 0),     d: 2.6, ry: Math.PI + 0.32 } },
-  neck:     { center: V(-0.014, 1.48, -0.035), paths: [1], hot: V(-0.035, 1.49, -0.06), local: 0.0,  ring: 0.11, view: { t: V(-0.11, 1.22, 0),   d: 1.35, ry: Math.PI - 0.55 } },
-  shoulder: { center: V(-0.17, 1.4, -0.022),   paths: [],  hot: V(-0.2, 1.405, 0.0),    local: 0.065, ring: 0.1, view: { t: V(-0.16, 1.34, 0),   d: 0.78, ry: 0.85 } },
-  knee:     { center: V(-0.1, 0.505, 0.03),    paths: [],  hot: V(-0.1, 0.512, 0.058),  local: 0.06, ring: 0.085, view: { t: V(-0.1, 0.5, 0),     d: 0.78, ry: 0.42 } },
-  ankle:    { center: V(-0.1, 0.12, -0.032),   paths: [],  hot: V(-0.1, 0.11, -0.045),  local: 0.05, ring: 0.065, view: { t: V(-0.1, 0.16, -0.02), d: 0.72, ry: Math.PI - 0.5 } },
-};
+export let AREAS = {};
+function makeAreas(meta) {
+  const vt = Object.fromEntries(meta.vert.map(v => [v.name, v])), R = meta.L.R, A = a => V(a[0], a[1], a[2]);
+  const rootAt = (n) => { const v = vt[n]; const w = 0.022 * Math.max(0.6, v.s); return V(-w * 1.1, v.y - 0.01, v.canal + 0.008); };
+  const l5 = rootAt('L5'), c6 = rootAt('C6');
+  AREAS = {
+    back:     { center: l5, paths: [6], hot: V(-0.03, vt.L4.y, vt.L4.z - 0.1), local: 0, ring: 0.24, view: { t: V(-0.03, 0.66, 0), d: 2.6, ry: Math.PI + 0.32 } },
+    neck:     { center: c6, paths: [1], hot: V(-0.035, vt.C6.y, vt.C6.z - 0.07), local: 0, ring: 0.11, view: { t: V(-0.11, 1.24, 0), d: 1.4, ry: Math.PI - 0.55 } },
+    shoulder: { center: A(R.hum_head).add(V(-0.005, 0.005, 0.012)), paths: [], hot: A(R.hum_head).add(V(-0.03, 0.01, 0.02)), local: 0.065, ring: 0.1, view: { t: A(R.hum_head).add(V(0.02, -0.06, 0)), d: 0.8, ry: 0.85 } },
+    knee:     { center: A(R.patella).add(V(0, 0, -0.01)), paths: [], hot: A(R.patella).add(V(0, 0.005, 0.03)), local: 0.06, ring: 0.085, view: { t: A(R.patella), d: 0.8, ry: 0.42 } },
+    ankle:    { center: A(R.heel).add(V(0, 0.07, 0.012)), paths: [], hot: A(R.heel).add(V(0, 0.07, -0.005)), local: 0.05, ring: 0.065, view: { t: A(R.heel).add(V(0, 0.1, 0.03)), d: 0.75, ry: Math.PI - 0.5 } },
+  };
+}
 const IDLE = { t: V(0, 0.9, 0), d: 3.8, ry: 0.38 };
 
-async function loadMeshes(base) {
-  const [buf, meta] = await Promise.all([fetch(base + 'body.bin').then(r => r.arrayBuffer()), fetch(base + 'body.json').then(r => r.json())]);
+async function loadMeshes(base, file = 'body') {
+  const [buf, meta] = await Promise.all([fetch(base + file + '.bin').then(r => r.arrayBuffer()), fetch(base + file + '.json').then(r => r.json())]);
   const hl = new DataView(buf).getUint32(0, true);
   const head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl)));
   const start = 4 + hl, out = {};
@@ -29,7 +35,7 @@ async function loadMeshes(base) {
     const q = new Uint16Array(buf, start + h.off, h.nv * 3);
     const pos = new Float32Array(h.nv * 3);
     for (let i = 0; i < h.nv * 3; i++) { const a = i % 3; pos[i] = h.min[a] + (q[i] / 65535) * (h.max[a] - h.min[a]); }
-    const io = start + h.off + h.nv * 6;
+    const io = start + (h.io !== undefined ? h.io : h.off + h.nv * 6);
     const idx = h.idx32 ? new Uint32Array(buf, io, h.ni) : new Uint16Array(buf, io, h.ni);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -46,50 +52,57 @@ function rng(seed) { let s = seed >>> 0; return () => ((s = Math.imul(s ^ (s >>>
 
 function nervePaths(meta) {
   const vt = Object.fromEntries(meta.vert.map(v => [v.name, v]));
-  const P = [];   // {pts:[Vector3], r0, r1, id, t0}
-  const add = (pts, r0, r1, id, t0 = 0) => { const p = { pts: pts.map(a => a.isVector3 ? a : V(...a)), r0, r1, id, t0 }; P.push(p); return p; };
-  // spinal cord, brain stem to conus, then cauda equina
-  const cord = [[0, 1.6, -0.02], ...meta.vert.slice().reverse().filter(v => v.y > 1.16).map(v => [0, v.y, v.canal])];
+  const P = [];
+  const A = a => a.isVector3 ? a.clone() : V(a[0], a[1], a[2]);
+  const add = (pts, r0, r1, id, t0 = 0) => { const p = { pts: pts.map(A), r0, r1, id, t0 }; P.push(p); return p; };
+  const lerp = (a, b, t) => A(a).lerp(A(b), t);
+  const off = (a, x, y, z) => A(a).add(V(x, y, z));
+  // spinal cord: brain stem through every canal to the conus, then the cauda
+  const vs = meta.vert;
+  const cord = [V(0, vs[0].y + 0.03, vs[0].canal), ...vs.filter(v => v.name[0] !== 'L' || v.name === 'L1').map(v => V(v.x || 0, v.y, v.canal))];
   add(cord, 0.0052, 0.0042, 0);
-  const root = (name, s) => { const v = vt[name]; return [V(0, v.y, v.canal), V(s * 0.016 * v.s, v.y - 0.004, v.canal + 0.004), V(s * 0.034, v.y - 0.012, v.canal + 0.012)]; };
-  for (const s of [1, -1]) {
-    const arm = s === RIGHT ? 1 : 2, leg = s === RIGHT ? 6 : 7, fem = s === RIGHT ? 4 : 5;
-    const X = (x, y, z) => V(s * x, y, z);
-    // brachial plexus
-    const trunk = X(0.075, 1.425, -0.002), ax = X(0.172, 1.352, -0.006);
-    for (const n of ['C5', 'C6', 'C7', 'C8', 'T1']) {
-      const v = vt[n] || vt['C7'];
-      const r = root(n === 'C8' ? 'C7' : n, s); if (n === 'C8') r.forEach(p => p.y -= 0.008);
-      add([...r, X(0.06, (v.y + 1.425) / 2, 0), trunk], 0.0026, 0.0028, arm);
-    }
-    add([trunk, X(0.12, 1.418, 0.004), ax], 0.0032, 0.003, arm, 0.06);
-    const median = add([ax, X(0.212, 1.25, 0.004), X(0.25, 1.118, 0.012), X(0.29, 1.0, 0.012), X(0.324, 0.87, 0.014), X(0.343, 0.81, 0.01)], 0.0028, 0.0018, arm, 0.17);
-    const ulnar = add([ax, X(0.226, 1.2, -0.018), X(0.245, 1.11, -0.03), X(0.285, 0.99, -0.02), X(0.318, 0.875, -0.012), X(0.345, 0.8, -0.018)], 0.0024, 0.0016, arm, 0.17);
-    add([ax, X(0.2, 1.27, -0.035), X(0.25, 1.17, -0.03), X(0.275, 1.1, -0.004), X(0.3, 0.97, 0.016), X(0.332, 0.86, 0.026), X(0.34, 0.8, 0.036)], 0.0024, 0.0015, arm, 0.17);
-    for (const [dz, ln] of [[0.03, 0.05], [0.012, 0.06], [-0.006, 0.062], [-0.024, 0.055]]) add([X(0.343, 0.805, dz * 0.4), X(0.35, 0.765, dz), X(0.358, 0.77 - ln, dz * 1.08)], 0.0014, 0.0008, arm, 0.7);
-    add([X(0.34, 0.81, 0.02), X(0.336, 0.77, 0.042), X(0.338, 0.745, 0.054)], 0.0013, 0.0008, arm, 0.7);
+  const cauda = vs.filter(v => v.name[0] === 'L').map(v => V(v.x || 0, v.y, v.canal));
+  add([cord[cord.length - 1], ...cauda, A(meta.L.sacrum_top).add(V(0, 0, -0.01))], 0.0036, 0.003, 0);
+  const root = (name, s) => { const v = vt[name]; const w = 0.022 * Math.max(0.6, v.s); return [V(v.x || 0, v.y, v.canal), V(s * w * 0.6, v.y - 0.004, v.canal + 0.003), V(s * w * 1.15, v.y - 0.012, v.canal + 0.01)]; };
+  for (const [k, s] of [['R', -1], ['L', 1]]) {
+    const B = meta.L[k], arm = s === RIGHT ? 1 : 2, leg = s === RIGHT ? 6 : 7, fem = s === RIGHT ? 4 : 5;
+    const inX = (a, d) => off(a, -s * d, 0, 0);   // toward the midline
+    // brachial plexus: C5 to T1 roots gather behind the clavicle, pass the axilla and split
+    const trunk = off(lerp(B.cla_med, B.hum_head, 0.35), 0, -0.012, -0.012);
+    const ax = off(inX(B.hum_head, 0.03), 0, -0.07, 0.0);
+    for (const n of ['C5', 'C6', 'C7', 'T1']) { if (!vt[n]) continue; const r = root(n, s); add([...r, lerp(r[2], trunk, 0.5), trunk], 0.0026, 0.0028, arm); }
+    add([trunk, lerp(trunk, ax, 0.5).add(V(0, 0, 0.006)), ax], 0.0032, 0.003, arm, 0.06);
+    const wrist = off(lerp(B.rad_bot, B.uln_bot, 0.5), 0, 0.012, 0.012);
+    const palm = B.fingers.length ? lerp(wrist, B.fingers[2].base, 0.55) : wrist;
+    add([ax, off(inX(B.hum_mid, 0.012), 0, 0, 0.012), off(lerp(B.epi_med, B.epi_lat, 0.4), 0, 0.01, 0.018), off(lerp(lerp(B.rad_top, B.uln_top, 0.5), wrist, 0.5), 0, 0, 0.012), wrist, palm], 0.0028, 0.0018, arm, 0.17);
+    add([ax, off(inX(B.hum_mid, 0.02), 0, 0, -0.012), off(B.epi_med, 0, 0, -0.012), off(lerp(B.uln_top, B.uln_bot, 0.5), 0, 0, 0.004), off(B.uln_bot, 0, -0.005, 0.006)], 0.0024, 0.0016, arm, 0.17);
+    add([ax, off(B.hum_back, 0, 0, -0.008), off(B.epi_lat, 0, 0.02, 0.01), off(lerp(B.rad_top, B.rad_bot, 0.5), 0, 0, 0.01), off(B.rad_bot, 0, 0.01, 0.012)], 0.0024, 0.0015, arm, 0.17);
+    B.fingers.forEach((f, i) => add([i < 3 ? palm : off(B.uln_bot, 0, -0.02, 0.006), f.base, lerp(f.base, f.tip, 0.6), f.tip], 0.0013, 0.0007, arm, 0.7));
     // intercostal nerves under each rib
     for (const rb of meta.ribs.filter(r => r.side === s)) {
-      const n = +rb.level.slice(1); if (n < 2) continue;
+      if (+rb.level.slice(1) < 2 || !vt[rb.level]) continue;
       const v = vt[rb.level];
-      const pts = [V(0, v.y, v.canal), ...rb.pts.filter((_, i) => i % 2 === 0).map(p => V(p[0], p[1] - 0.007, p[2]))];
-      add(pts, 0.0016, 0.0009, 3);
+      add([V(v.x || 0, v.y, v.canal), ...rb.pts.filter((_, i) => i % 2 === 0).map(p => V(p[0], p[1] - 0.007, p[2]))], 0.0016, 0.0009, 3);
     }
-    // lumbar plexus and femoral nerve
-    const lp = X(0.05, 1.02, -0.004);
+    // lumbar plexus and femoral nerve down the front of the thigh, saphenous down the inside of the shin
+    const lp = V(s * 0.05, vt.L3.y, vt.L3.z);
     for (const n of ['L1', 'L2', 'L3', 'L4']) add([...root(n, s), lp], 0.0022, 0.0026, fem);
-    add([lp, X(0.068, 0.96, 0.03), X(0.085, 0.9, 0.065), X(0.092, 0.8, 0.062), X(0.096, 0.66, 0.046), X(0.098, 0.58, 0.04)], 0.003, 0.0018, fem, 0.05);
-    add([X(0.092, 0.8, 0.062), X(0.08, 0.66, 0.02), X(0.076, 0.52, 0.0), X(0.082, 0.32, 0.004), X(0.086, 0.1, 0.014), X(0.09, 0.035, 0.06)], 0.0016, 0.0011, fem, 0.2);
-    // sciatic nerve: L4 to S3 roots, down the back of the thigh, splitting above the knee
-    const sj = X(0.058, 0.95, -0.07);
-    for (const n of ['L4', 'L5']) add([...root(n, s), X(0.045, 0.99, -0.045), sj], 0.0026, 0.0032, leg);
-    for (const [yy, zz] of [[0.975, -0.08], [0.955, -0.088], [0.935, -0.094]]) add([V(0, yy, zz + 0.01), X(0.022, yy, zz), sj], 0.0024, 0.003, leg, 0.02);
-    const split = X(0.1, 0.545, -0.032);
-    add([sj, X(0.078, 0.915, -0.076), X(0.095, 0.85, -0.07), X(0.1, 0.72, -0.048), X(0.1, 0.62, -0.038), split], 0.0046, 0.0038, leg, 0.06);
-    add([split, X(0.1, 0.48, -0.036), X(0.1, 0.32, -0.04), X(0.095, 0.16, -0.03), X(0.084, 0.078, -0.013), X(0.09, 0.03, 0.04), X(0.088, 0.016, 0.1), X(0.09, 0.012, 0.14)], 0.0032, 0.0014, leg, 0.5);
-    add([X(0.09, 0.03, 0.04), X(0.112, 0.022, 0.07), X(0.118, 0.013, 0.12)], 0.0014, 0.0009, leg, 0.95);
-    add([split, X(0.118, 0.51, -0.028), X(0.136, 0.455, -0.008), X(0.122, 0.36, 0.018), X(0.114, 0.2, 0.022), X(0.108, 0.07, 0.026), X(0.104, 0.04, 0.08), X(0.1, 0.022, 0.13)], 0.0026, 0.0012, leg, 0.5);
-    for (let i = 0; i < 4; i++) add([X(0.104, 0.042, 0.07), X(0.092 + i * 0.01, 0.025, 0.11), X(0.088 + i * 0.012, 0.016, 0.14 - i * 0.008)], 0.0009, 0.0006, leg, 1.0);
+    const ing = off(B.fem_head, 0, 0.03, 0.06);
+    add([lp, lerp(lp, ing, 0.5).add(V(0, 0, 0.02)), ing, off(lerp(B.fem_head, B.fem_bot, 0.3), 0, 0, 0.06), off(lerp(B.fem_head, B.fem_bot, 0.6), 0, 0, 0.05)], 0.003, 0.0018, fem, 0.05);
+    add([off(lerp(B.fem_head, B.fem_bot, 0.3), 0, 0, 0.06), inX(off(B.fem_bot, 0, 0.02, 0.0), 0.035), inX(lerp(B.tib_top, B.tib_bot, 0.5), 0.028), inX(off(B.tib_bot, 0, 0.01, 0.012), 0.02), inX(off(B.toes[0].base, 0, 0.01, 0), 0.01)], 0.0016, 0.0011, fem, 0.2);
+    // sciatic nerve: L4 to S3 roots, through the sciatic notch, down the back of the thigh
+    const sacZ = meta.L.sacrum_back[2];
+    const sj = V(s * 0.055, (meta.L.sacrum_top[1] + meta.L.sacrum_bot[1]) / 2, sacZ + 0.01);
+    for (const n of ['L4', 'L5']) add([...root(n, s), V(s * 0.045, vt[n].y - 0.04, vt[n].canal - 0.01), sj], 0.0026, 0.0032, leg);
+    for (const t of [0.2, 0.45, 0.7]) { const p = lerp(meta.L.sacrum_top, meta.L.sacrum_bot, t); add([V(0, p[1] ?? p.y, sacZ + 0.02), V(s * 0.022, p.y, sacZ + 0.01), sj], 0.0024, 0.003, leg, 0.02); }
+    const notch = V(B.fem_head[0] * 0.85, B.fem_head[1] + 0.03, sacZ + 0.02);
+    const split = off(lerp(B.fem_head, B.fem_bot, 0.82), 0, 0, -0.045);
+    add([sj, notch, off(lerp(B.fem_head, B.fem_bot, 0.15), 0, 0, -0.06), off(lerp(B.fem_head, B.fem_bot, 0.5), 0, 0, -0.05), split], 0.0046, 0.0038, leg, 0.06);
+    const popl = off(lerp(B.fem_bot, B.tib_top, 0.5), 0, 0, -0.04);
+    const tib = [split, popl, off(lerp(B.tib_top, B.tib_bot, 0.45), 0, 0, -0.045), off(lerp(B.tib_top, B.tib_bot, 0.85), 0, 0, -0.03), inX(off(B.tib_bot, 0, -0.01, -0.02), 0.012), lerp(B.heel, B.toes[0].base, 0.45)];
+    add(tib, 0.0032, 0.0014, leg, 0.5);
+    B.toes.forEach((t, i) => add([lerp(B.heel, B.toes[0].base, 0.45), off(t.base, 0, -0.006, 0), off(t.tip, 0, -0.006, 0)], i ? 0.001 : 0.0013, 0.0006, leg, 0.95));
+    add([split, off(B.fib_top, s * 0.012, 0, -0.01), off(lerp(B.fib_top, B.fib_bot, 0.15), s * 0.004, 0, 0.018), off(lerp(B.tib_top, B.tib_bot, 0.6), s * 0.012, 0, 0.03), off(B.tib_bot, s * 0.01, 0.0, 0.035), off(lerp(B.toes[1].base, B.toes[1].tip, 0.5), 0, 0.01, 0)], 0.0026, 0.0012, leg, 0.5);
   }
   // fine branches grown off every main path (detail, deterministic)
   const R = rng(91), twigs = [];
@@ -170,17 +183,17 @@ const GLASS_FS = `
 uniform float uScan,uPain,uRelief,uTime; uniform vec3 uCenter;
 varying vec3 vW; varying vec3 vN; varying vec3 vV;
 void main(){
-  float fr=pow(1.-abs(dot(normalize(vN),normalize(vV))),2.6);
+  float fr=pow(1.-abs(dot(normalize(vN),normalize(vV))),3.2);
   float iso=smoothstep(.46,.5,abs(fract(vW.y*55.)-.5))*.5;
   float band=exp(-pow((vW.y-uScan)*90.,2.));
   float near=smoothstep(.13,.0,distance(vW,uCenter));
   float heat=uPain*(1.-uRelief)*near, calm=uPain*uRelief*near;
-  vec3 c=vec3(.45,.8,1.)*(fr*.42+.008+iso*fr*.25)+vec3(.35,.95,1.)*band*.5+vec3(1.,.28,.16)*heat*.35+vec3(.3,.9,1.)*calm*.15;
+  vec3 c=vec3(.45,.8,1.)*(fr*.24+.004+iso*fr*.18)+vec3(.35,.95,1.)*band*.22+vec3(1.,.28,.16)*heat*.35+vec3(.3,.9,1.)*calm*.15;
   float a=1.;
   gl_FragColor=vec4(c,a);
 }`;
 
-export async function mountScan(host, { data = '../data/' } = {}) {
+export async function mountScan(host, { data = '../data/', file = 'body' } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coarse = matchMedia('(pointer: coarse)').matches;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -196,22 +209,15 @@ export async function mountScan(host, { data = '../data/' } = {}) {
   scene.environment = env;
   const camera = new THREE.PerspectiveCamera(30, 1, 0.02, 20);
 
-  const { body, bones, skull, meta } = await loadMeshes(data);
+  const { body, bones, skull, meta } = await loadMeshes(data, file);
+  makeAreas(meta);
   const rig = new THREE.Group(); scene.add(rig);
 
   // skeleton: ivory with a clearcoat, lit by the room probe plus a cyan rim and warm key
   const boneMat = new THREE.MeshPhysicalMaterial({ color: 0xbcb4a2, roughness: 0.6, clearcoat: 0.35, clearcoatRoughness: 0.4, sheen: 0.4, sheenColor: 0xbfe9f2, envMapIntensity: 0.3 });
-  rig.add(new THREE.Mesh(bones, boneMat));
-  if (skull) { const sm = boneMat.clone(); sm.color.setRGB(0.62, 0.6, 0.56); sm.vertexColors = true; rig.add(new THREE.Mesh(skull, sm)); }
-  const ribGeo = [];
-  for (const r of meta.ribs) {
-    const pts = r.pts.map(p => V(...p));
-    ribGeo.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.0042, 7, false));
-    const end = pts[pts.length - 1];
-    if (+r.level.slice(1) <= 10) ribGeo.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([end, V(end.x * 0.55, end.y + 0.006, end.z + 0.004), V(r.side * 0.012, end.y + 0.02, 0.098)]), 10, 0.0036, 6, false));
-  }
-  ribGeo.push(new THREE.CapsuleGeometry(0.014, 0.15, 6, 12).scale(1.4, 1, 0.5).translate(0, 1.33, 0.1));
-  const ribMesh = new THREE.Mesh(mergeGeometries(ribGeo), boneMat); rig.add(ribMesh);
+  const skelMat = boneMat.clone(); skelMat.color.setRGB(0.66, 0.64, 0.6); skelMat.vertexColors = !!bones.attributes.color;
+  rig.add(new THREE.Mesh(bones, skelMat));
+  if (skull) rig.add(new THREE.Mesh(skull, skelMat));
 
   // nerves
   const paths = nervePaths(meta);

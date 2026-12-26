@@ -50,7 +50,9 @@ def pack(parts, path):
         idx = f.astype(np.uint16 if len(v) < 65536 else np.uint32)
         b1, b2 = q.tobytes(), idx.tobytes()
         head[name] = dict(min=mn.tolist(), max=mx.tolist(), nv=len(v), ni=idx.size, off=off, idx32=bool(len(v) >= 65536))
-        blobs += [b1, b2]; off += len(b1) + len(b2)
+        blobs.append(b1); off += len(b1)
+        pad = (-off) % 4; blobs.append(b'\0' * pad); off += pad
+        head[name]['io'] = off; blobs.append(b2); off += len(b2)
         if len(part) > 2:
             pad = (-off) % 4; blobs.append(b'\0' * pad); off += pad
             b3 = np.ascontiguousarray(part[2], np.uint8).tobytes(); head[name]['col'] = off; blobs.append(b3); off += len(b3)
