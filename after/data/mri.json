@@ -1,0 +1,42 @@
+{
+ "neck": {
+  "hot": [
+   0.4234,
+   0.6583
+  ],
+  "level": "C5-C6",
+  "note": "the right C6 nerve root"
+ },
+ "back": {
+  "hot": [
+   0.4417,
+   0.5918
+  ],
+  "level": "L4-L5",
+  "note": "the right L5 nerve root"
+ },
+ "shoulder": {
+  "hot": [
+   0.4176,
+   0.5941
+  ],
+  "level": "Glenohumeral",
+  "note": "a rotator cuff tendon"
+ },
+ "knee": {
+  "hot": [
+   0.5,
+   0.3125
+  ],
+  "level": "Patellofemoral",
+  "note": "behind the kneecap"
+ },
+ "ankle": {
+  "hot": [
+   0.5143,
+   0.6286
+  ],
+  "level": "Above the ankle",
+  "note": "the Achilles tendon"
+ }
+}
