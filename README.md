@@ -13,3 +13,4 @@ Ahmed Alshafee - ahmed.medhat.alshafei@gmail.com
 
 ## Credits
 Pierline skull: BodyParts3D, (c) 2008 Life Science Integrated Database Center, licensed CC BY-SA 2.1 Japan (https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). The fitted, decimated mesh in after/data/body.bin is shared under the same licence.
+Fernhollow coffee photo: "A cup of coffee with latte art on a saucer" by nameless 3791 on Unsplash (Unsplash Licence), background removed.
