@@ -221,7 +221,7 @@ html{overflow-x:hidden}body{overflow-x:clip}
 .scan{padding-top:96px}
 .stage{border:0;border-radius:0;background:transparent;height:820px;margin-left:calc((100vw - 1200px)/-2 - 48px);overflow:visible}
 .visit .wrap{align-items:end}
-.visit img.cutp{width:122%;max-width:none;height:auto;object-fit:contain;border-radius:0;margin-left:-26%;filter:drop-shadow(0 30px 40px rgba(26,32,44,.16))}
+.visit img.cutp{-webkit-mask-image:linear-gradient(#000 80%,transparent 97%);mask-image:linear-gradient(#000 80%,transparent 97%);width:122%;max-width:none;height:auto;object-fit:contain;border-radius:0;margin-left:-26%;filter:drop-shadow(0 30px 40px rgba(26,32,44,.16))}
 @media (max-width:1296px){.stage{margin-left:-48px}.photo{margin-right:-48px}}
 @media (max-width:900px){.photo{margin:0 -16px 0}.photo img.cutp{width:100%;margin:0}.hero>div:first-child{padding-bottom:0}.next{bottom:72px;left:16px}.stage{margin-left:-16px;margin-right:-16px;height:620px}.scan{padding-top:96px}.visit img.cutp{width:100%;margin:0}}
 </style>
@@ -242,7 +242,7 @@ html{overflow-x:hidden}body{overflow-x:clip}
     <div class="row"><button class="btn" data-book>Book an appointment</button><span>No GP referral needed</span></div>
   </div>
   <div class="photo">
-    <img class="cutp" src="../img/cut/p_hero.webp" alt="Physiotherapist assessing a patient's shoulder" width="1000" height="1022">
+    <img class="cutp" src="../img/cut/p_hero.webp" alt="Physiotherapist assessing a patient's shoulder" width="1000" height="1020">
     <div class="next reveal"><div><small>Next free appointment</small><strong id="nextfree">Tue 12, 9:15</strong></div><button class="btn sm line" data-book="next" aria-describedby="nextfree">Book</button></div>
   </div>
 </section>
@@ -294,7 +294,7 @@ html{overflow-x:hidden}body{overflow-x:clip}
 </div></section>
 
 <section class="visit" id="visit"><div class="wrap">
-  <img class="cutp" src="../img/cut/p_table.webp" alt="Physiotherapist treating a patient's hip on a treatment table" width="1100" height="841">
+  <img class="cutp" src="../img/cut/p_table.webp" alt="Physiotherapist treating a patient's hip on a treatment table" width="1100" height="859">
   <div>
     <span class="eyebrow">Your first visit</span>
     <h2>What happens in the 60 minutes</h2>

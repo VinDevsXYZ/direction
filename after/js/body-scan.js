@@ -34,6 +34,7 @@ async function loadMeshes(base) {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     g.setIndex(new THREE.BufferAttribute(h.idx32 ? new Uint32Array(idx) : new Uint16Array(idx), 1));
+    if (h.col !== undefined) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(buf, start + h.col, h.nv * 3).slice(), 3, true));
     g.computeVertexNormals();
     out[name] = g;
   }
@@ -195,12 +196,13 @@ export async function mountScan(host, { data = '../data/' } = {}) {
   scene.environment = env;
   const camera = new THREE.PerspectiveCamera(30, 1, 0.02, 20);
 
-  const { body, bones, meta } = await loadMeshes(data);
+  const { body, bones, skull, meta } = await loadMeshes(data);
   const rig = new THREE.Group(); scene.add(rig);
 
   // skeleton: ivory with a clearcoat, lit by the room probe plus a cyan rim and warm key
   const boneMat = new THREE.MeshPhysicalMaterial({ color: 0xbcb4a2, roughness: 0.6, clearcoat: 0.35, clearcoatRoughness: 0.4, sheen: 0.4, sheenColor: 0xbfe9f2, envMapIntensity: 0.3 });
   rig.add(new THREE.Mesh(bones, boneMat));
+  if (skull) { const sm = boneMat.clone(); sm.color.setRGB(0.62, 0.6, 0.56); sm.vertexColors = true; rig.add(new THREE.Mesh(skull, sm)); }
   const ribGeo = [];
   for (const r of meta.ribs) {
     const pts = r.pts.map(p => V(...p));
@@ -326,7 +328,7 @@ export async function mountScan(host, { data = '../data/' } = {}) {
     if (api.onFrame) api.onFrame();
   }
   requestAnimationFrame(frame);
-  api._ = { bloom, gm, xm, renderer, scene, boneMat, composer };
+  api._ = { bloom, gm, xm, renderer, scene, boneMat, composer, camera, rig, S };
   window.__scanReady = true; window.__scan = api;
   return api;
 }

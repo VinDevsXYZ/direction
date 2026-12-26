@@ -43,13 +43,17 @@ def mesh(d, lo, step, target, smooth=2):
 
 def pack(parts, path):
     head, blobs, off = {}, [], 0
-    for name, (v, f) in parts.items():
+    for name, part in parts.items():
+        v, f = part[0], part[1]
         mn, mx = v.min(0), v.max(0)
         q = np.round((v - mn) / (mx - mn) * 65535).astype(np.uint16)
         idx = f.astype(np.uint16 if len(v) < 65536 else np.uint32)
         b1, b2 = q.tobytes(), idx.tobytes()
         head[name] = dict(min=mn.tolist(), max=mx.tolist(), nv=len(v), ni=idx.size, off=off, idx32=bool(len(v) >= 65536))
         blobs += [b1, b2]; off += len(b1) + len(b2)
+        if len(part) > 2:
+            pad = (-off) % 4; blobs.append(b'\0' * pad); off += pad
+            b3 = np.ascontiguousarray(part[2], np.uint8).tobytes(); head[name]['col'] = off; blobs.append(b3); off += len(b3)
         pad = (-off) % 4
         blobs.append(b'\0' * pad); off += pad
     hj = json.dumps(head).encode(); hj += b' ' * ((-len(hj)) % 4)
@@ -63,9 +67,11 @@ if __name__ == '__main__':
     db = grid_field(A.body_prims(), lo, hi, .007, k=.035)
     body = mesh(db, lo, .007, 26000, smooth=3)
     blo, bhi = (-.4, .0, -.17), (.4, 1.77, .16)
-    dk = grid_field(A.bone_prims(), blo, bhi, .0035, k=.006, post=A.carve_orbits)
+    dk = grid_field(A.bone_prims(), blo, bhi, .0035, k=.006)
     bones = mesh(dk, blo, .0035, 42000, smooth=1)
-    pack({'body': body, 'bones': bones}, out)
+    sk = np.load(__file__.rsplit('/', 1)[0] + '/skull_bp3d.npz')   # BodyParts3D scan, CC BY-SA 2.1 JP
+    skull = (sk['v'].astype(np.float32), sk['f'].astype(np.uint32), sk['c'])
+    pack({'body': body, 'bones': bones, 'skull': skull}, out)
     meta = dict(ribs=[dict(level=r['level'], side=r['side'], pts=np.round(r['pts'], 4).tolist()) for r in A.ribs()],
                 vert=[dict(name=v['name'], y=round(v['y'], 4), z=round(v['z'], 4), canal=round(A.canal_z(v), 4), s=round(v['s'], 3)) for v in A.VERT])
     json.dump(meta, open(out.replace('.bin', '.json'), 'w'), separators=(',', ':'))

@@ -228,7 +228,8 @@ html{overflow-x:hidden}body{overflow-x:clip}
 .order{position:relative;padding-bottom:330px}
 .cut.cup{width:470px;left:max(120px,calc(50% - 560px));bottom:-44px}
 .visit{position:relative;overflow:clip;padding-bottom:150px}
-.cut.croi{width:460px;right:-180px;bottom:20px;transform:rotate(-14deg);z-index:0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.visit .wrap{grid-template-columns:1.1fr 1fr 1fr .9fr}
+.cut.croi{width:min(380px,30vw);right:calc(min(380px,30vw)*-.3);bottom:20px;transform:rotate(-14deg);z-index:0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
 .visit .wrap{position:relative;z-index:1}
 @media (max-width:900px){.pastry{height:auto;margin:0 -16px}.pastry .stage3d{position:relative;inset:auto;height:340px}.pastry figcaption{position:relative;right:auto;left:auto;bottom:auto;margin:-24px 16px 0}.market .mhead{margin-bottom:72px}.stall{height:auto}.cut.nata{width:190px;top:-58px;right:8px}.cut.cup{width:240px;left:auto;right:-20px;bottom:-60px}.order{padding-bottom:120px}.cut.croi{width:220px;right:-70px;bottom:8px}.visit{padding-bottom:170px}.labels{transform:none;width:auto}}
 </style>
@@ -260,7 +261,7 @@ html{overflow-x:hidden}body{overflow-x:clip}
 
 <section class="market" id="menu">
   <div class="wrap mhead reveal"><div><span class="eyebrow">Inside, right now</span><h2>Baked this morning</h2></div><p>One display for each thing we bake, and what is on it is what is left today. Coffee is poured to order at the counter.</p></div>
-  <div class="wrap full"><img class="cut nata" src="../img/cut/nata.webp" alt="" aria-hidden="true" width="1000" height="387"><div class="stall reveal" id="stall">
+  <div class="wrap full"><img class="cut nata" src="../img/cut/nata.webp" alt="" aria-hidden="true" width="1000" height="432"><div class="stall reveal" id="stall">
     <div class="scene3d" id="market3d" role="img" aria-label="Inside Fernhollow: three displays showing how many pastéis de nata, croissants and sourdough loaves are left today, and the espresso machine on the counter"></div>
     <div class="tip" id="tip" aria-hidden="true"></div>
     <ul class="labels" aria-label="Today's counter">
@@ -305,7 +306,7 @@ html{overflow-x:hidden}body{overflow-x:clip}
   </form>
 </div><img class="cut cup" src="../img/cut/flatwhite.webp" alt="" aria-hidden="true" width="1000" height="730"></section>
 
-<section class="visit" id="visit"><img class="cut croi" src="../img/cut/croissant.webp" alt="" aria-hidden="true" width="1100" height="625"><div class="wrap">
+<section class="visit" id="visit"><img class="cut croi" src="../img/cut/croissant.webp" alt="" aria-hidden="true" width="1100" height="660"><div class="wrap">
   <h2>Come by</h2>
   <div><h3>Hours</h3><table><tr><td>Mon - Fri</td><td>7:00 - 19:00</td></tr><tr><td>Saturday</td><td>8:00 - 18:00</td></tr><tr><td>Sunday</td><td>8:00 - 14:00</td></tr></table></div>
   <div><h3>Address</h3><address>Rua dos Fanqueiros 112<br>1100-232 Lisboa</address><p>5 minutes from Baixa-Chiado metro</p></div>

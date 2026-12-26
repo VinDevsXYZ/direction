@@ -106,11 +106,6 @@ def body_prims():
 # ---------- skeleton ----------
 def bone_prims():
     P = []
-    # skull: cranium, face, jaw (orbits carved later)
-    P += [ellipsoid((0, 1.668, -.002), (.065, .08, .084)),
-          ellipsoid((0, 1.62, .045), (.05, .045, .04))]
-    P += mirror(cone, (.048, 1.6, -.005), (.012, 1.553, .07), .011, .009)      # mandible
-    P += mirror(ellipsoid, (.05, 1.628, .045), (.014, .01, .02))               # zygoma
     for v in VERT:
         s, y, z = v['s'], v['y'], v['z']
         P.append(ellipsoid((0, y, z), (v['w'], v['h'] * .46, v['d'])))
@@ -197,3 +192,44 @@ def carve_orbits(d, P):
         d = np.maximum(d, -o)
     o = np.linalg.norm((P - np.array([0, 1.635, .088])) / np.array([1, 1.6, 1]), axis=1) - .012  # nasal aperture
     return np.maximum(d, -o)
+
+# ---------- skull, built separately at fine resolution ----------
+def skull_prims():
+    """Adult skull to standard proportions: length 19 cm, width 14.5 cm, bizygomatic 13 cm,
+    orbits 4 x 3.3 cm, face height nasion to menton 12 cm."""
+    P = [ellipsoid((0, 1.674, -0.008), (0.071, 0.067, 0.093)),      # vault
+         ellipsoid((0, 1.672, 0.034), (0.062, 0.058, 0.054)),       # frontal
+         cone((-0.04, 1.667, 0.083), (0.04, 1.667, 0.083), 0.0058, 0.0058),     # brow ridge
+         cone((0, 1.661, 0.088), (0, 1.632, 0.097), 0.0045, 0.003),             # nasal bones
+         ellipsoid((0, 1.603, 0.064), (0.034, 0.019, 0.025))]       # maxilla
+    P += mirror(ellipsoid, (0.047, 1.634, 0.062), (0.017, 0.013, 0.016))        # cheekbone
+    P += mirror(cone, (0.058, 1.633, 0.05), (0.066, 1.636, 0.0), 0.0058, 0.0048)  # zygomatic arch
+    P += mirror(cone, (0.038, 1.663, 0.077), (0.047, 1.64, 0.072), 0.005, 0.005)  # lateral orbital rim
+    P += mirror(ellipsoid, (0.05, 1.612, -0.026), (0.008, 0.012, 0.008))        # mastoid
+    # mandible as a plate: two stacked rods round the arch, then the ramus up to the condyle
+    arch = [(0.05, 1.57, 0.002), (0.046, 1.566, 0.035), (0.03, 1.56, 0.066), (0.012, 1.557, 0.078), (0.0, 1.556, 0.08)]
+    for dy, r in ((0.009, 0.0062), (-0.006, 0.0068)):
+        for a, b in zip(arch, arch[1:]):
+            P += mirror(cone, (a[0], a[1] + dy, a[2]), (b[0], b[1] + dy, b[2]), r, r)
+    P += mirror(cone, (0.05, 1.566, 0.002), (0.054, 1.618, -0.006), 0.0075, 0.0058)   # ramus
+    P += mirror(ellipsoid, (0.055, 1.621, -0.006), (0.008, 0.005, 0.005))              # condyle
+    P += mirror(cone, (0.049, 1.585, 0.012), (0.047, 1.612, 0.02), 0.005, 0.003)       # coronoid
+    P.append(ellipsoid((0, 1.548, 0.077), (0.015, 0.009, 0.007)))                       # chin
+    # teeth: upper row just under the maxilla, lower row behind it
+    for y, zoff in ((1.585, 0.0), (1.574, -0.0025)):
+        for i in range(8):
+            t = (i + 0.5) / 8 * (np.pi * 0.5)
+            for s in (1, -1):
+                x = s * 0.028 * np.sin(t); z = 0.058 + 0.026 * np.cos(t) + zoff
+                w = 0.0032 if i < 3 else 0.0045
+                P.append(ellipsoid((x, y, z), (w, 0.0055, 0.0034 if i < 3 else 0.0046)))
+    return P
+
+def skull_carve(d, P):
+    for s in (1, -1):
+        o = np.linalg.norm((P - np.array([s * 0.032, 1.645, 0.084])) / np.array([1.0, 0.83, 1.4]), axis=1) - 0.02   # orbits
+        d = np.maximum(d, -o)
+        t = np.linalg.norm((P - np.array([s * 0.066, 1.64, 0.018])) / np.array([0.45, 1.0, 1.0]), axis=1) - 0.013  # temporal fossa
+        d = np.maximum(d, -t)
+    n = np.linalg.norm((P - np.array([0, 1.618, 0.092])) / np.array([1.0, 1.45, 1.3]), axis=1) - 0.0115            # nasal aperture
+    return np.maximum(d, -n)
