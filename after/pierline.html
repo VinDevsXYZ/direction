@@ -444,7 +444,7 @@ $('bookarea').onclick=e=>window.pierBook&&window.pierBook(COPY[cur].book,e.curre
 const gl=(()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch(e){return false}})();
 if(!gl){document.documentElement.classList.add('no3d')}else{
   const host=$('scan3d');
-  const start=()=>import('./js/body-scan.js').then(({mountScan})=>mountScan(host,{data:'./data/'})).then(api=>{scan=api;
+  const start=()=>import('./js/body-scan.js?v=7').then(({mountScan})=>mountScan(host,{data:'./data/'})).then(api=>{scan=api;
     const bs=[...hots.children];
     api.onFrame=()=>{const W=host.clientWidth,H=host.clientHeight;bs.forEach(b=>{const a=api.anchors[b.dataset.area];if(!a)return;const inside=a.on&&a.x>W*.1&&a.x<W*.88&&a.y>H*.12&&a.y<H*.88;b.style.transform='translate('+a.x.toFixed(1)+'px,'+a.y.toFixed(1)+'px)';b.style.visibility=inside?'visible':'hidden';if(b.style.opacity==='0')b.style.opacity=''})};
     if(cur)api.select(cur)}).catch(()=>document.documentElement.classList.add('no3d'));

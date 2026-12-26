@@ -27,7 +27,7 @@ function makeAreas(meta) {
 const IDLE = { t: V(0, 0.9, 0), d: 3.8, ry: 0.38 };
 
 async function loadMeshes(base, file = 'body') {
-  const [buf, meta] = await Promise.all([fetch(base + file + '.bin').then(r => r.arrayBuffer()), fetch(base + file + '.json').then(r => r.json())]);
+  const [buf, meta] = await Promise.all([fetch(base + file + '.bin?v=7').then(r => r.arrayBuffer()), fetch(base + file + '.json?v=7').then(r => r.json())]);
   const hl = new DataView(buf).getUint32(0, true);
   const head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl)));
   const start = 4 + hl, out = {};
