@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierline Physio - Physiotherapy clinic, Dublin 2</title>
+<meta name="description" content="Physiotherapy for back, neck, knee, shoulder and sports injuries on Pearse Street, Dublin 2. Book online.">
+<link rel="canonical" href="https://pierline.example/">
+<meta name="theme-color" content="#F7FAFC">
+<meta property="og:title" content="Pierline Physio - Dublin 2">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"Pierline Physio","address":{"@type":"PostalAddress","streetAddress":"14 Pearse Street","addressLocality":"Dublin 2","addressCountry":"IE"}}</script>
+<!-- Same brand as before: stethoscope + "Pierline Physio" in Inter 700, cyan #0891B2, light cyan #ECFEFF, dark #1A202C, background #F7FAFC. The cyan-to-blue gradient and emoji are removed. -->
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#F7FAFC;--white:#FFFFFF;--cyan:#0891B2;--cyan-d:#0E7490;--cyan-l:#ECFEFF;--dark:#1A202C;--text:#4A5568;--muted:#718096;--line:#E2E8F0;--r:12px;--rb:8px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 48px}
+h1,h2,h3{color:var(--dark);letter-spacing:-.02em;text-wrap:balance;line-height:1.15}
+.num{font-variant-numeric:tabular-nums}
+header{background:var(--white);border-bottom:1px solid var(--line)}
+nav{height:76px;display:flex;align-items:center;gap:32px}
+.logo{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;color:var(--cyan);text-decoration:none;margin-right:auto}
+nav a.l{color:var(--text);text-decoration:none;font-weight:500;font-size:16px}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:var(--rb);background:var(--cyan);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--cyan-d)}
+.btn.sm{height:42px;padding:0 20px;font-size:15px}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center;padding:72px 0 96px}
+.eyebrow{font-size:14px;font-weight:600;color:var(--cyan)}
+.hero h1{font-size:56px;line-height:1.08;font-weight:800;margin:14px 0 22px}
+.hero p{font-size:19px;max-width:38ch;margin-bottom:32px}
+.row{display:flex;align-items:center;gap:24px}
+.row span{font-size:15px;color:var(--muted)}
+.photo{position:relative}
+.photo img{width:100%;height:560px;object-fit:cover;border-radius:var(--r);display:block}
+.next{position:absolute;left:-32px;bottom:32px;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;gap:20px;align-items:center;box-shadow:0 8px 24px rgba(26,32,44,.08)}
+.next small{display:block;font-size:13px;color:var(--muted)}
+.next strong{color:var(--dark);font-size:18px}
+.cond{background:var(--white);padding:96px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cond .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px}
+.cond h2{font-size:40px;font-weight:800;margin:12px 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.grid div{padding:18px 0;border-top:1px solid var(--line)}
+.grid h3{font-size:17px;margin-bottom:2px}
+.grid p{font-size:15px;color:var(--muted)}
+.visit{padding:96px 0}
+.visit .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
+.visit img{width:100%;height:440px;object-fit:cover;border-radius:var(--r);display:block}
+.visit h2{font-size:40px;font-weight:800;margin:12px 0 28px}
+.steps{display:grid;gap:22px}
+.steps>div{display:grid;grid-template-columns:96px 1fr;gap:16px}
+.steps b{font-size:14px;color:var(--cyan);font-weight:600;padding-top:2px}
+.steps h3{font-size:17px;margin-bottom:2px}
+.steps p{font-size:15px}
+.prices{background:var(--cyan-l);padding:80px 0}
+.prices .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
+.prices h2{font-size:40px;font-weight:800;margin-bottom:12px}
+.prices p{margin-bottom:24px}
+table{width:100%;border-collapse:collapse;background:var(--white);border-radius:var(--r);overflow:hidden}
+td{padding:20px 24px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td b{color:var(--dark);display:block}
+td small{color:var(--muted);font-size:14px}
+td.m{color:var(--muted);text-align:center;width:110px}
+td.p{text-align:right;font-size:22px;font-weight:700;color:var(--dark);width:100px}
+footer{background:var(--dark);color:#A0AEC0;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between}
+
+button.btn{border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--dark);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--bg)}
+.btn[aria-busy=true]{pointer-events:none;background:var(--cyan-d)}
+.next{box-shadow:none}
+dialog.bk{border:0;border-radius:16px;padding:0;width:min(640px,calc(100% - 32px));max-height:calc(100% - 48px);margin:auto;color:var(--text);background:var(--white)}
+dialog.bk::backdrop{background:rgba(26,32,44,.55)}
+.bk header{position:sticky;top:0;background:var(--white);border-bottom:1px solid var(--line);padding:20px 28px;display:flex;align-items:center;gap:16px;z-index:1}
+.bk header h2{font-size:20px;font-weight:700;margin-right:auto}
+.x{all:unset;cursor:pointer;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.x:hover{background:var(--bg)}.x:focus-visible{outline:2px solid var(--cyan)}
+.prog{display:flex;gap:6px;padding:16px 28px 0;font-size:13px;color:var(--muted);list-style:none}
+.prog li{flex:1}
+.prog li i{display:block;height:4px;border-radius:2px;background:var(--line);margin-bottom:6px}
+.prog li.on i,.prog li.done i{background:var(--cyan)}
+.prog li.on{color:var(--dark);font-weight:600}
+.pane{padding:24px 28px 28px}
+.pane h3{font-size:22px;margin-bottom:6px;outline:0}
+.pane>p.sub{font-size:15px;color:var(--muted);margin-bottom:20px}
+.opts{display:grid;gap:10px;margin-bottom:24px}
+.opt{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 16px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt b{color:var(--dark)}.opt small{color:var(--muted);font-size:14px;grid-column:1}
+.opt em{font-style:normal;font-weight:700;color:var(--dark);grid-row:1/3;grid-column:2;align-self:center;font-size:18px}
+.opt:has(input:checked){border:2px solid var(--cyan);padding:15px 17px;background:var(--cyan-l)}
+.opt:has(input:focus-visible){outline:2px solid var(--cyan);outline-offset:2px}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:20px}
+.day{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 4px;text-align:center;font-size:13px;color:var(--muted)}
+.day b{display:block;font-size:17px;color:var(--dark);font-weight:700}
+.day[aria-pressed=true]{border:2px solid var(--cyan);padding:9px 3px;background:var(--cyan-l)}
+.day:disabled{cursor:not-allowed;opacity:.5}
+.day:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.time{all:unset;box-sizing:border-box;cursor:pointer;height:44px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--dark);font-variant-numeric:tabular-nums}
+.time:hover{border-color:var(--cyan)}
+.time[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.time:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.note{font-size:14px;color:var(--muted);margin-bottom:24px}
+.acts{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:20px}
+.acts .tot{font-size:14px;color:var(--muted)}.acts .tot b{display:block;color:var(--dark);font-size:16px}
+.f{margin-bottom:16px}
+.f label{display:block;font-size:14px;font-weight:600;color:var(--dark);margin-bottom:6px}
+.f label span{font-weight:400;color:var(--muted)}
+.f input,.f select{width:100%;height:46px;border:1px solid #CBD5E0;border-radius:8px;padding:0 12px;font:16px Inter,system-ui,sans-serif;color:var(--dark);background:#fff}
+.f input:focus,.f select:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:var(--cyan)}
+.f input[aria-invalid=true]{border-color:#C53030}
+.err{display:block;color:#C53030;font-size:14px;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.alert{border:1px solid #FEB2B2;background:#FFF5F5;border-radius:10px;padding:14px 16px;margin-bottom:20px;font-size:15px;color:#742A2A}
+.alert b{display:block;color:#742A2A}
+.alts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.alts .time{width:auto;padding:0 14px;background:#fff;height:40px;font-size:14px}
+.recap{background:var(--bg);border-radius:10px;padding:14px 16px;margin-bottom:20px;font-size:15px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.recap b{color:var(--dark)}
+.linkbtn{all:unset;cursor:pointer;color:var(--cyan-d);font-weight:600;text-decoration:underline;text-underline-offset:3px;border-radius:4px}
+.linkbtn:focus-visible{outline:2px solid var(--cyan)}
+.ok{width:52px;height:52px;border-radius:50%;background:var(--cyan-l);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.conf{list-style:none;border:1px solid var(--line);border-radius:12px;margin:20px 0;font-size:15px}
+.conf li{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-top:1px solid var(--line)}
+.conf li:first-child{border-top:0}.conf li span{color:var(--muted)}.conf li b{color:var(--dark);text-align:right}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;margin-right:10px;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+@media (max-width:640px){dialog.bk{width:100%;max-width:100%;max-height:100%;height:100%;border-radius:0}.days{grid-template-columns:repeat(3,1fr)}.times{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.pane,.bk header{padding-left:20px;padding-right:20px}.prog{padding:14px 20px 0}}
+@media (max-width:900px){.wrap{padding:0 20px}.hero,.cond .wrap,.visit .wrap,.prices .wrap{grid-template-columns:1fr;gap:32px}.grid{grid-template-columns:1fr}.hero h1{font-size:38px}nav a.l{display:none}.photo img{height:360px}.next{left:16px;bottom:16px}.cond h2,.visit h2,.prices h2{font-size:30px}td{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v5a5 5 0 0010 0V3"/><path d="M10 13v2a5 5 0 0010 0v-1"/><circle cx="20" cy="12" r="2"/></svg>Pierline Physio</a>
+  <a class="l" href="#conditions">Conditions</a><a class="l" href="#visit">First visit</a><a class="l" href="#prices">Prices</a>
+  <button class="btn sm" data-book>Book now</button>
+</nav></div></header>
+
+<div class="wrap">
+<section class="hero">
+  <div>
+    <span class="eyebrow">Physiotherapy on Pearse Street, Dublin 2</span>
+    <h1>Find out what is causing the pain, and leave with a plan.</h1>
+    <p>A 60-minute first visit with a chartered physiotherapist. You go home with a diagnosis in plain words and exercises on your phone.</p>
+    <div class="row"><button class="btn" data-book>Book an appointment</button><span>No GP referral needed</span></div>
+  </div>
+  <div class="photo">
+    <img src="../img/p_hero.jpg" alt="Physiotherapist assessing a patient's shoulder">
+    <div class="next"><div><small>Next free appointment</small><strong id="nextfree">Tue 12, 9:15</strong></div><button class="btn sm" data-book="next" aria-describedby="nextfree">Book</button></div>
+  </div>
+</section>
+</div>
+
+<section class="cond" id="conditions"><div class="wrap">
+  <div><span class="eyebrow">Conditions we treat</span><h2>Where it hurts</h2><p>Not listed? Email us and we will tell you honestly whether physio is the right first step.</p></div>
+  <div class="grid">
+    <div><h3>Back and neck pain</h3><p>Desk posture, sciatica, morning stiffness</p></div>
+    <div><h3>Sports injuries</h3><p>Sprains, strains, getting back to training</p></div>
+    <div><h3>Shoulder</h3><p>Pain lifting overhead, frozen shoulder</p></div>
+    <div><h3>Knee and hip</h3><p>Runner's knee, ligament sprains, arthritis</p></div>
+    <div><h3>After surgery</h3><p>Joint replacements, ACL and shoulder repairs</p></div>
+    <div><h3>Ankle and foot</h3><p>Repeat sprains, Achilles and heel pain</p></div>
+  </div>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap">
+  <img src="../img/p_table.jpg" alt="Physiotherapist treating a patient's hip on a treatment table">
+  <div>
+    <span class="eyebrow">Your first visit</span>
+    <h2>What happens in the 60 minutes</h2>
+    <div class="steps">
+      <div><b class="num">0 - 15 min</b><div><h3>Your history</h3><p>When it started and what makes it worse.</p></div></div>
+      <div><b class="num">15 - 40 min</b><div><h3>Assessment and first treatment</h3><p>Movement and strength tests, then hands-on treatment.</p></div></div>
+      <div><b class="num">40 - 60 min</b><div><h3>Your plan</h3><p>How many sessions to expect, and exercises sent to your phone.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="prices" id="prices"><div class="wrap">
+  <div><h2>Prices</h2><p>Pay by card after each visit. We email a receipt for your health insurer. Free to cancel up to 24 hours before.</p><button class="btn" data-book>Book now</button></div>
+  <table class="num">
+    <tr><td><b>Initial assessment</b><small>Assessment, first treatment and plan</small></td><td class="m">60 min</td><td class="p">€80</td></tr>
+    <tr><td><b>Follow-up session</b><small>Treatment and exercise progress</small></td><td class="m">45 min</td><td class="p">€65</td></tr>
+    <tr><td><b>Sports massage</b><small>For training load</small></td><td class="m">45 min</td><td class="p">€60</td></tr>
+  </table>
+</div></section>
+<footer><div class="wrap"><span>Pierline Physio - 14 Pearse Street, Dublin 2</span><span>hello@pierline.ie</span></div></footer>
+
+<dialog class="bk" id="bk" aria-labelledby="bkh">
+  <header><h2 id="bkh">Book an appointment</h2><button class="x" id="close" aria-label="Close booking"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <ol class="prog" id="prog" aria-label="Booking steps"><li><i></i>Visit</li><li><i></i>Time</li><li><i></i>Details</li></ol>
+  <div id="pane" class="pane" aria-live="polite"></div>
+</dialog>
+<script>
+(()=>{
+const VISITS={initial:{n:"Initial assessment",d:60,p:80,s:"Assessment, first treatment and your plan"},follow:{n:"Follow-up session",d:45,p:65,s:"For people we have already assessed"},massage:{n:"Sports massage",d:45,p:60,s:"For training load and recovery"}};
+const WD=["8:00","9:15","10:30","11:45","13:30","14:45","16:00","17:15","18:30"],SAT=["9:00","10:15","11:30"];
+const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+// Dublin wall-clock time held as UTC fields. ?now=2027-01-11T10:00 fixes it for demos.
+function now(){const q=new URLSearchParams(location.search).get("now");
+  if(q){const [d,t]=q.split("T"),[y,m,dd]=d.split("-").map(Number),[h,mi]=(t||"9:00").split(":").map(Number);return new Date(Date.UTC(y,m-1,dd,h,mi))}
+  const f=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Dublin",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),g=k=>+f.find(x=>x.type===k).value;
+  return new Date(Date.UTC(g("year"),g("month")-1,g("day"),g("hour"),g("minute")))}
+const N=now();
+const mins=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
+function days(){const out=[];for(let i=0;out.length<12&&i<20;i++){const d=new Date(Date.UTC(N.getUTCFullYear(),N.getUTCMonth(),N.getUTCDate()+i));if(d.getUTCDay()===0)continue;out.push(d)}return out}
+function slots(d,visit){const base=d.getUTCDay()===6?SAT:WD,seed=d.getUTCDate()*7+d.getUTCMonth()*3;
+  const today=d.getUTCDate()===N.getUTCDate()&&d.getUTCMonth()===N.getUTCMonth();
+  return base.filter((t,i)=>{if(today&&mins(t)<N.getUTCHours()*60+N.getUTCMinutes()+120)return false;if(((Math.imul(seed+1,2654435761)^Math.imul(i+3,40503))>>>7)%10<5)return false;if(visit==="initial"&&i===base.length-1)return false;return true})}
+const label=d=>DN[d.getUTCDay()]+" "+d.getUTCDate()+" "+MN[d.getUTCMonth()];
+const short=d=>DN[d.getUTCDay()]+" "+d.getUTCDate();
+const key=d=>d.toISOString().slice(0,10);
+const st={visit:"initial",day:null,time:null,name:"",email:"",phone:"",area:"",step:1,tried:{}};
+const $=id=>document.getElementById(id),dlg=$("bk"),pane=$("pane");
+function firstFree(v){for(const d of days()){const s=slots(d,v);if(s.length)return{d,t:s[0]}}return null}
+const nf=firstFree("initial");if(nf)$("nextfree").textContent=short(nf.d)+", "+nf.t;
+function prog(){[...$("prog").children].forEach((li,i)=>{li.className=i+1<st.step?"done":i+1===st.step?"on":"";li.setAttribute("aria-current",i+1===st.step?"step":"false")})}
+function show(step){st.step=step;prog();({1:visit,2:time,3:details,4:done})[step]();const h=pane.querySelector("h3");if(h){h.tabIndex=-1;h.focus()}}
+function visit(){pane.innerHTML='<h3>What kind of visit?</h3><p class="sub">Not sure? Start with an initial assessment.</p><div class="opts" role="radiogroup" aria-label="Visit type">'+
+  Object.entries(VISITS).map(([k,v])=>'<label class="opt"><input type="radio" name="visit" value="'+k+'"'+(st.visit===k?" checked":"")+'><b>'+v.n+'</b><small>'+v.d+' min - '+v.s+'</small><em>€'+v.p+'</em></label>').join("")+
+  '</div><div class="acts"><span class="tot">No GP referral needed</span><button class="btn" id="n1">Choose a time</button></div>';
+  pane.querySelectorAll("input[name=visit]").forEach(r=>r.onchange=()=>{st.visit=r.value;if(st.time&&!slots(st.day,st.visit).includes(st.time))st.time=null});
+  $("n1").onclick=()=>show(2)}
+function time(){const ds=days();if(!st.day||!slots(st.day,st.visit).length){const f=ds.find(d=>slots(d,st.visit).length);st.day=f}
+  const ts=slots(st.day,st.visit),v=VISITS[st.visit];
+  pane.innerHTML='<h3>Pick a time</h3><p class="sub">'+v.n+', '+v.d+' minutes. 14 Pearse Street, Dublin 2.</p>'+
+  '<div class="days" role="group" aria-label="Day">'+ds.map(d=>{const n=slots(d,st.visit).length;return '<button class="day" data-day="'+key(d)+'" aria-pressed="'+(key(d)===key(st.day))+'"'+(n?"":" disabled")+' aria-label="'+label(d)+', '+(n?n+" free":"fully booked")+'">'+DN[d.getUTCDay()]+'<b>'+d.getUTCDate()+'</b>'+(n?n+" free":"Full")+'</button>'}).join("")+'</div>'+
+  '<div class="times" role="group" aria-label="Times on '+label(st.day)+'">'+ts.map(t=>'<button class="time" data-time="'+t+'" aria-pressed="'+(t===st.time)+'">'+t+'</button>').join("")+'</div>'+
+  '<p class="note">Free to cancel up to 24 hours before. You pay by card after the visit.</p>'+
+  '<div class="acts"><button class="btn ghost" id="b2">Back</button><button class="btn" id="n2"'+(st.time?"":' aria-disabled="true"')+'>'+(st.time?"Continue with "+short(st.day)+", "+st.time:"Pick a time to continue")+'</button></div>';
+  pane.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{st.day=ds.find(d=>key(d)===b.dataset.day);st.time=null;time();pane.querySelector('[data-day="'+b.dataset.day+'"]').focus()});
+  pane.querySelectorAll("[data-time]").forEach(b=>b.onclick=()=>{st.time=b.dataset.time;time();pane.querySelector('[data-time="'+st.time+'"]').focus()});
+  $("b2").onclick=()=>show(1);$("n2").onclick=()=>{if(st.time)show(3)}}
+function details(conflict){const v=VISITS[st.visit];
+  pane.innerHTML='<h3>Your details</h3><p class="sub">We text a reminder the day before.</p>'+(conflict||"")+
+  '<div class="recap"><span><b>'+v.n+'</b><br>'+label(st.day)+', '+st.time+'</span><button class="linkbtn" id="chg">Change</button></div>'+
+  '<form id="df" novalidate><div class="two"><div class="f"><label for="fn">Full name</label><input id="fn" autocomplete="name" value="'+esc(st.name)+'" aria-describedby="fne"><span class="err" id="fne"></span></div>'+
+  '<div class="f"><label for="fe">Email</label><input id="fe" type="email" autocomplete="email" value="'+esc(st.email)+'" aria-describedby="fee"><span class="err" id="fee"></span></div></div>'+
+  '<div class="two"><div class="f"><label for="fp">Mobile <span>(for the reminder)</span></label><input id="fp" type="tel" autocomplete="tel" value="'+esc(st.phone)+'"></div>'+
+  '<div class="f"><label for="fa">Where does it hurt? <span>(optional)</span></label><select id="fa"><option value="">Choose</option>'+["Back or neck","Shoulder","Knee or hip","Ankle or foot","After surgery","Something else"].map(a=>'<option'+(st.area===a?" selected":"")+'>'+a+'</option>').join("")+'</select></div></div>'+
+  '<div class="acts"><span class="tot">Pay after the visit<b>€'+v.p+'</b></span><button class="btn" id="n3" type="submit">Confirm booking</button></div></form>';
+  $("chg").onclick=()=>{keep();show(2)};
+  $("df").onsubmit=e=>{e.preventDefault();keep();let bad=null;
+    const ne=!st.name?"Add your name so we know who to expect.":"",ee=!st.email?"Add an email for your confirmation.":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.email)?"That email looks incomplete. Check for a missing @ or domain.":"";
+    [["fn","fne",ne],["fe","fee",ee]].forEach(([i,er,m])=>{$(er).textContent=m;if(m){$(i).setAttribute("aria-invalid","true");bad=bad||i}else $(i).removeAttribute("aria-invalid")});
+    if(bad){$(bad).focus();return}
+    const b=$("n3");b.setAttribute("aria-busy","true");b.innerHTML='<span class="spin" aria-hidden="true"></span>Booking';
+    setTimeout(()=>{const k=key(st.day)+st.time;
+      // A slot can go while someone fills the form. The 10:30 slots behave that way once, to show the recovery path.
+      if(st.time==="10:30"&&!st.tried[k]&&!(nf&&k===key(nf.d)+nf.t)){st.tried[k]=1;const lost=st.time,alts=slots(st.day,st.visit).filter(t=>t!==lost).slice(0,3);
+        const extra=alts.length<3?(days().filter(d=>key(d)>key(st.day)).map(d=>({d,t:slots(d,st.visit)[0]})).find(x=>x.t)):null;
+        st.time=null;
+        details('<div class="alert" role="alert"><b>'+lost+' on '+label(st.day)+' was booked a moment ago.</b>Your details are saved. These are the nearest free times:<div class="alts">'+alts.map(t=>'<button class="time" data-alt="'+t+'">'+short(st.day)+', '+t+'</button>').join("")+(extra?'<button class="time" data-altd="'+key(extra.d)+'" data-alt="'+extra.t+'">'+short(extra.d)+', '+extra.t+'</button>':'')+'</div></div>');
+        pane.querySelector(".recap").innerHTML='<span><b>'+VISITS[st.visit].n+'</b><br>Pick a new time above</span>';$("n3").setAttribute("aria-disabled","true");
+        pane.querySelectorAll("[data-alt]").forEach(a=>a.onclick=()=>{if(a.dataset.altd)st.day=days().find(d=>key(d)===a.dataset.altd);st.time=a.dataset.alt;details();$("n3").focus()});
+        pane.querySelector(".alert").focus&&pane.querySelector("[data-alt]").focus();return}
+      show(4)},1100)};
+  pane.querySelector("#n3").addEventListener("click",e=>{if(!st.time){e.preventDefault();pane.querySelector("[data-alt]").focus()}})}
+function keep(){if(!$("fn"))return;st.name=$("fn").value.trim();st.email=$("fe").value.trim();st.phone=$("fp").value.trim();st.area=$("fa").value}
+function esc(x){return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c])}
+function done(){const v=VISITS[st.visit],cancel=new Date(st.day.getTime()-864e5);
+  pane.innerHTML='<div class="ok" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>You are booked in, '+esc(st.name.split(" ")[0])+'</h3><p class="sub">A confirmation is on its way to '+esc(st.email)+'.</p>'+
+  '<ul class="conf"><li><span>Visit</span><b>'+v.n+', '+v.d+' min</b></li><li><span>When</span><b>'+label(st.day)+', '+st.time+'</b></li><li><span>Where</span><b>14 Pearse Street, Dublin 2</b></li><li><span>Price</span><b>€'+v.p+', paid after the visit</b></li><li><span>Free to cancel until</span><b>'+label(cancel)+', '+st.time+'</b></li></ul>'+
+  '<div class="acts"><button class="btn ghost" id="ics">Add to calendar</button><button class="btn" id="fin">Done</button></div>';
+  $("fin").onclick=()=>dlg.close();
+  $("ics").onclick=()=>{const [h,m]=st.time.split(":").map(Number),d=st.day,p=n=>String(n).padStart(2,"0"),dt=(hh,mm)=>d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+"T"+p(hh)+p(mm)+"00";
+    const e=new Date(Date.UTC(2000,0,1,h,m+v.d));
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Pierline Physio//EN","BEGIN:VEVENT","UID:"+Date.now()+"@pierline.example","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART;TZID=Europe/Dublin:"+dt(h,m),"DTEND;TZID=Europe/Dublin:"+dt(e.getUTCHours(),e.getUTCMinutes()),"SUMMARY:"+v.n+" - Pierline Physio","LOCATION:14 Pearse Street\\, Dublin 2","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="pierline-appointment.ics";a.click();$("ics").textContent="Added"}}
+let opener=null;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(!b)return;opener=b;
+  if(st.step===4)Object.assign(st,{step:1,time:null,day:null});
+  if(b.dataset.book==="next"&&nf){st.visit="initial";st.day=nf.d;st.time=nf.t;dlg.showModal();show(3)}else{dlg.showModal();show(st.time?3:1)}});
+$("close").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("close",()=>{if(opener)opener.focus()});
+})();
+</script>
+</body>
+</html>

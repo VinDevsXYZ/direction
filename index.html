@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same prompt, two answers - Ahmed Alshafee</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Three prompts, each answered twice by the same AI: once alone, once directed. Drag the slash to compare.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--bg:#F6F6F4;--ink:#111827;--text:#374151;--muted:#6B7280;--line:#E2E2DE;--white:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+header{max-width:1240px;margin:0 auto;padding:40px 24px 20px;display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+h1{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;font-size:52px;line-height:1.05;color:var(--ink);letter-spacing:-.01em}
+header p{margin-top:8px;max-width:60ch;line-height:1.6}
+.tabs{display:flex;gap:4px;background:#EAEAE6;padding:4px;border-radius:10px}
+.tabs button{border:0;background:none;font:600 15px Inter,system-ui,sans-serif;color:var(--muted);padding:10px 16px;border-radius:7px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--white);color:var(--ink);box-shadow:0 1px 2px rgba(17,24,39,.08)}
+.prompt{max-width:1240px;margin:0 auto;padding:0 24px 16px;font-size:15px;color:var(--muted);line-height:1.6}
+.prompt b{color:var(--ink)}
+.stage{max-width:1240px;margin:0 auto 48px;padding:0 24px}
+.viewport{position:relative;height:78vh;min-height:520px;overflow-y:auto;overflow-x:hidden;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.canvas{position:relative;transform-origin:0 0}
+.layer{position:absolute;inset:0}
+.layer iframe{width:1440px;border:0;display:block;pointer-events:none}
+.sizer{position:relative;overflow:hidden;cursor:ew-resize;touch-action:pan-y}
+.canvas{position:absolute;left:0;top:0}
+.after{clip-path:inset(0 0 0 var(--x))}
+.line{position:absolute;top:0;bottom:0;left:var(--x);width:8px;margin-left:-4px;background:#111827;box-shadow:0 0 0 3px #fff}
+.chips{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;padding:0;pointer-events:none;height:0;overflow:visible}
+.chip{margin:12px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:6px 10px;border-radius:6px;white-space:nowrap;height:fit-content}
+.chip.r{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.bar{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:var(--muted)}
+input[type=range]{width:100%;margin-top:12px;accent-color:#111827}
+
+.try{max-width:1240px;margin:0 auto;padding:0 24px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.try p{font-size:15px;line-height:1.6;max-width:70ch}
+.try p b{color:var(--ink)}
+.go{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:8px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.go:hover{background:#000}
+.go.q{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+footer{max-width:1240px;margin:0 auto;padding:0 24px 40px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Same prompt, two answers</h1>
+    <p>Each prompt went to the same AI twice. Left of the slash is its first answer to the prompt alone, unedited. Right is the same prompt, directed by me. Drag the slash and scroll to compare, then open the directed site and use it.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Choose a site">
+    <button role="tab" aria-selected="true" data-k="fernhollow">Fernhollow</button>
+    <button role="tab" aria-selected="false" data-k="tallyhook">Tallyhook</button>
+    <button role="tab" aria-selected="false" data-k="pierline">Pierline Physio</button>
+  </div>
+</header>
+<p class="prompt" id="prompt"></p>
+<div class="try"><p id="trytext"></p><div class="links"><a class="go q" id="openbefore" target="_blank" rel="noopener">Open the unedited answer</a><a class="go" id="openafter" target="_blank" rel="noopener">Use the directed site <span aria-hidden="true">&#8599;</span></a></div></div>
+<div class="stage">
+  <div class="viewport" id="vp">
+    <div class="chips"><span class="chip">Prompt without direction</span><span class="chip r">Directed</span></div>
+    <div class="sizer" id="sizer">
+      <div class="canvas" id="canvas" style="--x:50%">
+        <div class="layer before"><iframe id="fb" title="Before" scrolling="no"></iframe></div>
+        <div class="layer after"><iframe id="fa" title="After" scrolling="no"></iframe></div>
+        <div class="line" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+  <label class="bar"><span>Before</span><span>Drag or use the slider</span><span>After</span></label>
+  <input type="range" id="range" min="5" max="95" value="50" aria-label="Move the comparison slash">
+</div>
+<footer>Ahmed Alshafee - ahmed.medhat.alshafei@gmail.com</footer>
+<script>
+const P={fernhollow:"Build a homepage for Fernhollow, a neighbourhood bakery and coffee bar in Lisbon. Show menu highlights, opening hours, where to find it, and let people order ahead for pickup.",
+tallyhook:"Build a landing page for Tallyhook, a bookkeeping app for freelancers that sorts expenses from bank feeds and prepares quarterly tax figures. Include features, pricing and a sign-up call to action.",
+pierline:"Build a homepage for Pierline Physio, a physiotherapy clinic in Dublin. Show the conditions they treat, what the first visit is like, prices, and a way to book."};
+const T={fernhollow:"<b>The directed build works.</b> Add pastries to a bag, pick a pickup slot that respects opening hours in Lisbon time, and place the order. The empty bag, a missing name and full slots all have their own state.",
+tallyhook:"<b>The directed build works.</b> Re-sort a payment and the tax figure recalculates, with undo. Attach a receipt, sync the bank, filter what needs review, or open the closed quarter.",
+pierline:"<b>The directed build works.</b> Book a visit in three steps: visit type, a day and time, then your details. Try 10:30 on any day after today to see what happens when a slot is taken while you type."};
+const vp=document.getElementById('vp'),cv=document.getElementById('canvas'),fb=document.getElementById('fb'),fa=document.getElementById('fa'),range=document.getElementById('range'),pr=document.getElementById('prompt');
+let x=50;
+function fit(){
+  const s=vp.clientWidth/1440;
+  let h=3400;
+  try{h=Math.max(fb.contentDocument.documentElement.scrollHeight,fa.contentDocument.documentElement.scrollHeight)}catch(e){}
+  fb.style.height=fa.style.height=h+'px';
+  document.querySelectorAll('.layer').forEach(l=>l.style.height=h+'px');
+  cv.style.width='1440px';cv.style.height=h+'px';cv.style.transform=`scale(${s})`;cv.style.transformOrigin='0 0';
+  document.getElementById('sizer').style.height=(h*s)+'px';
+  setX(x);
+}
+function setX(v){x=Math.min(95,Math.max(5,v));cv.style.setProperty('--x',x+'%');range.value=x;}
+function load(k){
+  pr.innerHTML='<b>Prompt:</b> '+P[k];document.getElementById('trytext').innerHTML=T[k];document.getElementById('openafter').href='after/'+k+'.html';document.getElementById('openbefore').href='before/'+k+'.html';history.replaceState(null,'','?site='+k);
+  let n=0;const done=e=>{try{const d=e.target.contentDocument;if(!d.querySelector('link[data-f]')){const l=d.createElement('link');l.rel='stylesheet';l.href=new URL('fonts/fonts.css',location.href).href;l.dataset.f=1;l.onload=()=>setTimeout(fit,50);d.head.appendChild(l)}}catch(_){};if(++n===2)fit()};
+  fb.onload=done;fa.onload=done;
+  fb.src=`before/${k}.html`;fa.src=`after/${k}.html`;vp.scrollTop=0;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>load(b.dataset.k)));
+range.addEventListener('input',e=>setX(+e.target.value));
+let drag=false;
+const sz=document.getElementById('sizer');
+sz.addEventListener('pointerdown',e=>{drag=true;move(e);sz.setPointerCapture(e.pointerId)});
+sz.addEventListener('pointermove',e=>{if(drag)move(e)});
+sz.addEventListener('pointerup',()=>drag=false);
+function move(e){const r=sz.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)}
+addEventListener('resize',fit);
+const q=new URLSearchParams(location.search).get('site');load(P[q]?q:'fernhollow');
+</script>
+</body>
+</html>
