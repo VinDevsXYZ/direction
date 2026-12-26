@@ -18,7 +18,7 @@ export const AREAS = {
   knee:     { center: V(-0.1, 0.505, 0.03),    paths: [],  hot: V(-0.1, 0.512, 0.058),  local: 0.06, ring: 0.085, view: { t: V(-0.1, 0.5, 0),     d: 0.78, ry: 0.42 } },
   ankle:    { center: V(-0.1, 0.12, -0.032),   paths: [],  hot: V(-0.1, 0.11, -0.045),  local: 0.05, ring: 0.065, view: { t: V(-0.1, 0.16, -0.02), d: 0.72, ry: Math.PI - 0.5 } },
 };
-const IDLE = { t: V(0, 0.9, 0), d: 3.7, ry: 0.38 };
+const IDLE = { t: V(0, 0.9, 0), d: 3.8, ry: 0.38 };
 
 async function loadMeshes(base) {
   const [buf, meta] = await Promise.all([fetch(base + 'body.bin').then(r => r.arrayBuffer()), fetch(base + 'body.json').then(r => r.json())]);
@@ -188,8 +188,8 @@ export async function mountScan(host, { data = '../data/' } = {}) {
   
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x09111a);
-  scene.fog = new THREE.Fog(0x0a121c, 3.2, 7);
+  scene.background = new THREE.Color(0x1a212a); // tone-maps to the section's #09111A
+  scene.fog = new THREE.Fog(0x1a212a, 3.2, 7);
   const pm = new THREE.PMREMGenerator(renderer);
   const env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = env;
@@ -245,11 +245,11 @@ export async function mountScan(host, { data = '../data/' } = {}) {
 
   // platform with machined rings
   const plat = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.44, 0.03, 96), new THREE.MeshPhysicalMaterial({ color: 0x0b1520, metalness: 0.3, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3, envMapIntensity: 0.08 }));
-  plat.position.y = -0.016; scene.add(plat);
+  plat.position.y = -0.016; // no platform: the body floats as a cut-out
   const lines = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.41, 96, 6).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
     vertexShader: 'varying vec2 vU; void main(){ vU=position.xz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
     fragmentShader: 'varying vec2 vU; void main(){ float r=length(vU); float g=smoothstep(.9,1.,fract(r*60.))*.25+smoothstep(.99,1.,fract(atan(vU.y,vU.x)/6.2832*120.))*.15; gl_FragColor=vec4(vec3(.3,.85,1.)*g,1.); }' }));
-  lines.position.y = 0.0005; scene.add(lines);
+  lines.position.y = 0.0005;
 
   const key = new THREE.DirectionalLight(0xfff1de, 0.9); key.position.set(1.5, 2.5, 2); scene.add(key);
   const rim = new THREE.DirectionalLight(0x6fdcff, 1.4); rim.position.set(-1.8, 1.8, -2.2); scene.add(rim);
@@ -295,7 +295,7 @@ export async function mountScan(host, { data = '../data/' } = {}) {
     if (!reduce) U.uTime.value += dt;
     const k = reduce ? 1 : 1 - Math.pow(0.0025, dt);
     const idleSpin = S.phase === 'idle' && !down && !reduce ? Math.sin(now / 5200) * 0.35 : 0;
-    S.cur.t.lerp(S.view.t, k); S.cur.d += (S.view.d * Math.max(1, 0.95 / camera.aspect) - S.cur.d) * k; S.cur.ry += (S.view.ry + S.drag + idleSpin - S.cur.ry) * k;
+    S.cur.t.lerp(S.view.t, k); S.cur.d += (S.view.d * Math.max(1, (S.phase === 'idle' ? 0.78 : 0.95) / camera.aspect) - S.cur.d) * k; S.cur.ry += (S.view.ry + S.drag + idleSpin - S.cur.ry) * k;
     rig.rotation.y = S.cur.ry;
     camera.position.set(S.cur.t.x * 0.0 + 0, S.cur.t.y + S.cur.d * 0.08, S.cur.d);
     // aim at the target as it sits after the rig's rotation

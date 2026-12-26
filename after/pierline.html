@@ -208,6 +208,22 @@ dialog.bk.closing::backdrop{animation:fade 160ms var(--ease) reverse forwards}
 .no3d .stage{display:none}.no3d .scan .wrap{grid-template-columns:1fr;grid-template-areas:'intro' 'mri';max-width:720px}
 @media (max-width:900px){.scan{padding:64px 0}.scan .wrap{grid-template-columns:1fr;grid-template-areas:'intro' 'stage' 'mri';row-gap:24px}.stage{height:480px}.scan h2{font-size:32px}}
 @media (prefers-reduced-motion:reduce){.hs::after,.mri .hot.on{animation:none}}
+
+/* cut-outs at exaggerated scale, no boxes (Odoo culture deck approach) */
+html{overflow-x:hidden}body{overflow-x:clip}
+.stage canvas{-webkit-mask-image:radial-gradient(120% 100% at 45% 50%,#000 62%,transparent 98%);mask-image:radial-gradient(120% 100% at 45% 50%,#000 62%,transparent 98%)}
+.hero{position:relative;z-index:2;padding-bottom:0;align-items:end}
+.hero>div:first-child{padding-bottom:120px}
+.photo{align-self:end;margin-right:calc((100vw - 1200px)/-2 - 48px);margin-bottom:0;line-height:0}
+.hero{padding-top:56px}
+.photo img.cutp{display:block;width:112%;max-width:none;height:auto;object-fit:contain;border-radius:0;margin-left:0;filter:drop-shadow(0 30px 40px rgba(26,32,44,.16))}
+.next{bottom:200px;left:-24px;line-height:1.4}
+.scan{padding-top:96px}
+.stage{border:0;border-radius:0;background:transparent;height:820px;margin-left:calc((100vw - 1200px)/-2 - 48px);overflow:visible}
+.visit .wrap{align-items:end}
+.visit img.cutp{width:122%;max-width:none;height:auto;object-fit:contain;border-radius:0;margin-left:-26%;filter:drop-shadow(0 30px 40px rgba(26,32,44,.16))}
+@media (max-width:1296px){.stage{margin-left:-48px}.photo{margin-right:-48px}}
+@media (max-width:900px){.photo{margin:0 -16px 0}.photo img.cutp{width:100%;margin:0}.hero>div:first-child{padding-bottom:0}.next{bottom:72px;left:16px}.stage{margin-left:-16px;margin-right:-16px;height:620px}.scan{padding-top:96px}.visit img.cutp{width:100%;margin:0}}
 </style>
 </head>
 <body>
@@ -226,7 +242,7 @@ dialog.bk.closing::backdrop{animation:fade 160ms var(--ease) reverse forwards}
     <div class="row"><button class="btn" data-book>Book an appointment</button><span>No GP referral needed</span></div>
   </div>
   <div class="photo">
-    <img src="../img/p_hero.jpg" alt="Physiotherapist assessing a patient's shoulder">
+    <img class="cutp" src="../img/cut/p_hero.webp" alt="Physiotherapist assessing a patient's shoulder" width="1000" height="1022">
     <div class="next reveal"><div><small>Next free appointment</small><strong id="nextfree">Tue 12, 9:15</strong></div><button class="btn sm line" data-book="next" aria-describedby="nextfree">Book</button></div>
   </div>
 </section>
@@ -278,7 +294,7 @@ dialog.bk.closing::backdrop{animation:fade 160ms var(--ease) reverse forwards}
 </div></section>
 
 <section class="visit" id="visit"><div class="wrap">
-  <img src="../img/p_table.jpg" alt="Physiotherapist treating a patient's hip on a treatment table">
+  <img class="cutp" src="../img/cut/p_table.webp" alt="Physiotherapist treating a patient's hip on a treatment table" width="1100" height="841">
   <div>
     <span class="eyebrow">Your first visit</span>
     <h2>What happens in the 60 minutes</h2>

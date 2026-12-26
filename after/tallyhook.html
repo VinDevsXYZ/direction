@@ -6,7 +6,7 @@
 <title>Tallyhook - Bookkeeping for freelancers</title>
 <meta name="description" content="Tallyhook sorts your bank feed into expense categories and keeps a running figure for what to set aside for tax this quarter.">
 <link rel="canonical" href="https://tallyhook.example/">
-<meta name="theme-color" content="#FAFAFC">
+<meta name="theme-color" content="#0F0C29">
 <meta property="og:title" content="Tallyhook - Bookkeeping for freelancers">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Colour system. Same brand as before: bolt + purple-to-pink wordmark, navy #0F0C29, purple #A855F7, pink #EC4899.
@@ -197,24 +197,46 @@ h1,h2{font-weight:400}
 .end h2{font-weight:400;font-size:40px}
 @media (max-width:900px){.hero h1{font-size:44px}.stage{padding-top:24px}.stage .hint{position:static}.appwrap{display:flex;flex-direction:column;align-items:center}.dial{position:relative;right:auto;top:auto;width:220px;height:220px;margin:8px 0 -32px}.main{padding-top:48px}.callout{position:static;text-align:center;margin-top:16px}.callout::after{display:none}.top{padding-right:0;min-height:0}.app{width:100%}}
 @media (prefers-reduced-motion:reduce){.dial .needle,.dial .arc{transition:none}}
+
+/* first screen: the same engraved navy as the product band */
+.band{background-color:var(--navy);background-image:var(--engrave);background-size:520px;background-position:center 40px;color:var(--on-navy-2)}
+.band nav a.l{color:var(--on-navy-2)}.band nav a.l:hover{color:#fff}
+.band .logo span{font:400 27px/1 "Libre Caslon",Georgia,serif;letter-spacing:-.005em;background:linear-gradient(90deg,#D8B4FE,#F9A8D4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn.ghost{background:transparent;color:var(--on-navy);border:1px solid rgba(169,166,201,.45)}
+.btn.ghost:hover{background:rgba(255,255,255,.06);border-color:var(--p300)}
+.band .btn:not(.ghost){background:var(--p300);color:var(--navy)}.band .btn:not(.ghost):hover{background:var(--p100)}
+.band .hero{display:block;padding:88px 0 56px}
+.band .kicker{display:block;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--p300);margin-bottom:24px}
+.band .hero h1{font:400 80px/1.02 "Libre Caslon",Georgia,serif;letter-spacing:-.02em;color:var(--on-navy);max-width:14ch}
+.band .hero h1 em{font-style:italic;font-weight:400;color:var(--p300)}
+.band .sub{display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin-top:40px}
+.band .sub p{font-size:19px;line-height:1.6;color:var(--on-navy-2);max-width:46ch;margin:0}
+.band .rule{border-color:rgba(169,166,201,.45);opacity:1}
+.stage{padding-top:120px;margin-top:0}
+.band,.stage{background-attachment:fixed;background-position:center top}
+.stage .hint{top:32px}
+@media (max-width:900px){.band .hero{padding:48px 0 32px}.band .hero h1{font-size:46px}.band .sub{flex-direction:column;align-items:flex-start;gap:24px;margin-top:24px}.band nav .btn{display:none}}
 </style>
 </head>
 <body>
+<header class="band">
 <div class="wrap">
 <nav>
-  <a class="logo" href="#"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs><path d="M13.5 2L4 13.5h6.5L9.5 22 20 9.5h-6.5z" fill="url(#g)"/></svg><span>Tallyhook</span></a>
+  <a class="logo" href="#"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#C084FC"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs><path d="M13.5 2L4 13.5h6.5L9.5 22 20 9.5h-6.5z" fill="url(#g)"/></svg><span>Tallyhook</span></a>
   <a class="l" href="#how">How it works</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#">Log in</a>
-  <a class="btn sm quiet" href="#">Start free</a>
+  <a class="btn sm ghost" href="#">Start free</a>
 </nav>
 <section class="hero reveal">
-  <h1><span class="kicker">Bookkeeping for freelancers</span>Know what to set aside for tax, <em>every quarter.</em></h1>
-  <div>
+  <span class="kicker">Bookkeeping for freelancers</span>
+  <h1>Know what to set aside for tax, <em>every quarter.</em></h1>
+  <div class="sub">
     <p>Tallyhook reads your business bank account, sorts every payment into an expense category and keeps a running tax figure for the quarter.</p>
-    <div class="row"><a class="btn" href="#">Start free</a><a class="btn quiet" href="#">See a sample quarter</a></div>
+    <div class="row"><a class="btn" href="#">Start free</a><a class="btn ghost" href="#">See a sample quarter</a></div>
   </div>
 </section>
 <div class="rule"></div>
 </div>
+</header>
 
 <div class="stage">
   <p class="hint">This is the product, live. <b>Re-sort a payment, attach a receipt or sync the bank</b> and watch the tax figure follow.</p>
