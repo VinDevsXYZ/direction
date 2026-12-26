@@ -1,6 +1,6 @@
 // The Fernhollow room. Every view is path traced ahead of time, so the page only ever shows finished pictures:
 // the first frame is plain HTML, the rest arrives behind it, and nothing runs between interactions.
-export function mountRoom(host, { base = './media/cafe/' } = {}) {
+export function mountRoom(host, { base = './media/cafe/', lazy = false } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wide = host.querySelector('.room');
   const loader = host.querySelector('.loading');
@@ -80,13 +80,21 @@ export function mountRoom(host, { base = './media/cafe/' } = {}) {
     ready: null,
   };
   const step = (p, n) => { if (loader) loader.style.setProperty('--p', p); if (n && loader) loader.querySelector('span').textContent = n; };
+  // the close-ups and the film: loaded straight away, or only if the live 3D room cannot run here
+  let resting = null;
+  const rest = api.rest = () => resting = resting || (async () => {
+    let n = 0; await Promise.all([...Object.keys(CAP).map(async k => { await prepare(k, await loadImg(base + k + '.webp')); step(.4 + .12 * ++n); }), prepareFilm().catch(() => {})]);
+    api.loaded(); if (focusId) show(focusId);
+  })();
+  api.progress = step;
+  api.loaded = () => { step(1); if (loader) { loader.classList.add('off'); setTimeout(() => loader.remove(), 400); } };
   api.ready = (async () => {
     meta = await fetch(base + 'room.json').then(r => r.json()); step(.15);
     if (!wide.complete) await new Promise(ok => { wide.addEventListener('load', ok, { once: true }); wide.addEventListener('error', ok, { once: true }); });
-    await prepare('wide', wide); step(.4);
-    let n = 0; await Promise.all([...Object.keys(CAP).map(async k => { await prepare(k, await loadImg(base + k + '.webp')); step(.4 + .12 * ++n); }), prepareFilm().catch(() => {})]);
-    step(1); if (loader) { loader.classList.add('off'); setTimeout(() => loader.remove(), 400); }
-    if (focusId) show(focusId); window.__roomReady = true;
+    await prepare('wide', wide); step(lazy ? .1 : .4);
+    if (lazy) { window.__roomReady = true; return; }
+    await rest();
+    window.__roomReady = true;
   })().catch(() => { if (loader) loader.remove(); });
   return api;
 }

@@ -238,6 +238,7 @@ html{overflow-x:hidden}body{overflow-x:clip}
 @keyframes hop{35%{transform:translateY(-26px) rotate(-2deg)}}
 .stall{height:auto;aspect-ratio:1.947;max-height:min(940px,96vh);min-height:640px;background:#E9DECF}
 .scene3d{container-type:size;overflow:hidden;background:#F6E9D8 url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBACdASogABAAPu1iqU2ppaOiMAgBMB2JQBOgBHtbxqbOS8xiWp4HyQAA9u2RSqKoCDLM8L1vU3i+7qIdtJ7YSXljROg/G7X978m3cvddmMbN86CNRyxU35attfnUgy4rlMpCbxFRcGEp4/B1J9mmfahHHrSvvTKC83ZcARHruVN9xG3zGPlelqrkrTc0sKFAXSWbIAA=) center/cover;cursor:default}
+.scene3d .gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s cubic-bezier(.2,.8,.2,1)}.scene3d .gl.on{opacity:1}
 .view,.scene3d>.room{position:absolute;width:max(100cqw,194.7cqh);aspect-ratio:1.947;height:auto;left:calc((100cqw - max(100cqw,194.7cqh))*var(--fx,.5));top:calc((100cqh - max(100cqh,51.36cqw))*.5)}
 .view{opacity:0;transition:opacity 380ms var(--ease),transform 700ms var(--ease);transform:scale(1.025);pointer-events:none}
 .view.on{opacity:1;transform:none}
@@ -391,7 +392,7 @@ function update(){
 let fresh=null;
 function soldOut(k){const li=document.querySelector('.labels li[data-k="'+k+'"]');if(!li||li.querySelector('.msg'))return;const m=document.createElement('span');m.className='msg';m.setAttribute('role','status');m.textContent='That was the last one from this batch.';li.appendChild(m);setTimeout(()=>m.remove(),3000)}
 function chip(btn){if(!btn||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=document.createElement("span");c.className="plus";c.textContent="+1";c.setAttribute("aria-hidden","true");btn.appendChild(c);setTimeout(()=>c.remove(),400)}
-function add(k,d,btn){if(d>0&&k!=='flatwhite'&&left(k)<=0){soldOut(k);return}const had=bag[k];bag[k]=(bag[k]||0)+d;if(bag[k]<=0)delete bag[k];fresh=had?null:k;update();if(d>0){chip(btn);if(k==='croissant'&&window.__croissant)window.__croissant.hop();if(k==='flatwhite'&&window.__stalls&&window.__stalls.pour)window.__stalls.pour()}const b=$("badge");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");$("formerr").textContent=""}
+function add(k,d,btn){window.__fly=Date.now();if(d>0&&k!=='flatwhite'&&left(k)<=0){soldOut(k);return}const had=bag[k];bag[k]=(bag[k]||0)+d;if(bag[k]<=0)delete bag[k];fresh=had?null:k;update();if(d>0){chip(btn);if(k==='croissant'&&window.__croissant)window.__croissant.hop();if(k==='flatwhite'&&window.__stalls&&window.__stalls.pour)window.__stalls.pour()}const b=$("badge");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");$("formerr").textContent=""}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-id],[data-inc],[data-dec]");if(!t)return;
   if(t.dataset.id)add(t.dataset.id,1,t);else if(t.dataset.inc)add(t.dataset.inc,1);else{const k=t.dataset.dec;add(k,-1);if(!bag[k])$("name").focus()}});
 $("slots").addEventListener("change",update);
@@ -422,16 +423,29 @@ document.querySelectorAll(".reveal").forEach((el,i)=>{if(el.classList.contains("
 })();
 </script>
 <script type="module">
-import { mountRoom } from './js/room.js?v=11';
+import { mountRoom } from './js/room.js?v=12';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stall = document.getElementById('stall'), host = document.getElementById('market3d'), lis = [...stall.querySelectorAll('.labels li')];
 // the room loads when it is nearly in view, so the top of the page never waits for it
 const near = (el, m, fn) => { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); fn(); } }, { rootMargin: m }); o.observe(el); };
+const can3d = () => { if (calm || innerWidth < 900 || /flat=1/.test(location.search) || (navigator.connection || {}).saveData) return false; try { return !!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !/soft=1/.test(location.search) }); } catch { return false; } };
 near(stall, '700px', () => {
-  const st = window.__stalls = mountRoom(host);
+  // the picture of the room shows at once. Where the computer can take it, the same room then opens up in real 3D on top of it
+  const live = can3d(), room = mountRoom(host, { lazy: live }); let cafe = null; const have = {};
+  const st = window.__stalls = {
+    onPour: null, set(k, n) { have[k] = n; room.set(k, n); if (cafe) cafe.set(k, n, Date.now() - (window.__fly || 0) > 1500); },
+    focus(id) { this.id = id; cafe ? cafe.focus(id) : room.focus(id); }, pour() { cafe ? cafe.pour() : live && !this.flat ? 0 : room.pour(); }, idAt: (x, y) => cafe ? cafe.idAt(x, y) : room.idAt(x, y),
+  };
+  const say = p => st.onPour && st.onPour(p); room.onPour = say;
+  const flat = () => { if (cafe) { const c = cafe; cafe = null; c.canvas.classList.remove('on'); setTimeout(() => c.destroy(), 500); say('idle'); } st.flat = true; room.rest().then(() => { room.focus(st.id || null); }); };
+  if (live) room.ready.then(() => import('./js/cafe3d.js?v=1')).then(m => m.mountCafe(host, { onProgress: p => room.progress(.1 + p * .9) })).then(c => {
+    for (const k in have) c.set(k, have[k], true); c.onPour = say; c.onSlow = flat; cafe = window.__cafe = c; requestAnimationFrame(() => { c.canvas.classList.add('on'); room.loaded(); if (st.id) c.focus(st.id); window.__cafeReady = true; });
+    host.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = host.getBoundingClientRect(); c.look((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); }); stall.addEventListener('pointerleave', () => c.look(0, 0));
+    new IntersectionObserver(e => c.visible(e[0].isIntersecting)).observe(host);
+  }).catch(e => { console.info('3D room not available here, showing the pictures', e && e.message); flat(); });
   window.fhSync && window.fhSync();
   const fwLeft = document.querySelector('[data-left="flatwhite"]'); let back = 0;
-  st.onPour = phase => { clearTimeout(back); fwLeft.innerHTML = phase === 'start' ? '<strong>Pouring your flat white</strong>Shot first, then the milk' : '<strong>Ready at the counter</strong>Poured when you collect'; if (phase === 'ready') back = setTimeout(() => { fwLeft.innerHTML = '<strong>Made to order</strong>Poured when you collect'; }, 4000); };
+  st.onPour = phase => { clearTimeout(back); fwLeft.innerHTML = phase === 'start' ? '<strong>Pouring your flat white</strong>Shot first, then the milk' : '<strong>Ready at the counter</strong>Poured when you collect'; if (phase === 'idle') fwLeft.innerHTML = '<strong>Made to order</strong>Poured when you collect'; if (phase === 'ready') back = setTimeout(() => { fwLeft.innerHTML = '<strong>Made to order</strong>Poured when you collect'; }, 4000); };
   let hov = null, wait = 0; const setFocus = (id, ms = 90) => { clearTimeout(wait); wait = setTimeout(() => { if (id === hov) return; hov = id; st.focus(id); lis.forEach(li => li.classList.toggle('on', li.dataset.k === id)); }, ms); };
   host.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const id = st.idAt(e.clientX, e.clientY); host.style.cursor = id ? 'pointer' : ''; if (id) setFocus(id); });
   stall.addEventListener('pointerleave', () => setFocus(null, 200));

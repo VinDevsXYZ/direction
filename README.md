@@ -9,7 +9,7 @@ Live: https://direction.vindevs.xyz
 - `after/` the directed builds
 - `index.html` a side-by-side comparison with a draggable divider
 
-The 3D scenes are rendered ahead of time in Blender, so the pages load finished pictures and short films and run no 3D engine in the browser.
+Fernhollow's room is real 3D: modelled and lit in Blender, with the light baked onto about 220,000 triangles, and drawn by a small WebGL2 viewer written for it (after/js/cafe3d.js, no libraries). It draws only while something moves. Computers and phones that cannot run it keep the pre-rendered pictures and film.
 
 Ahmed Alshafee - ahmed.medhat.alshafei@gmail.com
 
