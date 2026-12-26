@@ -12,7 +12,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Fernhollow","address":{"@type":"PostalAddress","streetAddress":"Rua dos Fanqueiros 112","addressLocality":"Lisboa","addressCountry":"PT"}}</script>
 <!-- Same brand as before: Fernhollow wordmark with cup, Inter 800, brown #8B5E3C, caramel #D4A373, cream #FFFAF5, peach #FBE7D3, dark #4A2C17. Gradients, emoji and shadows removed. -->
 <script>document.documentElement.classList.add("js")</script>
-<script type="importmap">{"imports":{"three":"../lib/three.module.min.js","three/addons/":"../lib/addons/","three/examples/jsm/":"../lib/addons/","three-mesh-bvh":"../lib/three-mesh-bvh.module.js","three-gpu-pathtracer":"../lib/three-gpu-pathtracer.module.js"}}</script>
+<link rel="preload" as="image" href="./media/cafe/hero_croissant.webp" fetchpriority="high">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238B5E3C'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='white'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{--ease:cubic-bezier(.22,1,.36,1);--rf:32px;--rc:20px;--rcard:32px;--cream:#FFFAF5;--peach:#FBE7D3;--caramel:#D4A373;--brown:#8B5E3C;--brown-d:#76502F;--dark:#4A2C17;--deep:#2B1A0E;--text:#5A4636;--muted:#8A7564;--line:#EEDFD0;--r:12px;--rb:8px}
@@ -163,8 +164,6 @@ footer .wrap{display:flex;justify-content:space-between}
 .intro .open{font-size:15px;color:var(--muted)}
 .pastry{position:relative;height:520px;margin:0}
 .stage3d{position:absolute;inset:0}
-.stage3d canvas{display:block;cursor:grab}
-.pastry .still{display:none;width:100%;height:100%;object-fit:cover;border-radius:var(--rf)}
 .pastry figcaption{position:absolute;right:0;bottom:24px;background:var(--cream);border:1px solid var(--line);border-radius:var(--rc);padding:12px 16px;display:grid;gap:4px;min-width:248px}
 .pastry figcaption b{color:var(--dark);font-size:18px}
 .pastry figcaption>span:last-child{font-size:14px;color:var(--muted)}
@@ -175,7 +174,6 @@ footer .wrap{display:flex;justify-content:space-between}
 .mhead p{color:var(--muted);font-size:15px;max-width:32ch;text-align:right}
 .stall{position:relative;height:680px;border-radius:40px;overflow:hidden;background:#F6E9D8}
 .scene3d{position:absolute;inset:0}
-.scene3d canvas{display:block}
 .labels{list-style:none}
 .labels{position:absolute;left:16px;right:16px;bottom:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .labels li{background:rgba(255,250,245,.94);border:1px solid var(--line);border-radius:24px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;transition:border-color 180ms var(--ease),transform 180ms var(--ease)}
@@ -195,8 +193,6 @@ footer .wrap{display:flex;justify-content:space-between}
 .tip.show{opacity:1;transform:translate(-50%,calc(-100% - 16px))}
 .tip b{display:block}.tip small{color:var(--muted)}
 .stall .plus{position:absolute;transform:translate(-50%,-50%)}
-.fallback{display:none}
-.no3d .fallback{display:block}.no3d .stall{display:none}.no3d .stage3d{display:none}.no3d .pastry .still{display:block}
 /* Motion: 100-250ms for controls, never over 400ms, ease-out. Reduced motion turns it all off. */
 .js .reveal{opacity:0;transform:translateY(16px);transition:opacity 320ms var(--ease),transform 320ms var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
@@ -232,6 +228,26 @@ html{overflow-x:hidden}body{overflow-x:clip}
 .cut.croi{width:min(380px,30vw);right:calc(min(380px,30vw)*-.3);bottom:20px;transform:rotate(-14deg);z-index:0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
 .visit .wrap{position:relative;z-index:1}
 @media (max-width:900px){.pastry{height:auto;margin:0 -16px}.pastry .stage3d{position:relative;inset:auto;height:340px}.pastry figcaption{position:relative;right:auto;left:auto;bottom:auto;margin:-24px 16px 0}.market .mhead{margin-bottom:72px}.stall{height:auto}.cut.nata{width:190px;top:-58px;right:8px}.cut.cup{width:240px;left:auto;right:-20px;bottom:-60px}.order{padding-bottom:120px}.cut.croi{width:220px;right:-70px;bottom:8px}.visit{padding-bottom:170px}.labels{transform:none;width:auto}}
+.pastry figcaption{right:200px;bottom:44px}
+/* finished pictures only: the room, its close-ups and the pour are rendered ahead of time */
+.market{background:linear-gradient(var(--cream) 0,#fff 300px)}
+#croissant3d{-webkit-mask-image:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent);mask-composite:intersect;display:grid;place-items:center}
+#croissant3d>*{grid-area:1/1;width:118%;max-width:none;height:auto;aspect-ratio:900/560;display:block}
+#croissant3d video{opacity:0;transition:opacity 300ms var(--ease)}#croissant3d video.on{opacity:1}
+#croissant3d.hop>*{animation:hop 380ms var(--ease)}
+@keyframes hop{35%{transform:translateY(-26px) rotate(-2deg)}}
+.stall{height:auto;aspect-ratio:1.947;max-height:min(940px,96vh);min-height:640px;background:#E9DECF}
+.scene3d{container-type:size;overflow:hidden;background:#F6E9D8 url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBACdASogABAAPu1iqU2ppaOiMAgBMB2JQBOgBHtbxqbOS8xiWp4HyQAA9u2RSqKoCDLM8L1vU3i+7qIdtJ7YSXljROg/G7X978m3cvddmMbN86CNRyxU35attfnUgy4rlMpCbxFRcGEp4/B1J9mmfahHHrSvvTKC83ZcARHruVN9xG3zGPlelqrkrTc0sKFAXSWbIAA=) center/cover;cursor:default}
+.view,.scene3d>.room{position:absolute;width:max(100cqw,194.7cqh);aspect-ratio:1.947;height:auto;left:calc((100cqw - max(100cqw,194.7cqh))*var(--fx,.5));top:calc((100cqh - max(100cqh,51.36cqw))*.5)}
+.view{opacity:0;transition:opacity 380ms var(--ease),transform 700ms var(--ease);transform:scale(1.025);pointer-events:none}
+.view.on{opacity:1;transform:none}
+.view>img,.view>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.view>video{opacity:0;transition:opacity 160ms linear}
+.view>.stock{position:absolute;display:block}
+.loading{position:absolute;left:24px;top:24px;z-index:4;background:rgba(255,250,245,.94);color:var(--dark);border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.2;display:grid;gap:8px;min-width:176px;transition:opacity 300ms var(--ease)}
+.loading i{height:2px;border-radius:1px;background:linear-gradient(90deg,var(--caramel) calc(var(--p,0)*100%),var(--line) 0)}
+.loading.off{opacity:0}
+@media (max-width:900px){.pastry figcaption{right:auto;bottom:auto}.stall{aspect-ratio:auto;max-height:none;min-height:0}.scene3d{height:auto;aspect-ratio:1.4;--fx:.22}#croissant3d>*{width:128%}}
 </style>
 </head>
 <body>
@@ -251,8 +267,7 @@ html{overflow-x:hidden}body{overflow-x:clip}
     <div class="row"><a class="btn" href="#order">Order ahead</a><span class="open" id="status"><span class="dot"></span>Open today 7:00 - 19:00</span></div>
   </div>
   <figure class="pastry reveal" aria-label="A butter croissant, turning slowly">
-    <div class="stage3d" id="croissant3d"></div>
-    <img class="still" src="../img/f_croissant.jpg" alt="Butter croissants">
+    <div class="stage3d" id="croissant3d"><img src="./media/cafe/hero_croissant.webp" width="900" height="560" alt="A glazed butter croissant"></div>
     <figcaption><span class="oven" id="oven">Out of the oven every hour</span><b>Butter croissant</b><span>Laminated in house with French butter</span></figcaption>
   </figure>
 </section>
@@ -262,7 +277,7 @@ html{overflow-x:hidden}body{overflow-x:clip}
 <section class="market" id="menu">
   <div class="wrap mhead reveal"><div><span class="eyebrow">Inside, right now</span><h2>Baked this morning</h2></div><p>One display for each thing we bake, and what is on it is what is left today. Coffee is poured to order at the counter.</p></div>
   <div class="wrap full"><img class="cut nata" src="../img/cut/nata.webp" alt="" aria-hidden="true" width="1000" height="432"><div class="stall reveal" id="stall">
-    <div class="scene3d" id="market3d" role="img" aria-label="Inside Fernhollow: three displays showing how many pastéis de nata, croissants and sourdough loaves are left today, and the espresso machine on the counter"></div>
+    <div class="scene3d" id="market3d" aria-label="Inside Fernhollow: three displays showing how many pastéis de nata, croissants and sourdough loaves are left today, and the espresso machine on the counter" role="img"><img class="room" src="./media/cafe/wide.webp" width="2200" height="1130" alt=""><div class="loading" aria-hidden="true"><span>Setting out the trays</span><i></i></div></div>
     <div class="tip" id="tip" aria-hidden="true"></div>
     <ul class="labels" aria-label="Today's counter">
       <li data-k="nata"><b>Pastel de nata</b><em>€1.50</em><span class="left" data-left="nata"></span><i class="meter"><i></i></i><button class="add" data-id="nata">Add</button></li>
@@ -271,17 +286,6 @@ html{overflow-x:hidden}body{overflow-x:clip}
       <li data-k="flatwhite"><b>Flat white</b><em>€3.00</em><span class="left" data-left="flatwhite"><strong>Made to order</strong>Poured when you collect</span><i class="meter full"><i></i></i><button class="add" data-id="flatwhite">Add</button></li>
     </ul>
   </div></div>
-  <div class="wrap fallback">
-    <div class="menu-grid">
-    <figure class="feature reveal"><img src="../img/f_nata_tall.jpg" alt="Tray of pastéis de nata"><figcaption><span class="oven">Out of the oven every hour</span><b>Pastel de nata</b><div class="buy"><em>€1.50</em><button class="add fb" data-id="nata">Add</button></div></figcaption></figure>
-    <div class="list">
-      <div class="it reveal"><div class="ph"><img src="../img/f_croissant.jpg" alt="Butter croissants"></div><div><h3>Butter croissant</h3><p>Laminated in house with French butter</p></div><div class="buy"><span>€2.20</span><button class="add fb" data-id="croissant">Add</button></div></div>
-      <div class="it reveal"><div class="ph"><img src="../img/f_sourdough.jpg" alt="Sourdough loaf"></div><div><h3>Country sourdough</h3><p>48-hour ferment, 900 g loaf</p></div><div class="buy"><span>€4.80</span><button class="add fb" data-id="sourdough">Add</button></div></div>
-      <div class="it reveal"><div class="ph"><img src="../img/f_flatwhite.jpg" alt="Flat white"></div><div><h3>Flat white</h3><p>Oat milk at no extra cost</p></div><div class="buy"><span>€3.00</span><button class="add fb" data-id="flatwhite">Add</button></div></div>
-    </div>
-  </div>
-
-  </div>
 </section>
 
 <section class="order" id="order"><div class="wrap">
@@ -418,29 +422,30 @@ document.querySelectorAll(".reveal").forEach((el,i)=>{if(el.classList.contains("
 })();
 </script>
 <script type="module">
-import { mountCroissant } from './js/croissant-hero.js';
-import { mountCafe } from './js/cafe.js';
-const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })();
-if (!gl) document.documentElement.classList.add('no3d');
-else {
-  try { await document.fonts.load('600 40px Caveat'); } catch (e) {}
-  window.__croissant = mountCroissant(document.getElementById('croissant3d'));
-  const stall = document.getElementById('stall'), host = document.getElementById('market3d');
-  const lis = [...stall.querySelectorAll('.labels li')];
-  const st = mountCafe(host, { quality: new URLSearchParams(location.search).get('q') || 'auto' });
-  if (!st) document.documentElement.classList.add('no3d');
-  else {
-    window.__stalls = st;
-    window.fhSync && window.fhSync();
-    const fwLeft = document.querySelector('[data-left="flatwhite"]');
-    st.onPour = phase => { fwLeft.innerHTML = phase === 'start' ? '<strong>Pouring your flat white</strong>Shot first, then the milk' : '<strong>Ready at the counter</strong>Poured when you collect'; if (phase === 'ready') setTimeout(() => { fwLeft.innerHTML = '<strong>Made to order</strong>Poured when you collect'; }, 4000); };
-    let hov = null; const setFocus = id => { if (id === hov) return; hov = id; st.focus(id); lis.forEach(li => li.classList.toggle('on', li.dataset.k === id)); };
-    host.addEventListener('pointermove', e => { const id = st.idAt(e.clientX, e.clientY); host.style.cursor = id ? 'pointer' : ''; if (id) setFocus(id); });
-    stall.addEventListener('pointerleave', () => setFocus(null));
-    lis.forEach(li => { li.addEventListener('pointerenter', () => setFocus(li.dataset.k)); li.addEventListener('focusin', () => setFocus(li.dataset.k)); li.addEventListener('focusout', () => setFocus(null)); });
-    host.addEventListener('click', e => { const id = st.idAt(e.clientX, e.clientY); if (!id) return; const r = stall.getBoundingClientRect(); window.fhAdd(id, e.clientX - r.left, e.clientY - r.top - 24); });
-  }
-}
+import { mountRoom } from './js/room.js?v=11';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stall = document.getElementById('stall'), host = document.getElementById('market3d'), lis = [...stall.querySelectorAll('.labels li')];
+// the room loads when it is nearly in view, so the top of the page never waits for it
+const near = (el, m, fn) => { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); fn(); } }, { rootMargin: m }); o.observe(el); };
+near(stall, '700px', () => {
+  const st = window.__stalls = mountRoom(host);
+  window.fhSync && window.fhSync();
+  const fwLeft = document.querySelector('[data-left="flatwhite"]'); let back = 0;
+  st.onPour = phase => { clearTimeout(back); fwLeft.innerHTML = phase === 'start' ? '<strong>Pouring your flat white</strong>Shot first, then the milk' : '<strong>Ready at the counter</strong>Poured when you collect'; if (phase === 'ready') back = setTimeout(() => { fwLeft.innerHTML = '<strong>Made to order</strong>Poured when you collect'; }, 4000); };
+  let hov = null, wait = 0; const setFocus = (id, ms = 90) => { clearTimeout(wait); wait = setTimeout(() => { if (id === hov) return; hov = id; st.focus(id); lis.forEach(li => li.classList.toggle('on', li.dataset.k === id)); }, ms); };
+  host.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const id = st.idAt(e.clientX, e.clientY); host.style.cursor = id ? 'pointer' : ''; if (id) setFocus(id); });
+  stall.addEventListener('pointerleave', () => setFocus(null, 200));
+  lis.forEach(li => { li.addEventListener('pointerenter', () => setFocus(li.dataset.k)); li.addEventListener('focusin', () => setFocus(li.dataset.k)); li.addEventListener('focusout', () => setFocus(null, 200)); });
+  host.addEventListener('click', e => { const id = st.idAt(e.clientX, e.clientY); if (!id) return; const r = stall.getBoundingClientRect(); window.fhAdd(id, e.clientX - r.left, e.clientY - r.top - 24); });
+});
+// the croissant: a still first, then a short film of it turning
+const cr = document.getElementById('croissant3d');
+window.__croissant = { hop() { if (calm) return; cr.classList.remove('hop'); void cr.offsetWidth; cr.classList.add('hop'); } };
+if (!calm) addEventListener('load', () => {
+  const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.disablePictureInPicture = true; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true'); v.src = './media/cafe/hero_croissant.mp4';
+  v.addEventListener('playing', () => v.classList.add('on'), { once: true }); cr.appendChild(v);
+  new IntersectionObserver(e => { if (e[0].isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }).observe(cr);
+});
 </script>
 </body>
 </html>
