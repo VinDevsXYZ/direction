@@ -233,6 +233,7 @@ html{overflow-x:hidden}body{overflow-x:clip}
 .market{background:linear-gradient(var(--cream) 0,#fff 300px)}
 #croissant3d{-webkit-mask-image:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent);mask-composite:intersect;display:grid;place-items:center}
 #croissant3d>*{grid-area:1/1;width:118%;max-width:none;height:auto;aspect-ratio:900/560;display:block}
+#croissant3d .gl{opacity:0;transition:opacity 400ms var(--ease);cursor:grab;z-index:1}#croissant3d .gl.held{cursor:grabbing}#croissant3d.live .gl{opacity:1}#croissant3d.live img{opacity:0;transition:opacity 400ms var(--ease) 200ms}
 #croissant3d video{opacity:0;transition:opacity 300ms var(--ease)}#croissant3d video.on{opacity:1}
 #croissant3d.hop>*{animation:hop 380ms var(--ease)}
 @keyframes hop{35%{transform:translateY(-26px) rotate(-2deg)}}
@@ -428,7 +429,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stall = document.getElementById('stall'), host = document.getElementById('market3d'), lis = [...stall.querySelectorAll('.labels li')];
 // the room loads when it is nearly in view, so the top of the page never waits for it
 const near = (el, m, fn) => { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); fn(); } }, { rootMargin: m }); o.observe(el); };
-const can3d = () => { if (calm || innerWidth < 900 || /flat=1/.test(location.search) || (navigator.connection || {}).saveData) return false; try { return !!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !/soft=1/.test(location.search) }); } catch { return false; } };
+const can3d = () => { if (calm || matchMedia('(hover: none) and (pointer: coarse)').matches || /flat=1/.test(location.search) || (navigator.connection || {}).saveData) return false; try { return !!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !/soft=1/.test(location.search) }); } catch { return false; } };
 near(stall, '700px', () => {
   // the picture of the room shows at once. Where the computer can take it, the same room then opens up in real 3D on top of it
   const live = can3d(), room = mountRoom(host, { lazy: live }); let cafe = null; const have = {};
@@ -438,7 +439,7 @@ near(stall, '700px', () => {
   };
   const say = p => st.onPour && st.onPour(p); room.onPour = say;
   const flat = () => { if (cafe) { const c = cafe; cafe = null; c.canvas.classList.remove('on'); setTimeout(() => c.destroy(), 500); say('idle'); } st.flat = true; room.rest().then(() => { room.focus(st.id || null); }); };
-  if (live) room.ready.then(() => import('./js/cafe3d.js?v=1')).then(m => m.mountCafe(host, { onProgress: p => room.progress(.1 + p * .9) })).then(c => {
+  if (live) room.ready.then(() => import('./js/cafe3d.js?v=3')).then(m => m.mountCafe(host, { onProgress: p => room.progress(.1 + p * .9) })).then(c => {
     for (const k in have) c.set(k, have[k], true); c.onPour = say; c.onSlow = flat; cafe = window.__cafe = c; requestAnimationFrame(() => { c.canvas.classList.add('on'); room.loaded(); if (st.id) c.focus(st.id); window.__cafeReady = true; });
     host.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = host.getBoundingClientRect(); c.look((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); }); stall.addEventListener('pointerleave', () => c.look(0, 0));
     new IntersectionObserver(e => c.visible(e[0].isIntersecting)).observe(host);
@@ -455,11 +456,13 @@ near(stall, '700px', () => {
 // the croissant: a still first, then a short film of it turning
 const cr = document.getElementById('croissant3d');
 window.__croissant = { hop() { if (calm) return; cr.classList.remove('hop'); void cr.offsetWidth; cr.classList.add('hop'); } };
-if (!calm) addEventListener('load', () => {
+const film = () => {
   const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.disablePictureInPicture = true; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true'); v.src = './media/cafe/hero_croissant.mp4';
   v.addEventListener('playing', () => v.classList.add('on'), { once: true }); cr.appendChild(v);
   new IntersectionObserver(e => { if (e[0].isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }).observe(cr);
-});
+};
+const cr3d = () => { if (/flat=1/.test(location.search) || (navigator.connection || {}).saveData) return false; try { return !!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !/soft=1/.test(location.search) }); } catch { return false; } };
+if (!calm) addEventListener('load', () => { if (!cr3d()) return film(); import('./js/cafe3d.js?v=3').then(m => m.mountPastry(cr)).then(c => { window.__hero = c; const h = window.__croissant.hop; window.__croissant.hop = () => c.hop(); requestAnimationFrame(() => cr.classList.add('live')); }).catch(film); });
 </script>
 </body>
 </html>

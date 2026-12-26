@@ -70,12 +70,12 @@ const trs = (p, z = 0, x = 0, s = 1) => { const c = Math.cos(z), d = Math.sin(z)
 const G = 9.81;
 // where the film's cameras stood, plus the barista's side of the counter
 const CAM = {
-  wide: { p: [.16, -3.30, 1.58], l: [.04, 6.5, 1.58], f: 28, sx: -.012, sy: -.060, par: [.34, .16] },
-  nata: { p: [-.66, -.33, 1.24], l: [-1.00, .45, .80], f: 36, sx: 0, sy: -.080, par: [.16, .09] },
-  croissant: { p: [-.74, 1.26, 1.27], l: [-1.12, 2.15, .82], f: 37, sx: 0, sy: -.095, par: [.16, .09] },
-  sourdough: { p: [-.66, 2.42, 1.44], l: [-1.25, 3.95, 1.06], f: 35, sx: 0, sy: -.062, par: [.16, .09] },
-  machine: { p: [1.865, .800, 1.500], l: [1.500, 1.128, 1.215], f: 46, sx: 0, sy: -.05, par: [.10, .06] },
-  pour: { p: [1.850, .690, 1.372], l: [1.552, .738, 1.056], f: 46, sx: 0, sy: -.075, par: [.07, .05] },
+  wide: { k: 1, p: [.16, -3.30, 1.58], l: [.04, 6.5, 1.58], f: 28, sx: -.012, sy: -.060, par: [.34, .16] },
+  nata: { k: 0, p: [-.66, -.33, 1.24], l: [-1.00, .45, .80], f: 36, sx: 0, sy: -.080, par: [.16, .09] },
+  croissant: { k: 0, p: [-.74, 1.26, 1.27], l: [-1.12, 2.15, .82], f: 37, sx: 0, sy: -.095, par: [.16, .09] },
+  sourdough: { k: 0, p: [-.66, 2.42, 1.44], l: [-1.25, 3.95, 1.06], f: 35, sx: 0, sy: -.062, par: [.16, .09] },
+  machine: { k: 0, p: [1.865, .800, 1.500], l: [1.500, 1.128, 1.215], f: 46, sx: 0, sy: -.05, par: [.10, .06] },
+  pour: { k: 0, p: [1.850, .690, 1.372], l: [1.552, .738, 1.056], f: 46, sx: 0, sy: -.075, par: [.07, .05] },
 };
 export async function mountCafe(host, { base = './media/cafe3d/', onProgress = () => {}, aspect = 1.947, dprCap = 1.5 } = {}) {
   const cv = document.createElement('canvas'); cv.className = 'gl'; cv.setAttribute('aria-hidden', 'true');
@@ -128,18 +128,18 @@ export async function mountCafe(host, { base = './media/cafe3d/', onProgress = (
   // --- the paper bag on the end of the counter, and the coffee corner
   const CH = .9804, BAG = [1.27, -.34, CH], BOARD = [1.555, .735, CH], TURN = 1.30, GROUP = [1.508, 1.13, 1.1364]; let bagIn = 0, bagS = 0, bump = 0;
   // --- camera
-  let W = 1, Hh = 1, dpr = 1; const cam = { p: [...CAM.wide.p], l: [...CAM.wide.l], f: 28, sx: -.012, sy: -.06, par: [...CAM.wide.par] }; let from = null, to = 'wide', ct = 1, cd = 1, via = null; const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+  let W = 1, Hh = 1, dpr = 1; const cam = { k: 1, p: [...CAM.wide.p], l: [...CAM.wide.l], f: 28, sx: -.012, sy: -.06, par: [...CAM.wide.par] }; let from = null, to = 'wide', ct = 1, cd = 1, via = null; const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
   const fly = (k, d) => { if (k === to && ct >= 1) return; const a = CAM[k]; from = { ...cam, p: [...cam.p], l: [...cam.l], par: [...cam.par] }; const across = (from.p[0] > 1.2) !== (a.p[0] > 1.2); via = across ? [1.62, -1.05, 2.06] : null; const D = Math.hypot(...sub(a.p, from.p)); cd = d || (across ? 2.3 : Math.min(1.7, .65 + D * .28)); to = k; ct = 0; wake(); };
   function camera(dt) {
     if (ct < 1) { ct = Math.min(1, ct + dt / cd); const e = ct < .5 ? 4 * ct ** 3 : 1 - (-2 * ct + 2) ** 3 / 2, a = CAM[to]; const p = via ? m3(m3(from.p, via, e), m3(via, a.p, e), e) : m3(from.p, a.p, e); cam.p = p;
       // turn at an even pace: blend the directions, not the far away points they look at
-      const d0 = sub(from.l, from.p), d1 = sub(a.l, a.p), n0 = Math.min(3, Math.hypot(...d0)), n1 = Math.min(3, Math.hypot(...d1)), h0 = Math.atan2(d0[0], d0[1]); let h1 = Math.atan2(d1[0], d1[1]); if (via) { if (h1 > 0 && h0 < 1 && a.p[0] > 1.2) h1 -= 6.2831853; if (from.p[0] > 1.2 && h0 < 0) h1 = h1; } const v0 = Math.atan2(d0[2], Math.hypot(d0[0], d0[1])), v1 = Math.atan2(d1[2], Math.hypot(d1[0], d1[1])), h = mix(h0, h1, e), v = mix(v0, v1, e), r = mix(n0, n1, e); cam.l = [p[0] + Math.sin(h) * Math.cos(v) * r, p[1] + Math.cos(h) * Math.cos(v) * r, p[2] + Math.sin(v) * r]; for (const k of ['f', 'sx', 'sy']) cam[k] = mix(from[k], a[k], e); cam.par = [mix(from.par[0], a.par[0], e), mix(from.par[1], a.par[1], e)]; }
+      const d0 = sub(from.l, from.p), d1 = sub(a.l, a.p), n0 = Math.min(3, Math.hypot(...d0)), n1 = Math.min(3, Math.hypot(...d1)), h0 = Math.atan2(d0[0], d0[1]); let h1 = Math.atan2(d1[0], d1[1]); if (via) { if (h1 > 0 && h0 < 1 && a.p[0] > 1.2) h1 -= 6.2831853; if (from.p[0] > 1.2 && h0 < 0) h1 = h1; } const v0 = Math.atan2(d0[2], Math.hypot(d0[0], d0[1])), v1 = Math.atan2(d1[2], Math.hypot(d1[0], d1[1])), h = mix(h0, h1, e), v = mix(v0, v1, e), r = mix(n0, n1, e); cam.l = [p[0] + Math.sin(h) * Math.cos(v) * r, p[1] + Math.cos(h) * Math.cos(v) * r, p[2] + Math.sin(v) * r]; for (const k of ['f', 'sx', 'sy', 'k']) cam[k] = mix(from[k], a[k], e); cam.par = [mix(from.par[0], a.par[0], e), mix(from.par[1], a.par[1], e)]; }
     const k = 1 - Math.exp(-dt * 5); ptr.x += (ptr.tx - ptr.x) * k; ptr.y += (ptr.ty - ptr.y) * k;
   }
   let VP, eye, right, up;
   function view() {
     const fw0 = nrm(sub(cam.l, cam.p)), r0 = nrm(cross(fw0, [0, 0, 1])), u0 = cross(r0, fw0); eye = [0, 1, 2].map(i => cam.p[i] + r0[i] * ptr.x * cam.par[0] - u0[i] * ptr.y * cam.par[1]); const D = Math.min(3.2, Math.hypot(...sub(cam.l, cam.p))), aim = [0, 1, 2].map(i => cam.p[i] + fw0[i] * D); const f = nrm(sub(aim, eye)); right = nrm(cross(f, [0, 0, 1])); up = cross(right, f);
-    const fx = parseFloat(getComputedStyle(host).getPropertyValue('--fx')) || .5, A = W / Hh, hx = 18 / cam.f, hy = hx / aspect, sx = cam.sx * 2 * hx, sy = cam.sy * 2 * hx; let hw = hx, hh = hy; if (A > aspect) hh = hx / A; else hw = hy * A; const ox = sx + (hx - hw) * (2 * fx - 1), n = .05, z = 40, l = (ox - hw) * n, r = (ox + hw) * n, b = (sy - hh) * n, t = (sy + hh) * n;
+    const fx = mix(.5, parseFloat(getComputedStyle(host).getPropertyValue('--fx')) || .5, cam.k), A = W / Hh, hx = 18 / cam.f, hy = hx / aspect, sx = cam.sx * 2 * hx, sy = cam.sy * 2 * hx; let hw = hx, hh = hy; if (A > aspect) hh = hx / A; else hw = hy * A; const ox = sx + (hx - hw) * (2 * fx - 1), n = .05, z = 40, l = (ox - hw) * n, r = (ox + hw) * n, b = (sy - hh) * n, t = (sy + hh) * n;
     const P = new Float32Array([2 * n / (r - l), 0, 0, 0, 0, 2 * n / (t - b), 0, 0, (r + l) / (r - l), (t + b) / (t - b), -(z + n) / (z - n), -1, 0, 0, -2 * z * n / (z - n), 0]), V = new Float32Array([right[0], up[0], -f[0], 0, right[1], up[1], -f[1], 0, right[2], up[2], -f[2], 0, -(right[0] * eye[0] + right[1] * eye[1] + right[2] * eye[2]), -(up[0] * eye[0] + up[1] * eye[1] + up[2] * eye[2]), f[0] * eye[0] + f[1] * eye[1] + f[2] * eye[2], 1]); VP = mul(P, V);
   }
   // --- pastries leaving and coming back
@@ -208,7 +208,7 @@ export async function mountCafe(host, { base = './media/cafe3d/', onProgress = (
     idAt(cx, cy) { if (focusId) return focusId === 'machine' ? 'flatwhite' : focusId; if (!VP) return null; const r = host.getBoundingClientRect(), x = (cx - r.left) / r.width, y = (cy - r.top) / r.height; for (const k in HIT) { let a = 9, b = 9, c = -9, d = -9; const [p, q] = HIT[k]; for (let i = 0; i < 8; i++) { const s = project([i & 1 ? q[0] : p[0], i & 2 ? q[1] : p[1], i & 4 ? q[2] : p[2]]); if (s[2] <= 0) continue; a = Math.min(a, s[0]); c = Math.max(c, s[0]); b = Math.min(b, s[1]); d = Math.max(d, s[1]); } if (x > a && x < c && y > b && y < d) return k; } return null; },
     visible(v) { seen = v; if (v) wake(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } },
     // for tests: jump to a view or a moment and draw it
-    jump(o) { if (o.view) { const a = CAM[o.view]; cam.p = [...a.p]; cam.l = [...a.l]; cam.f = a.f; cam.sx = a.sx; cam.sy = a.sy; cam.par = [...a.par]; to = o.view; ct = 1; } if (o.ptr) { ptr.x = ptr.tx = o.ptr[0]; ptr.y = ptr.ty = o.ptr[1]; } if (o.step) { for (let t = 0; t < o.step; t += 1 / 60) { camera(1 / 60); flights(1 / 60); coffee(1 / 60); } } render(); },
+    jump(o) { if (o.view) { const a = CAM[o.view]; cam.p = [...a.p]; cam.l = [...a.l]; cam.f = a.f; cam.sx = a.sx; cam.sy = a.sy; cam.par = [...a.par]; cam.k = a.k; to = o.view; ct = 1; } if (o.ptr) { ptr.x = ptr.tx = o.ptr[0]; ptr.y = ptr.ty = o.ptr[1]; } if (o.step) { for (let t = 0; t < o.step; t += 1 / 60) { camera(1 / 60); flights(1 / 60); coffee(1 / 60); } } render(); },
     destroy() { dead = true; if (raf) cancelAnimationFrame(raf); const e = gl.getExtension('WEBGL_lose_context'); e && e.loseContext(); cv.remove(); },
   };
   const ld = host.querySelector('.loading'); ld ? host.insertBefore(cv, ld) : host.appendChild(cv); size(); new ResizeObserver(() => { if (!dead) size(); }).observe(host); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead) { dead = true; api.onSlow && api.onSlow(); } });
@@ -223,12 +223,12 @@ layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) i
 in vec3 P,N; in vec2 T; out vec4 o; uniform mat4 uW; uniform vec3 uEye; uniform sampler2D uAlb,uNrm,uEnv; uniform highp sampler3D uLut;
 vec3 env(vec3 d,float l){ return textureLod(uEnv,vec2(.5+atan(d.x,d.y)/6.2831853,.5+asin(clamp(d.z,-1.,1.))/3.14159265),l).rgb; }
 void main(){ vec4 a=texture(uAlb,T); vec4 q=texture(uNrm,T); vec3 n=normalize(mat3(uW)*(q.rgb*2.-1.)), v=normalize(uEye-P); float ao=a.a; vec3 K=normalize(vec3(-.52,.02,.50)), B=normalize(vec3(.30,.60,.42)), F=normalize(vec3(.25,-.8,.45));
- vec3 e=env(normalize(vec3(n.x,-n.y,n.z)),3.); e=mix(e,vec3(dot(e,vec3(.33))),.45); vec3 l=e*1.05*ao+vec3(1.5,1.36,1.16)*max((dot(n,K)+.10)/1.1,0.)*mix(ao,1.,.45)+vec3(1.05,1.,.92)*max(dot(n,B),0.)*mix(ao,1.,.4)+vec3(.42,.40,.37)*max(dot(n,F),0.)*ao;
- l+=vec3(1.,.42,.16)*.10*(1.-abs(dot(n,K)));                                     // light soaking through the thin edges
- vec3 r=reflect(-v,n); float f=.04+.5*pow(1.-max(dot(n,v),0.),5.); vec3 s=(env(vec3(r.x,-r.y,r.z),1.6)*.9+vec3(3.4,3.2,2.9)*pow(max(dot(r,K),0.),26.)+vec3(3.6,3.5,3.3)*pow(max(dot(r,B),0.),20.))*f*ao;
+ vec3 e=env(normalize(vec3(n.x,-n.y,n.z)),3.); e=mix(e,vec3(dot(e,vec3(.33))),.45); vec3 l=e*.95*ao+vec3(1.75,1.52,1.20)*max((dot(n,K)+.14)/1.14,0.)*mix(ao,1.,.35)+vec3(1.15,1.05,.90)*max(dot(n,B),0.)*mix(ao,1.,.3)+vec3(.85,.76,.62)*max((dot(n,F)+.2)/1.2,0.)*ao; a.rgb=pow(a.rgb,vec3(.93)); float lm=dot(a.rgb,vec3(.3,.59,.11)); a.rgb=max(mix(vec3(lm),a.rgb,1.22),0.); a.rgb*=mix(vec3(1.42,1.0,.80),vec3(1.),smoothstep(.02,.22,lm));
+ l+=vec3(1.,.42,.16)*.22*(1.-abs(dot(n,K)));                                     // light soaking through the thin edges
+ vec3 r=reflect(-v,n); float f=.034+.30*pow(1.-max(dot(n,v),0.),5.); vec3 s=(env(vec3(r.x,-r.y,r.z),1.6)*vec3(.62,.52,.42)+vec3(3.4,3.2,2.9)*pow(max(dot(r,K),0.),40.)+vec3(3.6,3.5,3.3)*pow(max(dot(r,B),0.),34.))*f*ao*ao;
  vec3 c=a.rgb*l+s; c=clamp((log2(max(c,1e-5))+10.)/16.5,0.,1.); o=vec4(texture(uLut,c*(32./33.)+.5/33.).rgb,1.); }`, vq = `${V4}
 layout(location=0) in vec2 q; uniform mat4 uVP; uniform vec4 uS; out vec2 T; void main(){ T=q; gl_Position=uVP*vec4(q*uS.xy*2.1,0.,1.); }`, fq = `${V4}
-in vec2 T; out vec4 o; uniform float uA; uniform vec4 uS; void main(){ float c=cos(uA),s=sin(uA); vec2 p=mat2(c,-s,s,c)*(T*uS.xy*2.1); p.y+=.012*(1.-abs(p.x)*9.); vec2 q=p/vec2(.074,.034); float d=length(q); float a=.60*exp(-pow(d*.86,3.4))+.22*exp(-d*d*.55)*smoothstep(1.,.55,length(T)); o=vec4(vec3(.17,.085,.035)*a,a); }`;
+in vec2 T; out vec4 o; uniform float uA; uniform vec4 uS; void main(){ float c=cos(uA),s=sin(uA); vec2 p=mat2(c,-s,s,c)*(T*uS.xy*2.1); p.y+=.012*(1.-abs(p.x)*9.); vec2 q=p/vec2(.074,.034); float d=length(q); float a=.30*exp(-pow(d*.94,3.6))+.10*exp(-d*d*.42)*smoothstep(1.,.45,length(T)); o=vec4(vec3(.17,.085,.035)*a,a); }`;
   const mk = (a, b) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, a], [gl.FRAGMENT_SHADER, b]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); } gl.linkProgram(p); return n => gl.getUniformLocation(p, n), { p, u: n => gl.getUniformLocation(p, n) }; }, A = mk(vs, fs), S = mk(vq, fq);
   const tx = (i, s) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, s ? gl.SRGB8_ALPHA8 : gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, i); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); const e = gl.getExtension('EXT_texture_filter_anisotropic'); e && gl.texParameterf(gl.TEXTURE_2D, e.TEXTURE_MAX_ANISOTROPY_EXT, 4); return t; }, tc = tx(col, true), tn = tx(nm, false);
   const te = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, te); let o = H.env.o; for (let l = 0; l < H.env.n; l++) { const w = H.env.w >> l, h = H.env.h >> l; gl.texImage2D(gl.TEXTURE_2D, l, gl.RGB9_E5, w, h, 0, gl.RGB, gl.UNSIGNED_INT_5_9_9_9_REV, new Uint32Array(bin, o, w * h)); o += w * h * 4; } gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, H.env.n - 1); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
