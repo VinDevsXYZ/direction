@@ -163,6 +163,40 @@ tr.flash td{animation:fl 400ms var(--ease)}
 @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}*,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important}}
 @media (max-width:900px){.tag{width:104px}.toast{white-space:normal;width:calc(100% - 32px)}.hint{padding:0 16px 16px}.wrap{padding:0 16px}.hero,.pricing .wrap,.plans,.steps{grid-template-columns:1fr;gap:24px}.hero h1{font-size:40px}nav a.l{display:none}.app{grid-template-columns:1fr;margin:0 16px}.side{display:none}.main{padding:16px}.bar{width:100%}.top{flex-direction:column;gap:12px}.top .meta{text-align:left}.end .btn{background:var(--p400);color:var(--navy)}.end .btn:hover{background:var(--p300)}
 .end .wrap{flex-direction:column;align-items:flex-start}.how h2,.pricing h2,.end h2{font-size:30px}}
+
+/* heritage layer: Caslon for words that carry weight, ledger rules, engraved guilloche */
+.serif,h1,h2,.plan .pr,.top strong{font-family:"Libre Caslon",Georgia,serif;letter-spacing:-.01em}
+h1,h2{font-weight:400}
+.hero h1{font-size:68px;line-height:1.04}
+.hero h1 em,h2 em{font-style:italic;color:var(--p700)}
+.kicker{display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+.rule{height:4px;border-top:1px solid var(--navy);border-bottom:1px solid var(--navy);opacity:.85}
+.hero{padding-bottom:48px}
+.top strong{font-weight:400;font-size:52px;font-variant-numeric:lining-nums proportional-nums}
+.top .meta{text-align:left;margin-top:12px;font-size:14px;line-height:1.6;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.top{display:block;min-height:152px;padding-right:220px}
+.bar{display:none}
+.stage{position:relative;padding-top:136px;background-color:var(--navy);background-image:var(--engrave);background-size:520px;background-position:center -120px}
+.stage .hint{position:absolute;left:0;right:0;top:48px}
+.appwrap{position:relative;max-width:1104px;margin:0 auto}
+.dial{position:absolute;right:-72px;top:-112px;width:264px;height:264px;z-index:4;filter:drop-shadow(0 18px 30px rgba(15,12,41,.35))}
+.dial svg{display:block;width:100%;height:100%;overflow:visible}
+.dial .needle{transform-origin:150px 150px;transition:transform 900ms cubic-bezier(.34,1.42,.5,1)}
+.dial .arc{transition:stroke-dashoffset 900ms var(--ease)}
+.callout{position:absolute;right:204px;top:-92px;z-index:4;color:var(--on-navy);font-size:13px;text-align:right;line-height:1.4;white-space:nowrap}
+.callout b{display:block;font:400 22px/1.2 "Libre Caslon",Georgia,serif;color:#fff}
+.callout.done b{color:#7EE2B0}
+.callout::after{content:"";position:absolute;right:-48px;top:24px;width:40px;border-top:1px solid rgba(169,166,201,.6)}
+.steps div{border-top:0;padding-top:20px;position:relative}
+.steps div::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-top:1px solid var(--navy);border-bottom:1px solid var(--navy)}
+.steps .n{font:italic 400 22px/1 "Libre Caslon",Georgia,serif;color:var(--p700)}
+.how h2{font-size:44px}
+.plan .pr{font-weight:400;font-size:44px}
+.plan.main{border:1px solid var(--navy);box-shadow:inset 0 0 0 4px var(--white),inset 0 0 0 5px var(--navy)}
+.end{background-image:var(--engrave);background-size:420px;background-position:right -80px center}
+.end h2{font-weight:400;font-size:40px}
+@media (max-width:900px){.hero h1{font-size:44px}.stage{padding-top:24px}.stage .hint{position:static}.appwrap{display:flex;flex-direction:column;align-items:center}.dial{position:relative;right:auto;top:auto;width:220px;height:220px;margin:8px 0 -32px}.main{padding-top:48px}.callout{position:static;text-align:center;margin-top:16px}.callout::after{display:none}.top{padding-right:0;min-height:0}.app{width:100%}}
+@media (prefers-reduced-motion:reduce){.dial .needle,.dial .arc{transition:none}}
 </style>
 </head>
 <body>
@@ -173,16 +207,19 @@ tr.flash td{animation:fl 400ms var(--ease)}
   <a class="btn sm quiet" href="#">Start free</a>
 </nav>
 <section class="hero reveal">
-  <h1>Know what to set aside for tax, every quarter.</h1>
+  <h1><span class="kicker">Bookkeeping for freelancers</span>Know what to set aside for tax, <em>every quarter.</em></h1>
   <div>
     <p>Tallyhook reads your business bank account, sorts every payment into an expense category and keeps a running tax figure for the quarter.</p>
     <div class="row"><a class="btn" href="#">Start free</a><a class="btn quiet" href="#">See a sample quarter</a></div>
   </div>
 </section>
+<div class="rule"></div>
 </div>
 
 <div class="stage">
   <p class="hint">This is the product, live. <b>Re-sort a payment, attach a receipt or sync the bank</b> and watch the tax figure follow.</p>
+  <div class="appwrap">
+  <div class="dial" id="dial" role="img" aria-label="Tax pot"></div>
   <section class="app reveal" aria-label="Tallyhook demo, quarter view">
     <div class="side">
       <button class="qsel" id="qsel" aria-label="Switch quarter">Q1 2027 <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -195,7 +232,7 @@ tr.flash td{animation:fl 400ms var(--ease)}
     <div class="main" id="main" tabindex="-1">
       <div class="top">
         <div><small id="figlabel">Set aside for tax this quarter</small><strong class="num" id="fig" aria-live="polite">€3,417</strong><div class="bar"><i id="barfill"></i></div><small style="margin-top:8px" id="pot">€2,320 already moved to your tax pot</small></div>
-        <div class="meta num">Income <b id="inc">€14,850</b><br>Expenses <b id="exp">€2,196</b><br><span class="rate">At your 27% rate</span><br><button class="sync" id="sync">Synced 07:02 - Sync now</button></div>
+        <div class="meta num"><span>Income <b id="inc">€14,850</b></span><span>Expenses <b id="exp">€2,196</b></span><span class="rate">At your 27% rate</span><button class="sync" id="sync">Synced 07:02 - Sync now</button></div>
       </div>
       <div id="closed"></div>
       <table class="num">
@@ -205,14 +242,15 @@ tr.flash td{animation:fl 400ms var(--ease)}
     </div>
     <div class="toast" id="toast" role="status"><span id="toastmsg"></span><button id="undo">Undo</button></div>
   </section>
+  </div>
 </div>
 
 <section class="how" id="how"><div class="wrap">
-  <h2>From a card payment to a number you can put aside</h2>
+  <h2>From a card payment to a number you can <em>put aside</em></h2>
   <div class="steps">
-    <div class="reveal"><span class="n">01</span><h3>Connect your account</h3><p>Read-only access through Open Banking. Tallyhook can see payments, never move money.</p></div>
-    <div class="reveal"><span class="n">02</span><h3>Payments sort themselves</h3><p>Each morning new payments are filed by merchant. Change one and the rest from that merchant follow.</p></div>
-    <div class="reveal"><span class="n">03</span><h3>Watch the tax figure</h3><p>Income minus allowable expenses, at your tax band, updated every day of the quarter.</p></div>
+    <div class="reveal"><span class="n">I.</span><h3>Connect your account</h3><p>Read-only access through Open Banking. Tallyhook can see payments, never move money.</p></div>
+    <div class="reveal"><span class="n">II.</span><h3>Payments sort themselves</h3><p>Each morning new payments are filed by merchant. Change one and the rest from that merchant follow.</p></div>
+    <div class="reveal"><span class="n">III.</span><h3>Watch the tax figure</h3><p>Income minus allowable expenses, at your tax band, updated every day of the quarter.</p></div>
   </div>
 </div></section>
 
@@ -226,6 +264,68 @@ tr.flash td{animation:fl 400ms var(--ease)}
 
 <section class="end"><div class="wrap"><div><h2>Connect your account and see last month sorted.</h2><p>No card needed. Disconnect any time from Settings.</p></div><a class="btn" href="#">Start free</a></div></section>
 <footer><div class="wrap"><span>Tallyhook</span><span>Privacy - Terms</span></div></footer>
+
+<script>
+(()=>{
+// Engraved tax-pot dial: guilloche rosette, a ledger scale in old-style figures, a sprung needle.
+const NS='http://www.w3.org/2000/svg',C=150,A0=-225,SWEEP=270;
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const pol=(r,deg)=>{const a=deg*Math.PI/180;return[C+r*Math.cos(a),C+r*Math.sin(a)]};
+function wave(r,amp,lobes,phase,n=360){let d='';for(let i=0;i<=n;i++){const t=i/n*Math.PI*2,rr=r+amp*Math.sin(lobes*t+phase);d+=(i?'L':'M')+(C+rr*Math.cos(t)).toFixed(2)+' '+(C+rr*Math.sin(t)).toFixed(2)}return d+'Z'}
+function rosette(R,r,d,turns,n=900){let p='';for(let i=0;i<=n;i++){const t=i/n*Math.PI*2*turns,x=(R-r)*Math.cos(t)+d*Math.cos((R-r)/r*t),y=(R-r)*Math.sin(t)-d*Math.sin((R-r)/r*t);p+=(i?'L':'M')+(C+x).toFixed(2)+' '+(C+y).toFixed(2)}return p}
+const host=document.getElementById('dial'),svg=el('svg',{viewBox:'0 0 300 300','aria-hidden':'true'},host);
+const defs=el('defs',{},svg);
+const g1=el('linearGradient',{id:'dg',x1:0,y1:0,x2:1,y2:1},defs);el('stop',{offset:0,'stop-color':'#A855F7'},g1);el('stop',{offset:1,'stop-color':'#EC4899'},g1);
+const br=el('radialGradient',{id:'brass',cx:.35,cy:.3,r:.8},defs);el('stop',{offset:0,'stop-color':'#FFF4D6'},br);el('stop',{offset:.5,'stop-color':'#C9A45C'},br);el('stop',{offset:1,'stop-color':'#6E5320'},br);
+const bz=el('radialGradient',{id:'bez',cx:.5,cy:.4,r:.6},defs);el('stop',{offset:.75,'stop-color':'#1B1744'},bz);el('stop',{offset:1,'stop-color':'#0A081E'},bz);
+// bezel with a guilloche band
+el('circle',{cx:C,cy:C,r:148,fill:'url(#bez)'},svg);
+const band=el('g',{fill:'none',stroke:'#A9A6C9','stroke-width':.45,opacity:.55},svg);
+for(let j=0;j<14;j++)el('path',{d:wave(134,7,18,j*Math.PI*2/14)},band);
+el('circle',{cx:C,cy:C,r:147.5,fill:'none',stroke:'#3A3570','stroke-width':1},svg);
+el('circle',{cx:C,cy:C,r:121,fill:'none',stroke:'#C9A45C','stroke-width':1.2},svg);
+// face
+el('circle',{cx:C,cy:C,r:120,fill:'#FBFAFD'},svg);
+const sun=el('g',{stroke:'#0F0C29','stroke-width':.25,opacity:.08},svg);
+for(let i=0;i<180;i++){const[a,b]=pol(40,i*2),[c,d]=pol(118,i*2);el('line',{x1:a,y1:b,x2:c,y2:d},sun)}
+const ros=el('g',{fill:'none',stroke:'url(#dg)','stroke-width':.4,opacity:.7},svg);
+for(let j=0;j<20;j++)el('path',{d:wave(70,11,10,j*Math.PI*2/20)},ros);
+el('path',{d:rosette(45,13,15,13,3600)},ros);
+// scale: track, filled arc, ticks, old-style numerals
+const R=106,len=2*Math.PI*R*SWEEP/360;
+const arcD=(r)=>{const[a,b]=pol(r,A0),[c,d]=pol(r,A0+SWEEP);return`M${a} ${b}A${r} ${r} 0 1 1 ${c} ${d}`};
+el('path',{d:arcD(R),fill:'none',stroke:'#E6E4EF','stroke-width':4},svg);
+const arc=el('path',{d:arcD(R),fill:'none',stroke:'url(#dg)','stroke-width':4,'stroke-linecap':'round','stroke-dasharray':len,'stroke-dashoffset':len,class:'arc'},svg);
+for(let i=0;i<=50;i++){const deg=A0+SWEEP*i/50,maj=i%5===0,[a,b]=pol(maj?96:100,deg),[c,d]=pol(112,deg);el('line',{x1:a,y1:b,x2:c,y2:d,stroke:'#0F0C29','stroke-width':maj?1.1:.5},svg)
+  if(maj){const[x,y]=pol(85,deg),t=el('text',{x,y,'text-anchor':'middle','dominant-baseline':'central','font-family':'Libre Caslon, Georgia, serif','font-size':10.5,fill:'#0F0C29',style:'font-variant-numeric:oldstyle-nums'},svg);t.textContent=i*2}}
+// legend on an engraved plate in the gap at the bottom
+el('rect',{x:96,y:183,width:108,height:60,rx:6,fill:'#FBFAFD',stroke:'#0F0C29','stroke-width':.5,'stroke-opacity':.35},svg);
+el('rect',{x:99,y:186,width:102,height:54,rx:4,fill:'none',stroke:'#0F0C29','stroke-width':.3,'stroke-opacity':.25},svg);
+const lab=(y,txt,sz,fam,fill,extra={})=>{const t=el('text',{x:C,y,'text-anchor':'middle','font-family':fam,'font-size':sz,fill,...extra},svg);t.textContent=txt;return t};
+lab(197,'IN YOUR TAX POT',7,'Inter, sans-serif','#6E6B8C',{'letter-spacing':1.6,'font-weight':600});
+const amt=lab(219,'',19,'Libre Caslon, Georgia, serif','#0F0C29');
+const of=lab(234,'',8.5,'Inter, sans-serif','#6E6B8C');
+// needle
+const nd=el('g',{class:'needle'},svg);
+el('path',{d:`M${C-1.6} ${C+22}L${C-.7} ${C-98}L${C} ${C-104}L${C+.7} ${C-98}L${C+1.6} ${C+22}Z`,fill:'#0F0C29'},nd);
+el('circle',{cx:C,cy:C+22,r:5,fill:'#0F0C29'},nd);
+el('circle',{cx:C,cy:C,r:7,fill:'url(#brass)',stroke:'#6E5320','stroke-width':.6},svg);
+el('circle',{cx:C,cy:C,r:2,fill:'#3A2C10'},svg);
+const fmt=n=>'€'+Math.round(n).toLocaleString('en-IE');
+const potEl=document.getElementById('pot');
+function set(fig,pot){const pct=fig>0?Math.min(1,pot/fig):1;
+  nd.style.transform=`rotate(${A0+90+SWEEP*pct}deg)`;arc.style.strokeDashoffset=len*(1-pct);
+  amt.textContent=fmt(pot);of.textContent=Math.round(pct*100)+'% of '+fmt(fig)+' this quarter';
+  const left=Math.max(0,fig-pot);
+  potEl.textContent=fmt(pot)+' already in your tax pot - '+(left<1?'the quarter is covered':fmt(left)+' still to move');
+  host.setAttribute('aria-label','Tax pot: '+fmt(pot)+' set aside, '+Math.round(pct*100)+' percent of '+fmt(fig)+'. '+(left<1?'Fully covered.':fmt(left)+' still to move.'))}
+nd.style.transform=`rotate(${A0+90}deg)`;
+addEventListener('tally',e=>set(e.detail.fig,e.detail.pot));
+// engraved background tile shared by the navy bands
+const tile=`<svg xmlns='${NS}' viewBox='0 0 300 300'><g fill='none' stroke='%23A9A6C9' stroke-width='.5' opacity='.09'>`+Array.from({length:16},(_,j)=>`<path d='${wave(120,16,12,j*Math.PI/8,240)}'/>`).join('')+'</g></svg>';
+document.documentElement.style.setProperty('--engrave',`url("data:image/svg+xml,${tile.replace(/"/g,"'").replace(/#/g,'%23')}")`);
+})();
+</script>
 <script>
 (()=>{
 const RATE=.27,POT=2320,BASE_INC=12450,BASE_EXP=1927.5;
@@ -250,7 +350,7 @@ let flashId=null;
 function render(newId){
   if(q!=="Q1")return;
   const T=totals();tween($("fig"),"fig",T.fig);tween($("inc"),"inc",T.inc);tween($("exp"),"exp",T.exp);
-  $("barfill").style.width=Math.min(100,POT/T.fig*100)+"%";
+  $("barfill").style.width=Math.min(100,POT/T.fig*100)+"%";dispatchEvent(new CustomEvent("tally",{detail:{fig:T.fig,pot:POT}}));
   const n=needs();$("nrev").textContent=n;$("nrev").classList.toggle("zero",n===0);$("nrcpt").textContent=receipts;$("npay").textContent=142+(synced?1:0);
   const list=view==="review"?rows.filter(r=>r.c==="none"||r.rc===false):rows;
   $("rows").innerHTML=list.length?list.map(r=>{const C=CATS[r.c],cnt=r.grp?" ("+(1+r.grp.length)+" payments)":"";
