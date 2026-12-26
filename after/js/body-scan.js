@@ -197,7 +197,7 @@ export async function mountScan(host, { data = '../data/', file = 'body' } = {})
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coarse = matchMedia('(pointer: coarse)').matches;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.25 : 1.35));
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   
   host.appendChild(renderer.domElement);
@@ -271,7 +271,7 @@ export async function mountScan(host, { data = '../data/', file = 'body' } = {})
   // ---------- state ----------
   const S = { area: null, phase: 'idle', t0: 0, view: { ...IDLE, t: IDLE.t.clone() }, cur: { t: IDLE.t.clone(), d: IDLE.d, ry: IDLE.ry }, drag: 0, dragV: 0 };
   const api = { onFrame: null, anchors: {} };
-  function size() { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); composer.setSize(w, h); bloom.resolution.set(w / 2, h / 2); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  function size() { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); composer.setSize(w, h); bloom.resolution.set(w / 3, h / 3); camera.aspect = w / h; camera.updateProjectionMatrix(); }
   new ResizeObserver(size).observe(host); size();
 
   api.select = (k) => {
@@ -296,9 +296,11 @@ export async function mountScan(host, { data = '../data/', file = 'body' } = {})
   const tmp = new THREE.Vector3();
   let last = performance.now(), visible = true;
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(host);
+  let acc = 0;
   function frame(now) {
     requestAnimationFrame(frame);
-    if (!visible) return;
+    if (!visible || document.hidden) return;
+    acc += now - (frame.prev || now); frame.prev = now; if (acc < 24) return; acc = 0;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!reduce) U.uTime.value += dt;
     const k = reduce ? 1 : 1 - Math.pow(0.0025, dt);

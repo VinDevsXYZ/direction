@@ -99,8 +99,8 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
   add(box(0.5, 0.45, 6.2, oakMat, 0.01)).position.set(X0 + 0.25, 0.225, -0.6);
   add(box(0.08, 0.5, 6.2, oakMat, 0.01)).position.set(X0 + 0.04, 0.7, -0.6);
   const cushionCols = [0xb7bfa3, 0xe3c4ad, 0xcfd2bd, 0xd8b89c];
-  for (let i = 0; i < 6; i++) { const c = add(box(0.42, 0.06, 0.9, PM({ color: 0xece4d6, roughness: 0.9, sheen: 0.6, sheenColor: new THREE.Color(0xffffff) }), 0.025)); c.position.set(X0 + 0.27, 0.48, -3.3 + i * 1.02);
-    const back = add(box(0.12, 0.38, 0.4, PM({ color: cushionCols[i % 4], roughness: 0.95, sheen: 0.8, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xffffff) }), 0.05)); back.position.set(X0 + 0.14, 0.72, -3.3 + i * 1.02 + 0.2); back.rotation.z = -0.18; }
+  for (let i = 0; i < 6; i++) { const c = add(box(0.42, 0.06, 0.9, PM({ color: 0xece4d6, roughness: 0.9, sheen: 0.6, sheenColor: new THREE.Color(0xffffff) }), 0.025)); c.position.set(X0 + 0.3, 0.481, -3.3 + i * 1.02);
+    const back = add(box(0.12, 0.38, 0.4, PM({ color: cushionCols[i % 4], roughness: 0.95, sheen: 0.8, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xffffff) }), 0.05)); back.position.set(X0 + 0.178, 0.725, -3.3 + i * 1.02 + 0.2); back.rotation.z = -0.18; }
 
   // ---------- right: the counter (fluted oak front, quartz top) ----------
   const CX = 1.75, CZ0 = -3.9, CZ1 = 2.6, CH = 1.0, CD = 0.72;
@@ -114,8 +114,8 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
     g.strokeStyle = 'rgba(170,160,150,.18)'; g.lineWidth = 2; for (let i = 0; i < 6; i++) { g.beginPath(); let x = R() * w, y = 0; g.moveTo(x, y); while (y < h) { x += (R() - 0.5) * 60; y += 40; g.lineTo(x, y); } g.stroke(); } }, { repeat: true });
   quartzTex.repeat.set(1, 4);
   const quartz = PM({ map: quartzTex, roughness: 0.22, clearcoat: 0.7, clearcoatRoughness: 0.12 });
-  add(box(CD + 0.06, 0.05, CZ1 - CZ0 + 0.04, quartz, 0.008)).position.set(CX + CD / 2 - 0.03, CH - 0.025, (CZ0 + CZ1) / 2);
-  add(box(CD + 0.06, CH, 0.05, quartz, 0.006)).position.set(CX + CD / 2 - 0.03, CH / 2, CZ1);          // waterfall end
+  add(box(CD + 0.06, 0.05, CZ1 - CZ0 + 0.02, quartz, 0.008)).position.set(CX + CD / 2 - 0.03, CH - 0.025, (CZ0 - 0.02 + CZ1) / 2);   // ends where the waterfall begins
+  add(box(CD + 0.06, CH, 0.05, quartz, 0.006)).position.set(CX + CD / 2 - 0.03, CH / 2, CZ1 + 0.0255);   // waterfall end, butted against the top
   // menu boards on the right wall
   const menuTex = (title, lines) => P.canvasTex(512, 768, (g, w, h) => { g.fillStyle = '#FBFAF7'; g.fillRect(0, 0, w, h); g.fillStyle = '#4A2C17'; g.font = '800 40px Inter, sans-serif'; g.fillText(title, 40, 80);
     g.font = '500 26px Inter, sans-serif'; lines.forEach(([a, b], i) => { g.fillStyle = '#4A2C17'; g.fillText(a, 40, 160 + i * 52); g.fillStyle = '#8B5E3C'; g.textAlign = 'right'; g.fillText(b, w - 40, 160 + i * 52); g.textAlign = 'left'; }); });
@@ -131,13 +131,15 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
   const EM = new THREE.Group(); EM.position.set(CX + 0.36, CH, -0.7); EM.rotation.y = Math.PI / 2; scene.add(EM);   // faces the room (-x)
   add(box(0.78, 0.42, 0.5, chrome, 0.03), EM).position.set(0, 0.32, 0.02);
   add(box(0.8, 0.06, 0.52, black, 0.02), EM).position.set(0, 0.56, 0.02);
-  add(box(0.74, 0.03, 0.22, chrome, 0.01), EM).position.set(0, 0.12, -0.22);           // drip tray
-  for (let i = 0; i < 9; i++) add(box(0.72, 0.004, 0.006, M({ color: 0x333333, metalness: 0.8, roughness: 0.4 }), 0), EM).position.set(0, 0.137, -0.31 + i * 0.022);
+  const HZ = -0.34;   // group heads stand proud of the casing, so a cup fits under them without touching it
+  add(box(0.74, 0.035, 0.3, chrome, 0.01), EM).position.set(0, 0.1175, -0.36);           // drip tray, cantilevered
+  for (let i = 0; i < 12; i++) add(box(0.72, 0.004, 0.006, M({ color: 0x333333, metalness: 0.8, roughness: 0.4 }), 0), EM).position.set(0, 0.137, -0.49 + i * 0.022);
   add(box(0.8, 0.11, 0.5, chrome, 0.02), EM).position.set(0, 0.055, 0.02);
   const heads = [-0.18, 0.18];
   for (const hx of heads) {
-    add(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.08, 32), chrome), EM).position.set(hx, 0.38, -0.25);
-    const pf = new THREE.Group(); pf.position.set(hx, 0.33, -0.25); EM.add(pf);
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.08, 32), chrome), EM).position.set(hx, 0.38, HZ);
+    add(box(0.1, 0.06, 0.1, chrome, 0.012), EM).position.set(hx, 0.4, (HZ - 0.23) / 2 + 0.01);   // neck into the casing
+    const pf = new THREE.Group(); pf.position.set(hx, 0.33, HZ); EM.add(pf);
     add(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.035, 32), chrome), pf);
     const h = add(new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.011, 0.16, 16), black), pf); h.rotation.x = Math.PI / 2; h.position.set(0, 0, -0.1);
     for (const sx of [-0.012, 0.012]) add(new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.004, 0.03, 10), chrome), pf).position.set(sx, -0.03, 0);
@@ -152,7 +154,7 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
   const np = add(new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.05), M({ map: plate, roughness: 0.4, metalness: 0.3 })), EM); np.rotation.y = Math.PI; np.position.set(0, 0.2, -0.231); np.rotation.y = 0;
   np.position.z = -0.232; np.rotation.y = Math.PI;
   for (const fx of [-0.36, 0.36]) for (const fz of [-0.18, 0.22]) add(new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.02, 16), black), EM).position.set(fx, -0.01, fz);
-  const wand = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0.36, 0.46, -0.2), new THREE.Vector3(0.42, 0.44, -0.26), new THREE.Vector3(0.43, 0.3, -0.3), new THREE.Vector3(0.42, 0.18, -0.31)]), 24, 0.008, 10), chrome); add(wand, EM);
+  const wand = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0.36, 0.46, -0.2), new THREE.Vector3(0.47, 0.45, -0.27), new THREE.Vector3(0.5, 0.33, -0.31), new THREE.Vector3(0.5, 0.2, -0.31)]), 24, 0.008, 10), chrome); add(wand, EM);
   // cups warming on top
   const { cup, saucer, handle } = P.cupGeometry();
   const cupS = 0.17;
@@ -163,7 +165,7 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
     add(new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.04, 0.2, 32, 1, true), PM({ color: 0xffffff, roughness: 0.05, transmission: 0.9, thickness: 0.01, ior: 1.4, side: THREE.DoubleSide })), gr).position.y = 0.44;
     const beans = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.04, 0.12, 24), M({ color: 0x3b2314, roughness: 0.6 })); beans.position.y = 0.4; add(beans, gr); }
   // saucer stacks and a milk pitcher
-  for (let s = 0; s < 3; s++) for (let i = 0; i < 6; i++) { const m = add(new THREE.Mesh(saucer, china)); m.scale.setScalar(0.33); m.position.set(CX + 0.18 + s * 0.14, CH + i * 0.008, 0.35); }
+  for (let s = 0; s < 2; s++) for (let i = 0; i < 6; i++) { const m = add(new THREE.Mesh(saucer, china)); m.scale.setScalar(0.33); m.position.set(CX + 0.2, CH + 0.0008 + i * 0.0105, 0.35 + s * 0.32); }   // two stacks, a saucer's width apart
   const pitcherGeo = new THREE.LatheGeometry([[0.0001, 0], [0.045, 0], [0.05, 0.04], [0.045, 0.1], [0.04, 0.12], [0.042, 0.125]].map(([x, y]) => new THREE.Vector2(x, y)), 40);
 
   // ---------- displays: one per baked product ----------
@@ -202,45 +204,177 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
     const lg = [P.loafGeometry({ len: 1.5, seed: 3, ws: 96, hs: 56 }), P.loafGeometry({ len: 1.45, seed: 8, ws: 96, hs: 56 })];
     for (let tier = 0; tier < 2; tier++) for (let c = 0; c < 4; c++) { const it = new THREE.Mesh(lg[(c + tier) % 2], crust); it.scale.setScalar(0.1); it.rotation.y = Math.PI / 2 + (c % 2 ? 0.08 : -0.06); it.position.set((c - 1.5) * 0.2, T + 0.026 + tier * 0.22, 0); add(it, d.group); reg('sourdough', it); d.items.push(it); } }
 
-  // ---------- the pour: cup, espresso, milk ----------
+  // ---------- the pour: two espresso streams, crema rising, milk steamed then poured into a rosetta ----------
+  // Every liquid is a moving surface: streams are rebuilt each frame with wobble and travelling tiger stripes,
+  // the cup surface is shaded procedurally (crema mottling, ripples where the stream lands, the art forming).
   const pourCup = new THREE.Group(); EM.add(pourCup);
-  const pcS = add(new THREE.Mesh(saucer, china), pourCup), pcC = add(new THREE.Mesh(cup, china), pourCup), pcH = add(new THREE.Mesh(handle, china), pourCup);
-  pcS.scale.setScalar(0.33); pcC.scale.setScalar(0.33); pcC.position.y = 0.006; pcH.scale.setScalar(0.33); pcH.position.set(0.083, 0.068, 0);
-  const crema = new THREE.Mesh(new THREE.CircleGeometry(0.076, 40), M({ color: 0x6b3a1c, roughness: 0.3 })); crema.rotation.x = -Math.PI / 2; pourCup.add(crema);
-  const art = new THREE.Mesh(new THREE.CircleGeometry(0.0765, 40), M({ map: P.latteTex(), roughness: 0.3, transparent: true, opacity: 0 })); art.rotation.x = -Math.PI / 2; pourCup.add(art);
-  const stream = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.0018, 1, 8), M({ color: 0x4a2410, roughness: 0.2 })); EM.add(stream);
-  const milkStream = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.004, 1, 10), M({ color: 0xfaf6ee, roughness: 0.3 })); EM.add(milkStream);
-  const pitcher = add(new THREE.Mesh(pitcherGeo, chrome), EM);
-  const steamGeo = new THREE.BufferGeometry(); const SN = 40, sp = new Float32Array(SN * 3); steamGeo.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  const steam = new THREE.Points(steamGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.03, transparent: true, opacity: 0, depthWrite: false })); EM.add(steam);
-  const HEAD = new THREE.Vector3(heads[0], 0.137, -0.25), PICKUP = new THREE.Vector3(-0.62, -0.0, -0.32);
+  const CS = 0.33, CUPY = 0;
+  const china2 = china.clone(); china2.side = THREE.DoubleSide;
+  const pcC = add(new THREE.Mesh(cup, china2), pourCup), pcH = add(new THREE.Mesh(handle, china2), pourCup);
+  const passSaucer = add(new THREE.Mesh(saucer, china2), EM); passSaucer.scale.setScalar(1e-4); pcC.scale.setScalar(CS); pcC.position.y = 0; pcH.scale.setScalar(CS); pcH.position.set(0.083, 0.068, 0);
+  const innerR = (yl) => { const u = yl / CS; if (u <= 0.08) return Math.max(0.01, 0.19 * Math.min(1, (u - 0.06) / 0.02)) * CS; return (0.19 + 0.045 * (u - 0.08) / 0.19) * CS; };
+  const FLOOR = CUPY + 0.062 * CS, RIM = CUPY + 0.27 * CS;
+  // foam mask for the rosetta: organic leaves, a tapering pull-through and a small heart
+  const artCanvas = document.createElement('canvas'); artCanvas.width = artCanvas.height = 512;
+  { const g = artCanvas.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 512, 512); g.fillStyle = '#fff';
+    const R = (a) => { let x = Math.sin(a * 127.1) * 43758.5; return x - Math.floor(x); };
+    for (let i = 0; i < 9; i++) { const y = 380 - i * 30, w = 150 - i * 13, th = 15 - i * 0.6, bow = 30 - i * 1.5;
+      g.beginPath(); for (let k = 0; k <= 40; k++) { const t = k / 40, x = 256 + (t - 0.5) * 2 * w, yy = y - bow * Math.sin(t * Math.PI) + Math.sin(t * 9 + i) * 2 * R(i); k ? g.lineTo(x, yy) : g.moveTo(x, yy); }
+      for (let k = 40; k >= 0; k--) { const t = k / 40, x = 256 + (t - 0.5) * 2 * (w - 10), yy = y - bow * Math.sin(t * Math.PI) + th * Math.sin(t * Math.PI) + 4; g.lineTo(x, yy); } g.fill(); }
+    g.beginPath(); g.ellipse(256, 112, 38, 32, 0, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(253, 96); g.quadraticCurveTo(256, 260, 252, 430); g.lineTo(258, 430); g.quadraticCurveTo(260, 260, 259, 96); g.fill();
+    g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.ellipse(256, 100, 6, 10, 0, 0, 7); g.fill(); g.globalCompositeOperation = 'source-over';
+    g.filter = 'blur(2px)'; g.drawImage(artCanvas, 0, 0); g.filter = 'none'; }
+  const artTex = new THREE.CanvasTexture(artCanvas);
+  const SURF_VS = 'varying vec2 vUv; varying vec3 vW; void main(){ vUv=uv; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }';
+  const SURF_FS = `uniform float uT,uMix,uArt,uRip,uDark; uniform vec2 uHit; uniform sampler2D uMask; uniform vec3 uCam;
+    varying vec2 vUv; varying vec3 vW;
+    float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+    float fb(vec2 p){return n(p)*.5+n(p*2.1)*.25+n(p*4.3)*.125+n(p*8.7)*.0625;}
+    void main(){
+      vec2 p=vUv-.5; float r=length(p)*2.;
+      float d=length(vUv-uHit);
+      // ripples spreading from where the stream lands
+      float wave=sin(d*120.-uT*18.+fb(vUv*6.)*2.)*exp(-d*28.)*uRip*.22;
+      vec3 nrm=normalize(vec3(-(vUv-uHit).x*wave*6.,1.,-(vUv-uHit).y*wave*6.));
+      // crema: hazel with darker tiger mottling, darker where the shot is still landing
+      float m=fb(vUv*14.+uT*.05);
+      vec3 crema=mix(vec3(.42,.22,.09),vec3(.68,.43,.2),smoothstep(.3,.75,m));
+      crema=mix(crema,vec3(.2,.09,.03),uDark*exp(-d*12.));
+      crema=mix(crema,vec3(.3,.15,.06),smoothstep(.82,1.,r)*.6);
+      vec3 milky=mix(vec3(.5,.31,.16),vec3(.58,.38,.21),fb(vUv*9.));
+      vec3 col=mix(crema,milky,uMix);
+      // foam: the rosetta grows from the pour point outward
+      float mask=texture2D(uMask,vec2(vUv.x,1.-vUv.y)).r;
+      float reveal=smoothstep(uArt*1.3-.12,uArt*1.3,1.-length((vUv-vec2(.5,.6))*vec2(1.,.75))*1.25);
+      float foam=smoothstep(.25,.6,mask)*reveal*smoothstep(0.,.08,uArt);
+      vec3 white=vec3(.97,.94,.88)*(.94+.06*fb(vUv*40.));
+      col=mix(col,white,foam);
+      col=mix(col,vec3(.93,.88,.8),smoothstep(.93,.99,r)*uMix*.8);   // milk ring at the wall
+      // light: soft key from the window, glossy highlight and a fresnel sheen of the room
+      vec3 L=normalize(vec3(-.4,1.,.35)); vec3 V=normalize(uCam-vW); vec3 H=normalize(L+V);
+      float dif=.55+.45*max(dot(nrm,L),0.);
+      float spec=pow(max(dot(nrm,H),0.),mix(140.,40.,foam))*mix(.35,.15,foam);
+      float fr=pow(1.-max(dot(nrm,V),0.),4.)*.35;
+      col=col*dif+spec+fr*vec3(.95,.92,.86);
+      col*=1.-smoothstep(.96,1.,r)*.35;
+      gl_FragColor=vec4(col,1.);
+      #include <colorspace_fragment>
+    }`;
+  const surfU = { uT: { value: 0 }, uMix: { value: 0 }, uArt: { value: 0 }, uRip: { value: 0 }, uDark: { value: 0 }, uHit: { value: new THREE.Vector2(0.5, 0.5) }, uMask: { value: artTex }, uCam: { value: new THREE.Vector3() } };
+  const surfShader = new THREE.ShaderMaterial({ uniforms: surfU, vertexShader: SURF_VS, fragmentShader: SURF_FS });
+  // baked version for the path tracer once the drink is finished
+  const bakedArt = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(256, 256, 0, 256, 256, 256); gr.addColorStop(0, '#B48155'); gr.addColorStop(0.9, '#A06F45'); gr.addColorStop(1, '#E8DCCB'); g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
+    g.globalCompositeOperation = 'screen'; g.drawImage(artCanvas, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const surfBaked = M({ map: bakedArt, roughness: 0.25 });
+  const surface = new THREE.Mesh(new THREE.CircleGeometry(1, 64), surfShader); surface.rotation.x = -Math.PI / 2; pourCup.add(surface);
+  // liquid streams: a tube rebuilt every frame from a wobbling path
+  function streamMesh(mat, radial = 10, segs = 32) {
+    const g = new THREE.BufferGeometry(), nv = (segs + 1) * (radial + 1);
+    const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), idx = [];
+    for (let i = 0; i < segs; i++) for (let j = 0; j < radial; j++) { const a = i * (radial + 1) + j, b = a + radial + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    for (let i = 0; i <= segs; i++) for (let j = 0; j <= radial; j++) { const q = i * (radial + 1) + j; uv[q * 2] = j / radial; uv[q * 2 + 1] = i / segs; }
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(idx);
+    const m = new THREE.Mesh(g, mat); m.frustumCulled = false;
+    m.userData.set = (top, bot, rTop, rBot, t, wob, phase) => {
+      for (let i = 0; i <= segs; i++) { const u = i / segs, uu = u * u;
+        const cx = top.x + (bot.x - top.x) * uu + Math.sin(u * 17 + t * 23 + phase) * wob * u, cy = top.y + (bot.y - top.y) * u, cz = top.z + (bot.z - top.z) * uu + Math.cos(u * 13 + t * 19 + phase) * wob * u;
+        const r = (rTop + (rBot - rTop) * u) * (1 + 0.12 * Math.sin(u * 40 - t * 30 + phase));
+        for (let j = 0; j <= radial; j++) { const a = j / radial * Math.PI * 2, q = (i * (radial + 1) + j) * 3, ca = Math.cos(a), sa = Math.sin(a);
+          pos[q] = cx + ca * r; pos[q + 1] = cy; pos[q + 2] = cz + sa * r; nor[q] = ca; nor[q + 1] = 0; nor[q + 2] = sa; } }
+      g.attributes.position.needsUpdate = true; g.attributes.normal.needsUpdate = true; m.visible = true; };
+    m.visible = false; return m;
+  }
+  const tiger = P.canvasTex(8, 128, (g, w, h) => { for (let y = 0; y < h; y++) { const v = 0.5 + 0.5 * Math.sin(y / h * Math.PI * 2 * 6); g.fillStyle = `rgb(${40 + 90 * v | 0},${18 + 45 * v | 0},${6 + 14 * v | 0})`; g.fillRect(0, y, w, 1); } }, { repeat: true });
+  const espressoMat = PM({ map: tiger, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 });
+  const milkMat = PM({ color: 0xf4eee4, roughness: 0.22, clearcoat: 0.8, sheen: 0.5, sheenColor: 0xffffff });
+  const streams = [streamMesh(espressoMat), streamMesh(espressoMat)]; streams.forEach(m => EM.add(m));
+  const milkStream = streamMesh(milkMat, 14, 36); EM.add(milkStream);
+  const drops = [0, 1, 2, 3].map(() => { const d = new THREE.Mesh(new THREE.SphereGeometry(0.0022, 12, 8), espressoMat); d.visible = false; EM.add(d); return d; });
+  // a real steaming pitcher: belly, waist and a pulled spout
+  const pitcherGeoS = (() => { const g = new THREE.LatheGeometry([[0.0001, 0], [0.04, 0], [0.047, 0.01], [0.05, 0.05], [0.046, 0.095], [0.041, 0.112], [0.043, 0.118]].map(([x, y]) => new THREE.Vector2(x, y)), 64);
+    const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), y = p.getY(i), a = Math.atan2(z, x); const sp = Math.exp(-Math.pow(a / 0.35, 2)) * Math.max(0, (y - 0.085) / 0.033); p.setX(i, x + Math.cos(a) * sp * 0.018); p.setY(i, y + sp * 0.006); }
+    g.rotateY(Math.PI); g.computeVertexNormals(); return g; })();
+  const pitcherG = new THREE.Group(); EM.add(pitcherG);
+  const pitcherM = add(new THREE.Mesh(pitcherGeoS, PM({ color: 0xd9dde2, metalness: 1, roughness: 0.18, side: THREE.DoubleSide })), pitcherG); pitcherM.position.set(0.066, -0.12, 0);   // spout lip at the group origin
+  const ph = add(new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.006, 10, 24, Math.PI), PM({ color: 0xd9dde2, metalness: 1, roughness: 0.2 })), pitcherG); ph.rotation.z = Math.PI / 2; ph.position.set(0.066 + 0.05, -0.06, 0);
+  pitcherG.visible = false;
+  // steam: soft puffs that rise, drift and fade
+  const puffTex = P.canvasTex(64, 64, (g, w, h) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const puffs = Array.from({ length: 36 }, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, opacity: 0 })); s.userData = { seed: i * 0.618 % 1 }; EM.add(s); return s; });
+  const WAND = new THREE.Vector3(0.5, 0.2, -0.31);
+  const HEAD = new THREE.Vector3(heads[0], 0.1395, HZ), PICKUP = new THREE.Vector3(-0.66, 0.0072, HZ + 0.02);
+  const SPOUT_Y = 0.2835, IN = HEAD.clone().add(new THREE.Vector3(0.12, 0, -0.05));
   const queue = []; let job = null; const hide = o => o.scale.set(1e-4, 1e-4, 1e-4);
-  hide(stream); hide(milkStream); hide(pitcher); pourCup.scale.setScalar(1e-4);
+  pourCup.scale.setScalar(1e-4); surface.scale.setScalar(1e-4);
+  const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3(), camLocal = new THREE.Vector3();
+  const sstep = (x) => x * x * (3 - 2 * x);
   function runJob(dt) {
-    if (!job && queue.length) { job = { t: 0 }; queue.shift(); setMode('raster'); api.onPour && api.onPour('start'); }
+    if (!job && queue.length) { job = { t: 0 }; queue.shift(); setMode('raster'); surface.material = surfShader; api.onPour && api.onPour('start'); }
     if (!job) return false;
-    job.t += dt * (reduce ? 6 : 1); const t = job.t;
+    job.t += dt * (reduce ? 4 : 1); const t = job.t;
     const k = (a, b) => THREE.MathUtils.clamp((t - a) / (b - a), 0, 1);
-    pourCup.scale.setScalar(THREE.MathUtils.lerp(1e-4, 1, k(0, 0.3)));
-    const slide = k(6.2, 7.4), sl = slide * slide * (3 - 2 * slide);
-    pourCup.position.copy(HEAD).lerp(PICKUP, sl); pourCup.position.y = HEAD.y + Math.sin(sl * Math.PI) * 0.02;
-    const shot = k(0.6, 3.2), flowing = t > 0.6 && t < 3.2;
-    stream.scale.set(1, flowing ? 0.165 : 1e-4, 1); stream.position.set(HEAD.x, HEAD.y + 0.09, HEAD.z);
-    const level = 0.02 + shot * 0.03 + k(4, 5.8) * 0.025;
-    crema.position.set(pourCup.position.x - 0, 0, 0); crema.position.copy(pourCup.position); crema.position.y += level; crema.scale.setScalar(0.7 + level * 9);
-    art.position.copy(crema.position); art.position.y += 0.0005; art.scale.copy(crema.scale); art.material.opacity = k(4.6, 5.9);
-    crema.material.color.setHex(0x6b3a1c).lerp(new THREE.Color(0xc89a6a), k(4, 5.8));
-    const pm = k(3.6, 4.2) * (1 - k(5.8, 6.2));
-    pitcher.scale.setScalar(pm < 0.01 ? 1e-4 : pm); pitcher.position.set(HEAD.x + 0.06, HEAD.y + 0.14, HEAD.z); pitcher.rotation.z = THREE.MathUtils.lerp(0, 1.25, k(4, 4.6));
-    const milk = t > 4.3 && t < 5.8;
-    milkStream.scale.set(1, milk ? 0.08 : 1e-4, 1); milkStream.position.set(HEAD.x + 0.015, HEAD.y + 0.09, HEAD.z);
-    steam.material.opacity = 0.45 * k(2.8, 3.2) * (1 - k(3.8, 4.2));
-    for (let i = 0; i < SN; i++) { const a = (t * 1.4 + i / SN) % 1; sp[i * 3] = 0.42 + Math.sin(i * 7 + t * 3) * 0.02 * a; sp[i * 3 + 1] = 0.16 + a * 0.18; sp[i * 3 + 2] = -0.31 + Math.cos(i * 5) * 0.015 * a; }
-    steamGeo.attributes.position.needsUpdate = true;
-    if (t > 7.4) { if (api.onPour) api.onPour('ready'); job = null; setTimeout(() => { if (!job && !queue.length) { pourCup.scale.setScalar(1e-4); crema.scale.setScalar(1e-4); art.scale.setScalar(1e-4); dirty = true; } }, 2500); dirty = true; }
+    // cup slides in along the tray; after the shot it slides clear of the portafilter, off the tray edge and down onto a saucer at the pass
+    pourCup.scale.setScalar(1);
+    const inK = sstep(k(0, 0.5)), m1 = sstep(k(3.75, 4.35)), m2 = sstep(k(4.35, 4.95));
+    const TRAY_OFF = new THREE.Vector3(-0.44, HEAD.y, HEAD.z + 0.01);
+    pourCup.position.copy(IN).lerp(HEAD, inK);
+    if (m1 > 0) pourCup.position.lerp(TRAY_OFF, m1);
+    if (m2 > 0) { pourCup.position.x = THREE.MathUtils.lerp(TRAY_OFF.x, PICKUP.x, m2); pourCup.position.z = THREE.MathUtils.lerp(TRAY_OFF.z, PICKUP.z, m2); pourCup.position.y = THREE.MathUtils.lerp(TRAY_OFF.y, PICKUP.y, m2) + Math.sin(m2 * Math.PI) * 0.012; }
+    pourCup.rotation.y = Math.PI * m2;   // handle turns to face the customer
+    passSaucer.position.set(PICKUP.x, 0.0008, PICKUP.z); passSaucer.scale.setScalar(t > 3.5 ? CS * sstep(k(3.5, 3.85)) : 1e-4);
+    // liquid level: 30 ml of espresso, then steamed milk to just under the rim
+    const shot = sstep(k(0.75, 3.3)), milkK = sstep(k(6.1, 8.0));
+    const level = FLOOR + 0.0005 + shot * 0.013 + milkK * (RIM - 0.004 - FLOOR - 0.0135);
+    const r = innerR(level) * 0.985;
+    surface.position.set(0, level, 0); surface.scale.setScalar(t > 0.78 ? r : 1e-4);
+    surfU.uT.value = t; surfU.uDark.value = k(0.75, 1.2) * (1 - k(3.4, 4.4)) * 0.9; surfU.uMix.value = k(6.1, 7.0); surfU.uArt.value = sstep(k(6.7, 7.9));
+    // espresso: two tiger-striped streams that wobble, thin out and break into drops
+    const flowOn = t > 0.6 && t < 3.6, grow = k(0.6, 0.78), cut = k(3.25, 3.6);
+    espressoMat.map.offset.y = -t * 2.2;
+    streams.forEach((m, si) => { const sx = si ? 0.012 : -0.012;
+      if (!flowOn) { m.visible = false; return; }
+      tmpA.set(HEAD.x + sx, SPOUT_Y - cut * (SPOUT_Y - level - 0.137), HEAD.z); tmpB.set(HEAD.x + sx * 0.4, SPOUT_Y - grow * (SPOUT_Y - level - 0.137), HEAD.z);
+      tmpA.y = Math.max(tmpA.y, tmpB.y + 0.001);
+      const thin = 1 - 0.55 * k(2.6, 3.25);
+      m.userData.set(tmpA, tmpB, 0.0019 * thin, 0.0014 * thin, t, 0.0009, si * 2.1); });
+    surfU.uRip.value = (flowOn ? 0.6 : 0) + (t > 6.15 && t < 7.95 ? 1 : 0);
+    drops.forEach((d, i) => { const t0 = 3.55 + i * 0.09, a = t - t0; if (i > 1 || a < 0 || a > 0.18) { d.visible = false; return; } const yy = SPOUT_Y - 0.5 * 9.8 * a * a; if (yy < level + HEAD.y) { d.visible = false; return; } d.visible = true; d.position.set(HEAD.x + (i % 2 ? 0.012 : -0.012), yy, HEAD.z); });
+    // milk: steamed at the wand (tip inside the jug, clear of its walls), lifted over the drip tray, poured low at the pass
+    const tilt = sstep(k(5.9, 6.2)) * (1 - sstep(k(8.15, 8.45)));
+    pitcherG.visible = t > 3.7 && t < 8.7;
+    const rimY = PICKUP.y + RIM;
+    const wandPos = tmpA.set(WAND.x - 0.066, WAND.y + 0.025, WAND.z);
+    const pourPos = tmpB.set(PICKUP.x + 0.026, rimY + 0.022 - 0.006 * k(6.6, 7.6) + 0.04 * k(8.0, 8.4), PICKUP.z);
+    // route: up and forward from the wand, across in front of the portafilter handles with the jug's base above the tray, then down to the pass
+    const PO = api._po || { dx: 0.045, dy: 0.025, tilt: 1.1 };
+    pourPos.set(PICKUP.x + PO.dx + 0.08 * sstep(k(8.4, 8.7)), rimY + PO.dy - 0.006 * k(6.6, 7.6) + 0.11 * sstep(k(7.95, 8.15)), PICKUP.z);
+    const W1 = new THREE.Vector3(wandPos.x, 0.272, -0.47), W2 = new THREE.Vector3(-0.5, 0.272, -0.47), W3 = new THREE.Vector3(pourPos.x, rimY + 0.075, PICKUP.z);
+    const c1 = sstep(k(5.4, 5.6)), c2 = sstep(k(5.6, 5.85)), c3 = sstep(k(5.85, 6.05)), c4 = sstep(k(6.05, 6.25));
+    pitcherG.position.copy(wandPos).lerp(W1, c1).lerp(W2, c2).lerp(W3, c3).lerp(pourPos, c4);
+    pitcherG.scale.setScalar(sstep(k(3.7, 3.9)) * (1 - sstep(k(8.4, 8.7))) || 1e-4);
+    pitcherG.rotation.z = tilt * PO.tilt; pitcherG.rotation.y = Math.sin(t * 7) * 0.03 * k(6.7, 7.6) * (1 - k(7.65, 7.8));
+    const milkOn = t > 6.15 && t < 7.95;
+    if (milkOn) { pitcherG.updateMatrixWorld(); const top = pitcherG.position.clone(), pull = k(7.65, 7.9);
+      const hx = 0.5 + Math.sin(t * 7) * 0.05 * k(6.7, 7.65), hz = 0.62 - pull * 0.45; surfU.uHit.value.set(hx, hz);
+      const bot = new THREE.Vector3(PICKUP.x + (hx - 0.5) * 2 * r, PICKUP.y + level, PICKUP.z - (hz - 0.5) * 2 * r);
+      const rr = 0.0048 * (1 - 0.6 * pull) * (0.85 + 0.15 * k(6.15, 6.3));
+      milkStream.userData.set(top, bot, rr, rr * 0.8, t, 0.0007, 0.7); } else milkStream.visible = false;
+    if (flowOn) surfU.uHit.value.set(0.5, 0.5);
+    // steam puffs: at the wand while steaming, then off the finished drink
+    puffs.forEach((s, i) => { const sd = s.userData.seed, life = 1.4, a = ((t + sd * life) % life) / life;
+      const wandK = k(3.95, 4.1) * (1 - k(5.2, 5.4)), cupK = k(7.0, 7.9) * (1 - k(9.0, 9.6)) * 0.55;
+      const useCup = i % 2 === 0, w = useCup ? cupK : wandK;
+      const base = useCup ? tmpA.copy(pourCup.position).add(new THREE.Vector3(0, RIM, 0)) : tmpA.set(WAND.x, WAND.y + 0.06, WAND.z);
+      s.position.set(base.x + Math.sin(sd * 40 + t) * 0.012 * a, base.y + a * (useCup ? 0.09 : 0.14), base.z + Math.cos(sd * 30) * 0.012 * a);
+      s.scale.setScalar((useCup ? 0.025 : 0.04) * (0.4 + a * 1.6)); s.material.opacity = w * Math.sin(a * Math.PI) * (useCup ? 0.35 : 0.55); });
+    EM.updateMatrixWorld(); camLocal.copy(cam.position); surfU.uCam.value.copy(camLocal);
+    if (t > 9.0) { if (api.onPour) api.onPour('ready'); job = null; surface.material = surfBaked; puffs.forEach(s => s.material.opacity = 0); pitcherG.visible = false;
+      setTimeout(() => { if (!job && !queue.length) { pourCup.scale.setScalar(1e-4); surface.scale.setScalar(1e-4); passSaucer.scale.setScalar(1e-4); dirty = true; } }, 3000); dirty = true; }
     return true;
   }
-  crema.scale.setScalar(1e-4); art.scale.setScalar(1e-4);
 
   // ---------- path tracer ----------
   let pt = null, mode = 'raster', dirty = true, moving = 0;
@@ -255,7 +389,7 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
     try {
       pt = new WebGLPathTracer(renderer);
       pt.tiles.set(2, 2); pt.minSamples = 3; pt.fadeDuration = 700; pt.renderDelay = 250; pt.bounces = 6; pt.filterGlossyFactor = 0.5;
-      pt.dynamicLowRes = false; pt.renderScale = Math.min(1, 1.2 / renderer.getPixelRatio()); window.__ptScale && (pt.renderScale = window.__ptScale);
+      pt.dynamicLowRes = false; pt.renderScale = Math.min(0.75, 1.0 / renderer.getPixelRatio()); window.__ptScale && (pt.renderScale = window.__ptScale);
     } catch (e) { pt = null; }
   }
   function setMode(m) { mode = m; }
@@ -281,7 +415,8 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
   const FOCUS = { nata: [-0.85, 1.55], croissant: [-0.95, -0.05], sourdough: [-1.05, -1.65], flatwhite: [CX, -0.7] };
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const camPos = new THREE.Vector3(), look = new THREE.Vector3(), lastCam = new THREE.Vector3(), lastLook = new THREE.Vector3();
-  const anchorV = new THREE.Vector3();
+  let cupF = 0;
+  const anchorV = new THREE.Vector3(), cupW = new THREE.Vector3(), camCup = new THREE.Vector3();
   const api = {
     set(id, n) { if (displays[id]) displays[id].target = Math.max(0, Math.min(n, MAX[id])); },
     pour() { queue.push(1); },
@@ -289,14 +424,16 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
     idAt(cx, cy) { const r = renderer.domElement.getBoundingClientRect(); ndc.set((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, cam);
       const h = ray.intersectObjects(pick, false)[0]; if (h) return h.object.userData.id;
       const em = ray.intersectObject(EM, true)[0]; return em ? 'flatwhite' : null; },
-    anchor(id) { const f = FOCUS[id]; if (id === 'flatwhite') anchorV.set(CX - 0.05, 0.35, -0.7); else anchorV.set(f[0], 0.05, f[1] + 0.45); anchorV.project(cam); return { x: (anchorV.x * 0.5 + 0.5) * W, y: (-anchorV.y * 0.5 + 0.5) * H, behind: anchorV.z > 1 }; },
+    anchor(id) { const f = FOCUS[id]; if (id === 'flatwhite') anchorV.set(CX - 0.1, 0.35, -0.7); else anchorV.set(f[0], 0.05, f[1] + 0.45); anchorV.project(cam); return { x: (anchorV.x * 0.5 + 0.5) * W, y: (-anchorV.y * 0.5 + 0.5) * H, behind: anchorV.z > 1 }; },
     onFrame: null, onPour: null,
+    _seek(t) { job = { t }; runJob(0); EM.updateMatrixWorld(true); return { pourCup, pitcherG, streams, milkStream, surface, passSaucer, EM }; },
     get samples() { return pt ? pt.samples : 0; },
   };
 
-  const clock = new THREE.Clock(); let first = true, needsScene = true, settle = 0;
+  const clock = new THREE.Clock(); let first = true, needsScene = true, settle = 0, wasVisible = false;
   function frame() {
     const dt = Math.min(clock.getDelta(), 0.05);
+    const cameBack = visible && !wasVisible; wasVisible = visible;
     if (visible || first) {
       smx += (mx - smx) * 0.08; smy += (my - smy) * 0.08;
       const f = focusId ? FOCUS[focusId] : null;
@@ -304,6 +441,8 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
       const e = fz * fz * (3 - 2 * fz);
       camPos.set(THREE.MathUtils.lerp(0.25, fx + (focusId === 'flatwhite' ? -1.3 : 0.9), e) + smx * 0.25, THREE.MathUtils.lerp(1.6, 1.35, e) - smy * 0.12, THREE.MathUtils.lerp(5.6, fzZ + (focusId === 'flatwhite' ? 0.9 : 1.6), e));
       look.set(THREE.MathUtils.lerp(0.05, fx, e) + smx * 0.1, THREE.MathUtils.lerp(1.12, focusId === 'flatwhite' ? 1.15 : 0.82, e), THREE.MathUtils.lerp(-1.6, fzZ, e));
+      cupF += ((focusId === 'flatwhite' ? 1 : 0) - cupF) * (reduce ? 1 : 0.07);
+      if (cupF > 0.001) { cupW.copy(pourCup.scale.x > 0.01 ? pourCup.position : HEAD).add(new THREE.Vector3(0, 0.07, 0)); EM.localToWorld(cupW); const ce = cupF * cupF * (3 - 2 * cupF); camPos.lerp(camCup.copy(cupW).add(new THREE.Vector3(-0.46 + smx * 0.08, 0.4 - smy * 0.05, 0.26)), ce); look.lerp(camCup.copy(cupW).add(new THREE.Vector3(0, -0.045, 0)), ce); }
       cam.position.copy(camPos); cam.lookAt(look);
       const camMoved = camPos.distanceToSquared(lastCam) > 1e-7 || look.distanceToSquared(lastLook) > 1e-7; lastCam.copy(camPos); lastLook.copy(look);
       let stockMoved = false; for (const id in displays) stockMoved = layout(id, dt) || stockMoved;
@@ -311,7 +450,9 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
       if (camMoved || stockMoved || pouring) { settle = 0.35; if (stockMoved || pouring) needsScene = true; }
       else settle -= dt;
       renderer.toneMappingExposure = (pt && settle <= 0 && !pouring) ? 1.25 : 1.0;
-      if (pt && settle <= 0 && !pouring) {
+      const PT_MAX = 36;
+      if (pt && settle <= 0 && !pouring && !needsScene && pt.samples >= PT_MAX && !camMoved) { /* converged: nothing to draw */ }
+      else if (pt && settle <= 0 && !pouring) {
         useEnv(true);
         if (needsScene) { pt.setScene(scene, cam); needsScene = false; }
         else if (camMoved) pt.updateCamera();
@@ -319,7 +460,7 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
       } else {
         useEnv(false);
         if (pt && camMoved && !needsScene) pt.updateCamera();
-        renderer.render(scene, cam);
+        if (camMoved || stockMoved || pouring || settle > 0 || first || dirty || cameBack) { renderer.render(scene, cam); dirty = false; }
       }
       if (api.onFrame) api.onFrame();
       if (first) { first = false; window.__cafeReady = true; }
