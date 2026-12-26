@@ -439,7 +439,7 @@ near(stall, '700px', () => {
   };
   const say = p => st.onPour && st.onPour(p); room.onPour = say;
   const flat = () => { if (cafe) { const c = cafe; cafe = null; c.canvas.classList.remove('on'); setTimeout(() => c.destroy(), 500); say('idle'); } st.flat = true; room.rest().then(() => { room.focus(st.id || null); }); };
-  if (live) room.ready.then(() => import('./js/cafe3d.js?v=3')).then(m => m.mountCafe(host, { onProgress: p => room.progress(.1 + p * .9) })).then(c => {
+  if (live) room.ready.then(() => import('./js/cafe3d.js?v=4')).then(m => m.mountCafe(host, { onProgress: p => room.progress(.1 + p * .9) })).then(c => {
     for (const k in have) c.set(k, have[k], true); c.onPour = say; c.onSlow = flat; cafe = window.__cafe = c; requestAnimationFrame(() => { c.canvas.classList.add('on'); room.loaded(); if (st.id) c.focus(st.id); window.__cafeReady = true; });
     host.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = host.getBoundingClientRect(); c.look((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); }); stall.addEventListener('pointerleave', () => c.look(0, 0));
     new IntersectionObserver(e => c.visible(e[0].isIntersecting)).observe(host);
@@ -462,7 +462,7 @@ const film = () => {
   new IntersectionObserver(e => { if (e[0].isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }).observe(cr);
 };
 const cr3d = () => { if (/flat=1/.test(location.search) || (navigator.connection || {}).saveData) return false; try { return !!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !/soft=1/.test(location.search) }); } catch { return false; } };
-if (!calm) addEventListener('load', () => { if (!cr3d()) return film(); import('./js/cafe3d.js?v=3').then(m => m.mountPastry(cr)).then(c => { window.__hero = c; const h = window.__croissant.hop; window.__croissant.hop = () => c.hop(); requestAnimationFrame(() => cr.classList.add('live')); }).catch(film); });
+if (!calm) addEventListener('load', () => { if (!cr3d()) return film(); import('./js/cafe3d.js?v=4').then(m => m.mountPastry(cr)).then(c => { window.__hero = c; const h = window.__croissant.hop; window.__croissant.hop = () => c.hop(); requestAnimationFrame(() => cr.classList.add('live')); }).catch(film); });
 </script>
 </body>
 </html>
