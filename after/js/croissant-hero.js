@@ -53,7 +53,10 @@ export function mountCroissant(host) {
   const api = { hop() { hop = 1; } };
 
   const clock = new THREE.Clock();
-  function frame() {
+  let lastDraw = 0;
+  function frame(now) {
+    if (document.hidden || !visible || now - lastDraw < 32) { requestAnimationFrame(frame); return; }   // ~30 fps, nothing when off screen
+    lastDraw = now;
     const t = clock.getElapsedTime(), dt = Math.min(clock.getDelta(), 0.05);
     if (visible) {
       const spin = reduce ? 0 : t * 0.25;
@@ -70,7 +73,7 @@ export function mountCroissant(host) {
     }
     requestAnimationFrame(frame);
   }
-  frame();
+  requestAnimationFrame(frame);
   window.__croissantReady = true;
   return api;
 }

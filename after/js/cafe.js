@@ -185,24 +185,30 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
   const reg = (id, m) => { m.userData.id = id; pick.push(m); };
   const T = TH + 0.002;
   // natas: real size (7.5 cm across) in a 4 x 6 grid on a white tray, 10 cm apart
-  { const d = displays.nata, { shell, top } = P.nataGeometries(48);
+  // each display draws its pastries as instances: one draw call per geometry instead of one per pastry
+  const inst = (d, geo, mat, idxs, id) => { const im = new THREE.InstancedMesh(geo, mat, idxs.length); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; d.group.add(im); reg(id, im); (d.inst = d.inst || []).push({ im, idxs }); return im; };
+  const syncInst = (d) => { for (const { im, idxs } of d.inst || []) { idxs.forEach((k, j) => { const it = d.items[k]; it.updateMatrix(); im.setMatrixAt(j, it.matrix); }); im.instanceMatrix.needsUpdate = true; } };
+  { const d = displays.nata, { shell, top } = P.nataGeometries(32);
     const tray = add(box(0.68, 0.02, 0.48, PM({ color: 0xfbf9f5, roughness: 0.2, clearcoat: 0.8 }), 0.008), d.group); tray.position.set(0, T + 0.01, 0); reg('nata', tray);
     const shellM = M({ map: P.nataSideTex(), roughness: 0.55 }), topM = PM({ map: P.nataTopTex(), roughness: 0.35, clearcoat: 0.5, clearcoatRoughness: 0.3 });
     const s = 0.077;
     for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { const it = new THREE.Group(); it.position.set((c - 2.5) * 0.1, T + 0.02, (r - 1.5) * 0.1); it.rotation.y = (r * 6 + c) * 1.7; it.scale.setScalar(s);
-      const a = new THREE.Mesh(shell, shellM), b = new THREE.Mesh(top, topM); add(a, it); add(b, it); d.group.add(it); reg('nata', a); reg('nata', b); d.items.push(it); } }
+      d.items.push(it); }
+    const all = d.items.map((_, k) => k); inst(d, shell, shellM, all, 'nata'); inst(d, top, topM, all, 'nata'); syncInst(d); }
   // croissants: 15 cm long, three rows of four on a parchment-lined oak tray
-  { const d = displays.croissant; const geo = P.croissantGeometry({ nu: 150, nv: 40, seed: 5 }), cm = P.croissantMaterial();
+  { const d = displays.croissant; const geo = P.croissantGeometry({ nu: 96, nv: 28, seed: 5 }), cm = P.croissantMaterial();
     const tray = add(box(0.82, 0.025, 0.52, oakMat, 0.008), d.group); tray.position.set(0, T + 0.0125, 0); reg('croissant', tray);
     const paper = add(new THREE.Mesh(new THREE.PlaneGeometry(0.74, 0.46), PM({ color: 0xefe6d4, roughness: 0.85, sheen: 0.3 })), d.group); paper.rotation.x = -Math.PI / 2; paper.position.set(0, T + 0.026, 0);
-    for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { const it = new THREE.Mesh(geo, cm); it.scale.setScalar(0.068); it.position.set((c - 1.5) * 0.18, T + 0.027, (r - 1) * 0.14); it.rotation.y = (r % 2 ? 0.15 : -0.12) + (c % 2 ? 0.08 : 0); add(it, d.group); reg('croissant', it); d.items.push(it); } }
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { const it = new THREE.Object3D(); it.scale.setScalar(0.068); it.position.set((c - 1.5) * 0.18, T + 0.027, (r - 1) * 0.14); it.rotation.y = (r % 2 ? 0.15 : -0.12) + (c % 2 ? 0.08 : 0); d.items.push(it); }
+    inst(d, geo, cm, d.items.map((_, k) => k), 'croissant'); syncInst(d); }
   // sourdough: 30 cm batards in a two-tier slatted crate
   { const d = displays.sourdough; const crust = M({ vertexColors: true, roughness: 0.82 });
     const slat = PM({ color: 0xc49a6c, roughness: 0.7 });
     for (let tier = 0; tier < 2; tier++) for (let i = 0; i < 6; i++) add(box(0.86, 0.012, 0.05, slat, 0.003), d.group).position.set(0, T + 0.02 + tier * 0.22, -0.27 + i * 0.11 + (tier ? 0 : 0));
     for (const sx of [-0.44, 0.44]) { for (const sz of [-0.29, 0.29]) add(box(0.025, 0.46, 0.025, slat, 0.004), d.group).position.set(sx, T + 0.23, sz); for (const sy of [0.02, 0.24]) add(box(0.02, 0.05, 0.6, slat, 0.004), d.group).position.set(sx, T + sy + 0.02, 0); }
-    const lg = [P.loafGeometry({ len: 1.5, seed: 3, ws: 96, hs: 56 }), P.loafGeometry({ len: 1.45, seed: 8, ws: 96, hs: 56 })];
-    for (let tier = 0; tier < 2; tier++) for (let c = 0; c < 4; c++) { const it = new THREE.Mesh(lg[(c + tier) % 2], crust); it.scale.setScalar(0.1); it.rotation.y = Math.PI / 2 + (c % 2 ? 0.08 : -0.06); it.position.set((c - 1.5) * 0.2, T + 0.026 + tier * 0.22, 0); add(it, d.group); reg('sourdough', it); d.items.push(it); } }
+    const lg = [P.loafGeometry({ len: 1.5, seed: 3, ws: 64, hs: 40 }), P.loafGeometry({ len: 1.45, seed: 8, ws: 64, hs: 40 })];
+    for (let tier = 0; tier < 2; tier++) for (let c = 0; c < 4; c++) { const it = new THREE.Object3D(); it.userData.g = (c + tier) % 2; it.scale.setScalar(0.1); it.rotation.y = Math.PI / 2 + (c % 2 ? 0.08 : -0.06); it.position.set((c - 1.5) * 0.2, T + 0.026 + tier * 0.22, 0); d.items.push(it); }
+    for (const gi of [0, 1]) inst(d, lg[gi], crust, d.items.map((it, k) => it.userData.g === gi ? k : -1).filter(k => k >= 0), 'sourdough'); syncInst(d); }
 
   // ---------- the pour: two espresso streams, crema rising, milk steamed then poured into a rosetta ----------
   // Every liquid is a moving surface: streams are rebuilt each frame with wobble and travelling tiger stripes,
@@ -380,7 +386,7 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
   let pt = null, mode = 'raster', dirty = true, moving = 0;
   // path tracing on desktop-class machines; phones get the rasterised room lit by its own reflection probe
   const coarse = matchMedia('(pointer: coarse)').matches, cores = navigator.hardwareConcurrency || 4;
-  const wantPT = quality === 'pt' || (quality === 'auto' && !coarse && cores >= 6);
+  const wantPT = quality === 'pt';   // opt-in: instanced pastries and a probe-lit raster keep the default fast
   // reflection probe: render the finished room into a cube once and use it as the raster image-based light
   const probePM = new THREE.PMREMGenerator(renderer);
   const probe = (() => { scene.environment = null; const prevBg = scene.background; const rt = probePM.fromScene(scene, 0.02, 0.1, 40, { position: new THREE.Vector3(0, 1.4, 0) }); scene.background = prevBg; return rt.texture; })();
@@ -402,6 +408,7 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
     const prev = d.shown; d.shown += Math.sign(d.target - d.shown) * Math.min(Math.abs(d.target - d.shown), reduce ? 99 : dt * 10);
     if (prev !== d.shown) changed = true;
     d.items.forEach((it, k) => { const a = THREE.MathUtils.clamp(d.shown - k, 0, 1); const base = it.userData.base || (it.userData.base = { s: it.scale.x, y: it.position.y }); const s = a <= 0 ? 1e-4 : base.s * (0.4 + 0.6 * a); it.scale.setScalar(s); it.position.y = base.y + (1 - a) * 0.12; });
+    if (changed) syncInst(d);
     return changed;
   }
 
@@ -430,6 +437,13 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
     get samples() { return pt ? pt.samples : 0; },
   };
 
+  // shadows: the room is static, so the sun's shadow map is drawn once and only redrawn when something moves.
+  // The street outside and parts smaller than 3 cm don't cast into it at all.
+  renderer.shadowMap.autoUpdate = false;
+  { const wp = new THREE.Vector3(), sph = new THREE.Sphere(), sc = new THREE.Vector3(); scene.updateMatrixWorld(true);
+    scene.traverse(o => { if (!o.isMesh || o.isInstancedMesh) return; o.getWorldPosition(wp); if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+      o.getWorldScale(sc); const r = o.geometry.boundingSphere.radius * Math.max(sc.x, sc.y, sc.z);
+      if (wp.z < -4.6 || r < 0.03) o.castShadow = false; }); }
   const clock = new THREE.Clock(); let first = true, needsScene = true, settle = 0, wasVisible = false;
   function frame() {
     const dt = Math.min(clock.getDelta(), 0.05);
@@ -460,6 +474,7 @@ export function mountCafe(host, { quality = 'auto' } = {}) {
       } else {
         useEnv(false);
         if (pt && camMoved && !needsScene) pt.updateCamera();
+        if (stockMoved || pouring || first || dirty) renderer.shadowMap.needsUpdate = true;
         if (camMoved || stockMoved || pouring || settle > 0 || first || dirty || cameBack) { renderer.render(scene, cam); dirty = false; }
       }
       if (api.onFrame) api.onFrame();
