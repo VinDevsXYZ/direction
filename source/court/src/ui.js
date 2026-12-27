@@ -26,4 +26,8 @@ tr.addEventListener('pointerdown',e=>{down=1;touched=true;auto=null;tr.setPointe
 $('rng').addEventListener('input',e=>{touched=true;auto=null;goal=null;go(+e.target.value)});
 $('go').onclick=()=>{touched=true;if(booked!=null)booked=null;else{booked=at().h;auto=null;goal=booked}paint.f=1;paint()};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches||window.__still;go(17.05);
-init().then(()=>{setHour(t);if(!still&&goal==null&&booked==null&&!touched){auto={a:17.05,b:7.6,e:-1.6,d:4.2};const q=setInterval(()=>{if(!auto){clearInterval(q);if(!touched)auto={a:7.6,b:17.05,e:-.3,d:8}}},60)}if(!window.__still)start();window.__ready=1}).catch(e=>{console.error(e);window.__ready=-1});window.__ui={go,H,best,look};
+const ld=$('ld'),bar_=$('ldb');hooks.load=p=>{bar_.style.transform='scaleX('+p+')';if(p>=1)setTimeout(()=>{ld.classList.add('off')},250)};hooks.load(.08);
+const boot=async()=>{for(let k=0;k<3;k++){try{await init();return true}catch(e){console.error(e);window.__err=String(e);const c=document.querySelector('#scene canvas');if(c)c.remove();await new Promise(r=>setTimeout(r,700*(k+1)))}}return false};
+// if the graphics card drops the page, load it once more by itself
+hooks.lost=()=>{let n=0;try{n=+sessionStorage.getItem('lost')||0;sessionStorage.setItem('lost',n+1)}catch(e){}if(n<1)location.reload();else ld.classList.add('off')};
+boot().then(ok=>{if(!ok){ld.classList.add('off');window.__ready=-1;return}setHour(t);if(!still&&goal==null&&booked==null&&!touched){auto={a:17.05,b:7.6,e:-1.2,d:4.2};const q=setInterval(()=>{if(!auto){clearInterval(q);if(!touched)auto={a:7.6,b:17.05,e:-.3,d:8}}},60)}if(!window.__still)start();else ld.classList.add('off');window.__ready=1});window.__ui={go,H,best,look};
