@@ -1,0 +1,28 @@
+import {setHour,sunAt,rel,shadeAt,cloudAt,rainAt,wetAt,lampsAt,start,hooks} from './main.js';
+const $=i=>document.getElementById(i),FIRST=7,LAST=21,TAKEN=[10,18],two=n=>String(n).padStart(2,'0')+':00';
+const eyes=h=>{const s=sunAt(h);return Math.abs(rel(s))<27&&s.alt>3&&s.alt<34&&cloudAt(h)<.4},I={sun:'<circle cx="12" cy="12" r="4.200"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/>',eye:'<path d="M4 17h16M7 17a5 5 0 0 1 10 0M12 5v3M4.500 9l2 1.800M19.500 9l-2 1.800"/>',rain:'<path d="M7 14.500a4 4 0 1 1 .8-7.900 5 5 0 0 1 9.300 1.500A3.300 3.300 0 0 1 17 14.500M9 17.500l-.800 2.500M13 17.500l-.8 2.500M17 17.500l-.8 2.500"/>',wet:'<path d="M12 4c3.500 4.500 5.500 7 5.500 10a5.500 5.500 0 0 1-11 0C6.500 11 8.500 8.500 12 4z"/>',shade:'<path d="M12 20v-6M12 14c-4 0-6-2.200-6-5a6 6 0 0 1 12 0c0 2.800-2 5-6 5z"/>',lamp:'<path d="M12 21V9M7 9h10l-1.500-5h-7zM5 13l1.500-1.500M19 13l-1.500-1.500"/>',cloud:'<path d="M7.500 18a4 4 0 1 1 .8-7.900 5 5 0 0 1 9.300 1.500A3.300 3.300 0 0 1 17 18z"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const look=h=>{const m=h+.5,sh=shadeAt(m);
+  if(rainAt(m)>.3)return{k:'rain',t:'It’s raining',p:'Forecast says until 15:00. You can’t play on wet clay.',no:1};
+  if(wetAt(m)>.25)return{k:'wet',t:'Still wet',p:'The rain has stopped, but the clay is slippery until about 16:00.',no:1};
+  if(lampsAt(m)>.5)return{k:'lamp',t:'Lights on',p:sunAt(m).alt>0?'The sun’s behind the trees, so the lights are on for you.':'It’s dark out, but the court isn’t. The lights come with it.',b:'Bring a jumper. It cools down fast.',s:2};
+  if(eyes(m)&&sh<.55)return{k:'eye',t:'Sun in your eyes',p:'It’s low, right behind the net. You’ll swap ends, so you both get it.',b:'Bring a cap.',s:1};
+  if(sunAt(m).alt<9||sh>.45)return{k:'shade',t:'Court in the shade',p:'The trees block the sun, so nobody has to squint.',b:'Bring a jumper for after.',s:4};
+  if(cloudAt(m)>.45)return{k:'cloud',t:'Cloudy and dry',p:'No sun to deal with. The rain comes after 13:00.',b:'Finish on time. Rain comes at 13:00.',s:3};
+  return{k:'sun',t:'Dry and bright',p:'The sun’s high enough to stay out of your eyes.',b:'Bring water and sun cream.',s:3}};
+const H=[];for(let h=FIRST;h<=LAST;h++)H.push({h,...look(h),taken:TAKEN.includes(h)});
+const free=H.filter(x=>!x.taken&&!x.no),best=free.filter(x=>x.h>=16).sort((a,b)=>b.s-a.s||a.h-b.h)[0];
+let t=FIRST,goal=null,booked=null,cur=null,auto=null;const at=()=>H[Math.min(H.length-1,Math.max(0,Math.floor(t-FIRST+1e-6)))];
+$('bar').innerHTML=H.map(x=>`<li class="${x.taken?'tk':x.no?'no':''}${x===best?' bs':''}" data-h="${x.h}">${ic(x.k)}<span>${String(x.h).padStart(2,'0')}</span></li>`).join('');
+const paint=()=>{const x=at();$('pin').style.left=(t-FIRST)/H.length*100+'%';$('clock').textContent=String(Math.floor(t+1e-6)).padStart(2,'0')+':'+String(Math.floor((t%1)*60+.01)).padStart(2,'0');const r=$('rng');r.value=t;r.setAttribute('aria-valuetext',two(x.h)+', '+x.t);
+  if(cur===x&&!paint.f)return;cur=x;paint.f=0;[...$('bar').children].forEach(l=>{l.classList.toggle('on',+l.dataset.h===x.h);l.classList.toggle('mine',booked===+l.dataset.h)});
+  if(booked!=null){const b=H.find(y=>y.h===booked);$('say').innerHTML=`<h2>Booked for ${two(b.h)}</h2><p>Court 2 is yours until ${two(b.h+1)}. ${b.b}</p>`;$('go').textContent='Change the time';$('go').disabled=false;$('tip').textContent='';return}
+  $('say').innerHTML=`<h2>${x.taken?'Someone’s playing':x.t}</h2><p>${x.taken?'This hour’s taken. The ones either side are free.':x.p}</p>`;const g=$('go');g.disabled=!!(x.taken||x.no);g.textContent=x.taken?two(x.h)+' is taken':x.no?'Too wet to play':'Book '+two(x.h);
+  $('tip').innerHTML=x===best?'The best free hour this evening':`Best free hour this evening: <button type="button" id="bb">${two(best.h)}</button>`;const bb=$('bb');if(bb)bb.onclick=()=>{auto=null;goal=best.h}};
+const go=v=>{t=Math.min(LAST+.99,Math.max(FIRST,v));setHour(t);paint()};
+hooks.tick=dt=>{if(auto){auto.e+=dt;const k=Math.min(1,auto.e/auto.d),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;go(auto.a+(auto.b-auto.a)*e);if(k>=1)auto=null}else if(goal!=null){const d=goal-t;if(Math.abs(d)<.01){go(goal);goal=null}else go(t+d*Math.min(1,dt*5))}};
+const tr=$('track'),px=e=>{const r=tr.getBoundingClientRect();return FIRST+(e.clientX-r.left)/r.width*H.length};let down=0;
+tr.addEventListener('pointerdown',e=>{down=1;auto=null;tr.setPointerCapture(e.pointerId);goal=Math.min(LAST+.9,Math.max(FIRST,px(e)))});tr.addEventListener('pointermove',e=>{if(down)goal=Math.min(LAST+.9,Math.max(FIRST,px(e)))});for(const n of['pointerup','pointercancel'])tr.addEventListener(n,()=>{down=0});
+$('rng').addEventListener('input',e=>{auto=null;goal=null;go(+e.target.value)});
+$('go').onclick=()=>{if(booked!=null)booked=null;else{booked=at().h;auto=null;goal=booked}paint.f=1;paint()};
+go(FIRST);if(matchMedia('(prefers-reduced-motion:reduce)').matches||window.__still)go(17);else auto={a:FIRST,b:17.05,e:-.6,d:9};start();document.body.classList.add('in');window.__ui={go,H,best,look};

@@ -8,6 +8,9 @@ COPY scope /usr/share/nginx/html/scope
 COPY landed /usr/share/nginx/html/landed
 COPY order /usr/share/nginx/html/order
 COPY pay /usr/share/nginx/html/pay
+COPY court /usr/share/nginx/html/court
+COPY real /usr/share/nginx/html/real
+COPY true /usr/share/nginx/html/true
 COPY img /usr/share/nginx/html/img
 COPY fonts /usr/share/nginx/html/fonts
 EXPOSE 80
