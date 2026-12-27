@@ -2,7 +2,7 @@ import * as T from 'three';import {NOISE,SKY} from './glsl.js';import {G,SHADOW_
 import {sunAt,rel,dirOf,cloudAt,rainAt,wetAt,lampsAt,sunTint,mix,cl,ss,rad,rnd,reseed} from './time.js';
 export {sunAt,rel,cloudAt,rainAt,wetAt,lampsAt};
 const BASE='/court/a/',box=document.getElementById('scene'),coarse=matchMedia('(pointer:coarse)').matches,quiet=matchMedia('(prefers-reduced-motion:reduce)').matches;export const small=window.__small??(coarse&&Math.min(screen.width,screen.height)<820);
-const SUN=15.5;let R,S,cam,P,ready=false,hour=-1,envHour=-9,seedT=0,scale=1;
+const SUN=15.5;let R,S,cam,P,ready=false,hour=-1,envHour=-9,shHour=-9,moving=false,scale=1,mScale=.86,rScale=1;
 plant();const crowns=spots.map(p=>({x:p.x,z:p.z,k:p.k,s:p.s}));
 /* how much of the court is shaded: a ray from each point towards the sun, through egg shaped crowns */
 export function shadeAt(h){const s=sunAt(h);if(s.alt<1)return 1;const d=dirOf(s);let n=0,k=0;for(let x=-4;x<=4;x+=2)for(let z=-11;z<=11;z+=2){n++;for(const c of crowns){const b=c.k===2,cy=(b?9.4:7.0)*c.s,ry=(b?4.1:4.6)*c.s,r=(b?2.7:4.5)*c.s,q=[(c.x-x)/r,(cy-1)/ry,(c.z-z)/r],e=[d[0]/r,d[1]/ry,d[2]/r],A=e[0]*e[0]+e[1]*e[1]+e[2]*e[2],B=q[0]*e[0]+q[1]*e[1]+q[2]*e[2],C=q[0]*q[0]+q[1]*q[1]+q[2]*q[2]-1;if(B>0&&B*B>A*C){k++;break}}}return k/n}
@@ -47,7 +47,8 @@ function setHour(h){hour=h;if(!ready)return;dirty=true;const s=sunAt(h),c=cloudA
  const skyE=1.9*ss(-9,30,s.alt)+.035;cC.setRGB(.88,.95,1.05).multiplyScalar((sn*SUN*.115+.03*day)*(.55+.45*day)+.0035);
  gC.setRGB(.15,.105,.045).multiplyScalar((Ec.r*.4+Ec.g*.4+Ec.b*.2)*sn+skyE*.9+lamp*1.4).multiplyScalar(.32);
  const q=skyQ.material.uniforms;q.sd.value.copy(Dv);q.cl.value=c*.96;q.cg.value.copy(cC);q.gr.value.copy(gC);q.ng.value.setRGB(.0040,.0085,.0230);q.hz.value=1.25;
- if(Math.abs(h-envHour)>(small?.12:.05)||envHour<0){envHour=h;const C=new T.Camera;R.setRenderTarget(skyRT);R.render(skyQ,C);R.setRenderTarget(null);const n=pm.fromEquirectangular(skyRT.texture,envRT);envRT=n;S.environment=n.texture;S.environmentIntensity=1.45;R.shadowMap.needsUpdate=true}
+ if(envHour<0||Math.abs(h-envHour)>(moving?.22:.004)){envHour=h;const C=new T.Camera;R.setRenderTarget(skyRT);R.render(skyQ,C);R.setRenderTarget(null);envRT=pm.fromEquirectangular(skyRT.texture,envRT);S.environment=envRT.texture;S.environmentIntensity=1.45}
+ if(shHour<0||Math.abs(h-shHour)>(moving?(small?.10:.035):.002)){shHour=h;R.shadowMap.needsUpdate=true}
  sun.position.copy(sun.target.position).addScaledVector(s.alt>.4?Dv:new T.Vector3(Dv.x,.02,Dv.z).normalize(),95);sun.color.setRGB(...tint);sun.intensity=SUN*up*(1-c*.985);
  const k=sky.material.uniforms;k.sd.value.copy(Dv);k.st.value.copy(E);k.cl.value=c;k.cg.value.copy(cC);k.disc.value=(1-c)*ss(-1.4,.2,s.alt);k.ngt.value=ss(-5,-10,s.alt);
  for(const l of lampL)l.intensity=lamp*330;led.material.uniforms.k.value=lamp*62;led.material.uniforms.day.value=day;const dusk=1-ss(-1,7,s.alt);G.uWin.value=dusk*.85;wallL.intensity=dusk*5.5;wall.material.color.setRGB(1,.72,.42).multiplyScalar(.15+dusk*13);
@@ -69,9 +70,10 @@ export function draw(dt){G.uT.value+=dt;cx=mix(cx,quiet?0:mx,Math.min(1,dt*3));c
  R.setRenderTarget(P.main);R.clear();R.render(S,cam);const f=P.mFog.uniforms;if(sun.shadow.map){f.tS.value=sun.shadow.map.texture;f.sM.value.copy(sun.shadow.matrix)}f.seed.value=0;
  const u=P.mF.uniforms,v=Dv.clone().multiplyScalar(300).add(cam.position).project(cam),alt=sunAt(hour).alt,on=v.z<1&&Math.abs(v.x)<1.3&&Math.abs(v.y)<1.5;u.sunP.value.set(v.x*.5+.5,v.y*.5+.5);u.dz.value=on?ss(1,6,alt)*(1-ss(26,40,alt))*(1-cloudAt(hour)):0;u.dzC.value.copy(E).multiply(new T.Color(1,.80,.52));u.t.value=quiet?0:G.uT.value%10;P.run(cam,skyRT.texture);dirty=false}
 /* only draw when something moves: 60 while you drag, 30 for the wind, nothing when it's off screen */
-let vis=true,last=0,slow=0,busy=0,shown=false,seen=0,held=0,ups=0;export const wake=()=>{busy=performance.now()+700};
-export function start(){new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(box);const f=now=>{requestAnimationFrame(f);if(!vis||document.hidden){last=now;return}const act=hooks.tick&&hooks.tick(Math.min(.05,(now-last)/1000));if(act)busy=now+300;const gap=now-last;if(!act&&now>busy&&gap<30)return;if(quiet&&!act&&!dirty&&shown){last=now;return}
+let vis=true,last=0,slow=0,busy=0,shown=false,seen=0,held=0,ups=0,lag=0,rest=0;export const wake=()=>{busy=performance.now()+700};
+export function start(){new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(box);const f=now=>{requestAnimationFrame(f);if(!vis||document.hidden){last=now;return}const act=hooks.tick&&hooks.tick(Math.min(.05,(now-last)/1000));if(act)busy=now+300;const gap=now-last;if(act&&!moving){moving=true;rest=0;if(scale!==mScale){scale=mScale;size()}}else if(!act&&moving&&now>busy){moving=false;scale=rScale;size();setHour(hour)}if(!act&&now>busy&&gap<30)return;if(quiet&&!act&&!dirty&&shown){last=now;return}
   draw(Math.min(.05,gap/1000));last=now;if(!shown){shown=true;requestAnimationFrame(()=>{R.domElement.style.transition='opacity .7s';R.domElement.style.opacity=1;box.classList.add('live')})}
-  // step down by itself if this computer can't keep up, and back up again when it can. loading frames don't count
-  if(act&&gap<200&&++seen>45){slow=slow?slow*.95+gap*.05:gap;if(slow>25&&scale>.55&&++held>30){scale*=.84;slow=0;held=0;ups++;size()}else if(slow<13&&scale<1&&ups<3&&++held>90){scale=Math.min(1,scale/.84);slow=0;held=0;size()}}};requestAnimationFrame(f)}
+  // softer while it moves if this computer needs that, always sharp again when it stops. loading frames don't count
+  if(act&&gap<200&&++seen>45){slow=slow?slow*.94+gap*.06:gap;if(slow>21&&mScale>.5&&++held>24){mScale*=.86;slow=0;held=0;ups++;scale=mScale;size()}else if(slow<12&&mScale<1&&ups<4&&++held>90){mScale=Math.min(1,mScale/.86);slow=0;held=0;scale=mScale;size()}}
+  if(!act&&gap>60&&gap<400&&scale===rScale&&seen>45&&++lag>12&&rScale>.6){rScale*=.85;lag=0;scale=rScale;size()}};requestAnimationFrame(f)}
 window.__court={setHour,draw,sunAt,shadeAt,rel,spots,look,stats,get R(){return R},show(){R.domElement.style.opacity=1}};
