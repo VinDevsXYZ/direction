@@ -14,6 +14,7 @@ COPY true /usr/share/nginx/html/true
 COPY price /usr/share/nginx/html/price
 COPY bill /usr/share/nginx/html/bill
 COPY pan /usr/share/nginx/html/pan
+COPY away /usr/share/nginx/html/away
 COPY img /usr/share/nginx/html/img
 COPY fonts /usr/share/nginx/html/fonts
 EXPOSE 80
