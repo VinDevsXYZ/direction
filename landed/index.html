@@ -1,55 +1,65 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Landed, and nothing loads - a concept by Ahmed Alshafee</title>
-<style>
-@font-face{font-family:Pop;src:url(/fonts/poppins-latin-400-normal.woff2);font-weight:400}@font-face{font-family:Pop;src:url(/fonts/poppins-latin-500-normal.woff2);font-weight:500}@font-face{font-family:Pop;src:url(/fonts/poppins-latin-600-normal.woff2);font-weight:600}
-:root{--y:#fff500;--g:#f3f4f6;--s:#5b626d;--l:#d9dce1}
+<title>You’ve landed, and nothing loads - a concept by Ahmed Alshafee</title><style>
+@font-face{font-family:Pop;src:url(/fonts/poppins-latin-400-normal.woff2);font-weight:400;font-display:block}@font-face{font-family:Pop;src:url(/fonts/poppins-latin-500-normal.woff2);font-weight:500;font-display:block}@font-face{font-family:Pop;src:url(/fonts/poppins-latin-600-normal.woff2);font-weight:600;font-display:block}
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
-body{font:400 16px/24px Pop,system-ui,sans-serif;color:#000;background:#fff;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}:focus-visible{outline:3px solid #000;outline-offset:3px}
-h1,h2,h3{font-weight:500;letter-spacing:-.02em;text-wrap:balance}
-.w{max-width:1160px;margin:0 auto;padding:40px 32px;display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:32px 88px;align-items:center;min-height:100vh}
-h1{font-size:56px;line-height:60px;letter-spacing:-.035em}.lead{font-size:18px;line-height:28px;margin-top:20px;max-width:34em;color:#22262c}
-.tabs{display:inline-flex;background:var(--g);border-radius:99px;padding:4px;margin-top:32px}.tabs button{padding:10px 22px;border-radius:99px;min-height:44px}.tabs [aria-pressed=true]{background:#000;color:#fff}
-.set{margin-top:28px;max-width:500px}.set h2{font-size:18px;line-height:26px}.set>p{font-size:14px;line-height:21px;color:var(--s);margin-bottom:8px}
-.sw{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:60px;border-top:1px solid var(--l);padding:10px 0}.sw:last-of-type{border-bottom:1px solid var(--l)}
-.sw i{width:52px;height:32px;border-radius:99px;background:#aab0ba;position:relative;flex:none;transition:background .2s}.sw i:after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
-.sw[aria-checked=true] i{background:#000}.sw[aria-checked=true] i:after{transform:translateX(20px)}
-.by{font-size:14px;line-height:21px;color:var(--s);margin-top:24px}
-.ph{background:#000;border-radius:56px;padding:12px;height:780px}.sc{background:var(--bg,#fff);border-radius:45px;height:100%;padding:18px 26px 26px;display:flex;flex-direction:column;transition:background .35s;overflow:hidden}
-.st{display:flex;justify-content:space-between;font-weight:500;font-size:15px;padding:0 8px;min-height:24px}
-.nm{font-size:15px;color:#22262c;margin-top:36px}.sc h2{font-size:34px;line-height:40px;letter-spacing:-.03em;margin-top:6px}.sc .p{margin-top:12px;font-size:16px;line-height:25px;color:#22262c}
-.steps{list-style:none;margin-top:22px;background:#fff;border-radius:20px;padding:6px 18px;border:1px solid var(--l)}.steps li{display:flex;gap:14px;padding:11px 0;font-size:16px;line-height:24px}.steps li+li{border-top:1px solid #e8eaee}.steps b{font-weight:500;width:16px;flex:none;color:var(--s)}.steps li.f{font-weight:500;background:var(--y);margin:0 -18px -6px;padding:13px 18px;border-radius:0 0 19px 19px;border-top-color:transparent}.steps li.f b{color:#000}
-.found{margin-top:auto;font-size:14px;line-height:21px;color:#22262c}.found div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid rgba(0,0,0,.14)}.found span:last-child{font-weight:500}
-.go{display:block;width:100%;text-align:center;background:#000;color:#fff;border-radius:99px;min-height:52px;font-weight:500;margin-top:16px}
-.fade{animation:f .3s cubic-bezier(.2,.8,.2,1)}@keyframes f{from{opacity:0;transform:translateY(8px)}}
-@media(max-width:900px){.w{grid-template-columns:1fr;padding:28px 20px;gap:36px}h1{font-size:40px;line-height:44px}.ph{max-width:392px;width:100%;margin:0 auto;height:740px}.sc{padding:18px 20px 22px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><main class="w"><div>
-<h1>You’ve landed, and nothing loads.</h1>
-<p class="lead">The help article that fixes it needs the internet you don’t have. So the app works out what’s wrong on its own, and shows you one thing to change.</p>
-<div class="tabs" role="group" aria-label="When"><button id="t0" aria-pressed="false">Before the flight</button><button id="t1" aria-pressed="true">Just landed</button></div>
-<div class="set"><h2>The phone’s settings</h2><p>Change one and watch what the app says.</p>
-<button class="sw" role="switch" id="line"><span>Travel SIM is on</span><i></i></button><button class="sw" role="switch" id="data"><span>Travel SIM is used for data</span><i></i></button><button class="sw" role="switch" id="roam"><span>Data roaming is on</span><i></i></button></div>
-<p class="by">A concept by Ahmed Alshafee. The trip and the phone are made up.</p></div>
-<div class="ph"><div class="sc" id="sc" aria-live="polite"></div></div></main>
-<script>
-const s={landed:true,line:true,data:true,roam:false,mode:'landed'};
-const $=i=>document.getElementById(i);
-// The app never reads the switches when it has landed. It only sees signal, which SIM carries data, and whether anything loads.
-const sees=()=>({signal:s.line,travel:s.line&&s.data,loads:s.line&&s.data&&s.roam});
-function verdict(){const e=sees();
- if(!s.landed){const left=['line','data','roam'].filter(k=>!s[k]);
-  return left.length?{bg:'#fff',n:'Tokyo, tomorrow',h:left.length==1?'One thing to do on Wi-Fi':`${left.length} things to do on Wi-Fi`,p:'Your plan is on this phone. It starts when you arrive.',steps:left.map(k=>({line:'Turn on the travel SIM',data:'Use the travel SIM for mobile data',roam:'Turn on data roaming for the travel SIM'})[k]),fix:left[0]}
-   :{bg:'#fff500',n:'Tokyo, tomorrow',h:'Ready to fly',p:'Your plan is on this phone and starts when you arrive. These steps are saved too, in case you need them without internet.'}}
- if(e.loads)return{bg:'#fff500',n:'Tokyo',h:'You’re online',p:'Your plan started just now. You can put your phone away.',e};
- if(!e.signal)return{bg:'#fff',n:'Tokyo',h:'The travel SIM is off',p:'There’s no signal from it at all, so that’s the first thing to change.',steps:['Open Settings','Tap Mobile Service','Tap your travel SIM','Turn on this line'],fix:'line',e};
- if(!e.travel)return{bg:'#fff',n:'Tokyo',h:'Your home SIM is in use',p:'Your phone is using it for data here, and your home network may charge you for that.',steps:['Open Settings','Tap Mobile Service','Tap Mobile Data','Choose your travel SIM'],fix:'data',e};
- return{bg:'#fff',n:'Tokyo',h:'Signal, but no internet',p:'That usually means data roaming is off. Turning it on for this SIM doesn’t cost extra.',steps:['Open Settings','Tap Mobile Service','Tap your travel SIM','Turn on Data Roaming'],fix:'roam',e}}
-function draw(){for(const k of['line','data','roam'])$(k).setAttribute('aria-checked',s[k]);$('t0').setAttribute('aria-pressed',!s.landed);$('t1').setAttribute('aria-pressed',s.landed);
- const v=verdict(),y=t=>t?'Yes':'No';$('sc').style.setProperty('--bg',v.bg);
- $('sc').innerHTML=`<div class="st"><span>${s.landed?'06:42':'21:10'}</span><span>${s.landed?(v.e.loads?'5G':v.e.signal?'Signal only':'No service'):'Wi-Fi'}</span></div><div class="fade"><p class="nm">${v.n}</p><h2>${v.h}</h2><p class="p">${v.p}</p>${v.steps?`<ol class="steps">${v.steps.map((x,i)=>`<li${s.landed&&i==3?' class="f"':''}><b>${i+1}</b>${x}</li>`).join('')}</ol>`:''}</div><div class="found">${v.e?`<div><span>Signal from the travel SIM</span><span>${y(v.e.signal)}</span></div><div><span>Used for data</span><span>${y(v.e.travel)}</span></div><div><span>Pages load</span><span>${y(v.e.loads)}</span></div>`:''}</div>${v.fix?`<button class="go" id="go">${s.landed?'I’ve changed it':'Do the first one'}</button>`:''}`;
- if(v.fix)$('go').onclick=()=>{s[v.fix]=true;draw()}}
-for(const k of['line','data','roam'])$(k).onclick=()=>{s[k]=!s[k];draw()};
-$('t0').onclick=()=>{s.landed=false;draw()};$('t1').onclick=()=>{s.landed=true;draw()};draw();
+button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;text-align:left}
+h1,h2,h3{text-wrap:balance}ul,ol{list-style:none}
+.w{max-width:1120px;margin:0 auto;padding:40px 32px;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:40px 96px;align-items:center;min-height:100vh}
+.pick{margin-top:36px;max-width:440px}.pick p{font-size:15px;line-height:22px;margin-bottom:10px}.pick button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:58px;padding:12px 2px;border-top:1px solid var(--pl);transition:padding .25s cubic-bezier(.2,.8,.2,1)}.pick button:last-child{border-bottom:1px solid var(--pl)}
+.pick button:after{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--pd);flex:none;transition:.2s}.pick [aria-pressed=true]{font-weight:var(--pw,600);padding-left:14px}.pick [aria-pressed=true]:after{background:var(--pd);box-shadow:0 0 0 4px var(--ph)}
+.by{font-size:14px;line-height:21px;margin-top:28px}
+.phone{background:var(--case,#0a0a0a);border-radius:58px;padding:11px;height:790px;box-shadow:0 0 0 1.5px var(--edge,#2c2c2c)}.scr{position:relative;border-radius:47px;height:100%;overflow:hidden;background:var(--bg,#fff);transition:background .4s;display:flex;flex-direction:column}
+.st{display:flex;justify-content:space-between;align-items:center;padding:17px 30px 0;font-weight:600;font-size:15px;line-height:22px;flex:none}.st span:last-child{display:flex;gap:7px;align-items:center;font-size:13px}.st svg{height:12px;width:auto;display:block}
+.v{flex:1;min-height:0;padding:26px 24px 24px;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none}.v.f{animation:fw .32s cubic-bezier(.2,.8,.2,1)}.v.r{animation:bk .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes fw{from{opacity:0;transform:translateX(26px)}}@keyframes bk{from{opacity:0;transform:translateX(-26px)}}
+.end{margin-top:auto;padding-top:20px;display:grid;gap:10px}.go,.alt{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:54px;padding:10px 20px;border-radius:var(--br,99px);font-weight:600}.go:active,.alt:active{transform:scale(.985)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-14px 0 4px -6px;padding:0 6px;align-self:flex-start;font-weight:500}.back svg,.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(max-width:900px){.w{grid-template-columns:minmax(0,1fr);padding:28px 18px 36px;gap:32px;min-height:0}.phone{width:100%;max-width:390px;margin:0 auto;height:760px}.pick{max-width:none;margin-top:24px}.pick button{min-height:50px}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
+:root{--y:#fff500;--s:#5b626d;--l:#dfe2e7;--g:#f3f4f6;--pl:#d9dce1;--pd:#000;--ph:#fff500;--pw:500}
+body{font:400 16px/24px Pop,system-ui,sans-serif;color:#000;background:#fff;-webkit-font-smoothing:antialiased}:focus-visible{outline:3px solid #000;outline-offset:3px;border-radius:8px}
+h1{font-size:60px;line-height:64px;letter-spacing:-.04em;font-weight:500}.lead{font-size:19px;line-height:30px;margin-top:20px;max-width:27em;color:#22262c}.pick p,.by{color:var(--s)}
+.v h2{font-size:33px;line-height:38px;letter-spacing:-.035em;font-weight:500;margin-top:18px}.v .p{margin-top:10px;font-size:16px;line-height:25px;color:#22262c}
+.trip{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--g);border-radius:20px;padding:15px 18px}.trip b{font-weight:500;font-size:18px;display:block}.trip small{font-size:14px;color:var(--s)}.jp{width:42px;height:29px;border-radius:5px;background:radial-gradient(circle at center,#d6243a 0 8.500px,#fff 9px);box-shadow:0 0 0 1px #d3d6db}
+.path{margin-top:22px;border:1px solid var(--l);border-radius:20px;overflow:hidden}.path li{display:flex;gap:14px;padding:12px 18px}.path li+li{border-top:1px solid #e9ebef}.path i{font-style:normal;color:var(--s);width:12px}.path li:last-child{background:var(--y);font-weight:500}.path li:last-child i{color:#000}
+.go{background:#000;color:#fff;font-weight:500}.alt{background:rgba(0,0,0,.07);font-weight:500}
+.set{background:#f1f2f5}.set h2{font-size:26px;line-height:32px;margin:6px 0 14px}.grp{background:#fff;border-radius:16px;overflow:hidden}.grp+.grp{margin-top:18px}.ln{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;padding:12px 18px;gap:14px}.ln+.ln{border-top:1px solid #eceef1}.ln.t{background:var(--y);font-weight:500}.hint{font-size:14px;line-height:21px;color:var(--s);padding:10px 18px 0}
+.sw{width:51px;height:31px;border-radius:99px;background:#aeb4be;position:relative;transition:background .2s;flex:none}.sw:after{content:"";position:absolute;left:2.500px;top:2.500px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .22s cubic-bezier(.2,.8,.2,1)}.on .sw{background:#000}.on .sw:after{transform:translateX(20px)}
+.wait{margin:auto 0;text-align:center}.wait h2{font-size:28px;line-height:34px}.dots{display:flex;gap:9px;justify-content:center;align-items:flex-end;height:52px}.dots i{width:12px;border-radius:4px;background:#000;animation:b 1s infinite alternate ease-in-out}.dots i:nth-child(1){height:16px}.dots i:nth-child(2){height:27px;animation-delay:.15s}.dots i:nth-child(3){height:39px;animation-delay:.3s}.dots i:nth-child(4){height:52px;animation-delay:.45s}@keyframes b{from{opacity:.16}}
+.big{font-size:58px;line-height:60px;letter-spacing:-.05em;font-weight:500;margin-top:44px}.use{margin-top:34px}.use div{height:10px;border-radius:9px;background:#000}.use p{display:flex;justify-content:space-between;margin-top:10px;font-weight:500}.use p+p{margin-top:2px;font-weight:400}
+.todo{margin-top:22px;border-top:1px solid var(--l)}.todo button,.todo div{display:flex;gap:14px;align-items:center;width:100%;min-height:66px;border-bottom:1px solid var(--l);padding:10px 0}.todo i{width:28px;height:28px;border-radius:50%;border:2px solid #000;display:grid;place-items:center;flex:none}.todo .k i{background:#000;color:#fff}.todo .k i svg{width:16px;height:16px;stroke-width:3}.todo i svg{display:none}.todo .k i svg{display:block}.todo b{font-weight:500;display:block}.todo small{font-size:14px;line-height:20px;color:var(--s);display:block}.todo button:not(.k):after{content:"";width:9px;height:9px;border:solid #000;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 4px 0 auto;flex:none}
+.tk{margin-top:26px;border-top:2px dashed rgba(0,0,0,.35);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.tk small{font-size:14px;display:block}.tk b{font-weight:500;font-size:19px}
+@media(max-width:900px){h1{font-size:42px;line-height:46px}.lead{font-size:17px;line-height:27px;margin-top:14px}}
+</style></head><body><main class="w"><div><h1>You’ve landed, and nothing loads.</h1><p class="lead">The help page needs internet, and you don’t have any. So the app finds the problem by itself and takes you to the one switch that fixes it.</p>
+<div class="pick" id="pick"><p>Pick what’s wrong with the phone</p><button data-i="roam">Data roaming is off</button><button data-i="data">It’s using the SIM from home</button><button data-i="line">The travel SIM is off</button><button data-i="before">Nothing yet, I fly tomorrow</button></div>
+<p class="by">A concept by Ahmed Alshafee. The trip is made up.</p></div>
+<div class="phone"><div class="scr" id="scr"><div class="st" id="st"></div><div class="v" id="v" aria-live="polite"></div></div></div></main><script>
+const $=i=>document.getElementById(i),BAT='<svg viewBox="0 0 26 12"><rect x=".6" y=".6" width="21.8" height="10.8" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.6" fill="currentColor"/><path d="M24 4v4c.9-.3 1.4-1 1.4-2S24.900 4.300 24 4z" fill="currentColor" fill-opacity=".45"/></svg>';
+const bars=n=>`<svg viewBox="0 0 18 12">${[4,7,9.500,12].map((h,i)=>`<rect x="${i*4.800}" y="${12-h}" width="3.200" height="${h}" rx=".9" fill="currentColor"${i<n?'':' fill-opacity=".25"'}/>`).join('')}</svg>`;
+const ic=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,TICK='M5 12.500l4.500 4.500L19 7.500',LEFT='M14.500 5.500L8 12l6.500 6.500';
+let T=[];const later=(f,ms)=>T.push(setTimeout(f,ms)),stop=()=>{T.forEach(clearTimeout);T=[]};
+const s={i:'roam',view:'home',fixed:false,todo:{roam:false,save:false}};
+const P={roam:{h:'You have signal, but no internet',p:'That usually means data roaming is off. Turning it on for this SIM doesn’t cost extra.',path:['Settings','Mobile Service','Travel SIM','Data Roaming on'],b:3,w:'No internet'},
+data:{h:'Your phone is using the SIM from home',p:'Your home network may charge you for that. Switch mobile data to your travel SIM.',path:['Settings','Mobile Service','Mobile Data','Travel SIM'],b:3,w:'Home SIM'},
+line:{h:'Your travel SIM is switched off',p:'It can’t find a network until it’s on. Your plan is safe and hasn’t started yet.',path:['Settings','Mobile Service','Travel SIM','Turn on this line'],b:0,w:'No service'}};
+const trip='<div class="trip"><span><b>Japan</b><small>3 GB for 7 days</small></span><span class="jp" role="img" aria-label="Flag of Japan"></span></div>';
+const row=(t,on,k)=>`<button class="ln ${on?'on':''} ${k?'t':''}" ${k?'id="fix"':'disabled'} role="switch" aria-checked="${on}"><span>${t}</span><span class="sw"></span></button>`;
+function settings(){const i=s.i=='before'?'roam':s.i,f=s.fixed;return `<button class="back" id="bk">${ic(LEFT)}Back to the app</button>`+(i=='data'?`<h2>Mobile Data</h2><div class="grp"><button class="ln" disabled><span>Home SIM</span>${f?'':ic(TICK)}</button><button class="ln t" id="fix"><span>Travel SIM</span>${f?ic(TICK):''}</button></div><p class="hint">Tap Travel SIM.</p>`:`<h2>Travel SIM</h2><div class="grp">${row('Turn on this line',i!='line'||f,i=='line')}</div><div class="grp">${row('Data Roaming',i=='line'||f,i=='roam')}</div><p class="hint">Tap the yellow one.</p>`)}
+function screen(){const x=P[s.i];
+if(s.view=='settings')return settings();
+if(s.view=='wait')return '<div class="wait"><div class="dots"><i></i><i></i><i></i><i></i></div><h2>Finding a network</h2></div>';
+if(s.view=='on')return `<div class="big">You’re online</div><p class="p">Your plan started just now. Put your phone away and enjoy Tokyo.</p><div class="use"><div></div><p><span>3 GB left</span><span>7 days left</span></p><p><span></span><span>Ends Sunday 3 January</span></p></div><div class="end"><button class="alt" id="again">See the problem again</button></div>`;
+if(s.i=='before'){const t=s.todo,all=t.roam&&t.save;return all?`<div class="big">Ready to fly</div><p class="p">Your plan starts by itself when you land.</p><div class="tk"><span><small>Going to</small><b>Tokyo</b></span><span><small>Leaving</small><b>Tomorrow, 21:10</b></span><span><small>Data</small><b>3 GB</b></span><span><small>Works without internet</small><b>Yes</b></span></div><div class="end"><button class="alt" id="again">Start again</button></div>`:
+ `${trip}<h2>Two minutes on Wi-Fi saves you tomorrow</h2><div class="todo"><div class="k"><i>${ic(TICK)}</i><span><b>Your plan is on this phone</b></span></div><button class="${t.roam?'k':''}" id="t1" ${t.roam?'disabled':''}><i>${ic(TICK)}</i><span><b>Turn on data roaming</b><small>Only for the travel SIM</small></span></button><button class="${t.save?'k':''}" id="t2" ${t.save?'disabled':''}><i>${ic(TICK)}</i><span><b>Keep the help on this phone</b><small>So it opens without internet</small></span></button></div>`}
+return `${trip}<h2>${x.h}</h2><p class="p">${x.p}</p><ol class="path">${x.path.map((p,n)=>`<li><i>${n+1}</i>${p}</li>`).join('')}</ol><div class="end"><button class="go" id="show">Take me there</button></div>`}
+function draw(d='f'){document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==s.i));const b=s.i=='before',y=s.view=='on'||b&&s.view=='home'&&s.todo.roam&&s.todo.save;
+$('scr').style.setProperty('--bg',y?'#fff500':s.view=='settings'?'#f1f2f5':'#fff');
+$('st').innerHTML=b?`<span>19:24</span><span>Wi-Fi ${BAT}</span>`:s.view=='on'?`<span>06:43</span><span>${bars(4)} 5G ${BAT}</span>`:s.view=='wait'?`<span>06:43</span><span>Searching ${BAT}</span>`:`<span>06:42</span><span>${bars(P[s.i].b)} ${P[s.i].w} ${BAT}</span>`;
+const v=$('v');v.className='v'+(s.view=='settings'?' set':'');v.innerHTML=screen();v.scrollTop=0;if(d){void v.offsetWidth;v.classList.add(d)}
+const on=(i,f)=>$(i)&&($(i).onclick=f);
+on('show',()=>{s.view='settings';draw()});on('t1',()=>{s.view='settings';draw()});on('t2',()=>{s.todo.save=true;draw(s.todo.roam?'f':'')});on('bk',()=>{stop();s.view='home';s.fixed=false;draw('r')});
+on('again',()=>{s.view='home';s.fixed=false;s.todo={roam:false,save:false};draw('r')});
+on('fix',()=>{if(s.fixed)return;s.fixed=true;draw('');later(()=>{if(b){s.todo.roam=true;s.view='home';s.fixed=false;draw('r')}else{s.view='wait';draw();later(()=>{s.view='on';draw()},1500)}},700)})}
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{stop();Object.assign(s,{i:b.dataset.i,view:'home',fixed:false,todo:{roam:false,save:false}});draw()});draw('');
 </script></body></html>

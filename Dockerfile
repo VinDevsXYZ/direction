@@ -6,8 +6,8 @@ COPY after /usr/share/nginx/html/after
 COPY planlab /usr/share/nginx/html/planlab
 COPY scope /usr/share/nginx/html/scope
 COPY landed /usr/share/nginx/html/landed
-COPY check /usr/share/nginx/html/check
-COPY refund /usr/share/nginx/html/refund
+COPY order /usr/share/nginx/html/order
+COPY pay /usr/share/nginx/html/pay
 COPY img /usr/share/nginx/html/img
 COPY fonts /usr/share/nginx/html/fonts
 EXPOSE 80
