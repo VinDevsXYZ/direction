@@ -173,23 +173,23 @@ const JOBS = [
   { id: 'frame', name: 'Steel frame', by: 'steel', days: 20, after: ['steel', 'slab'] },
   { id: 'roof', name: 'Roof', by: 'roofing', days: 15, after: ['frame'] },
   { id: 'clad', name: 'Outer walls', by: 'roofing', days: 20, after: ['roof'] },
-  { id: 'elec', name: 'Electrics', by: 'electrical', days: 14, after: ['roof'] },
+  { id: 'elec', name: 'Electrics', by: 'electrical', days: 11, after: ['roof'] },
   { id: 'fit', name: 'Interiors', by: 'interiors', days: 25, after: ['clad', 'elec'] },
   { id: 'test', name: 'Final checks', by: 'electrical', days: 8, after: ['fit'] },
   { id: 'drain', name: 'Drains', by: 'groundworks', days: 16, after: ['slab'] },
   { id: 'road', name: 'Road', by: 'groundworks', days: 22, after: ['drain'] },
 ];
-const GUTTERS = { id: 'gutter', name: 'Gutters', by: 'roofing', days: 6, after: ['roof'], lag: 0, isNew: true };
+const GUTTERS = { id: 'gutter', name: 'Gutters', by: 'roofing', days: 6, after: ['roof'], isNew: true };
 const UPDATES = {
   steel: { edit: p => { p.steel.days = 29; } },
   interiors: { edit: p => { p.fit.days = 15; } },
   groundworks: { edit: p => { p.drain.days = 20; } },
-  electrical: { edit: p => { p.elec.days = 12; } },
+  electrical: { edit: p => { p.elec.days = 9; } },
   roofing: { edit: p => { p.gutter = { ...GUTTERS }; } },
 };
 const OPTIONS = {
   saturdays: { edit: p => { p.clad.saturdays = 3; } },
-  overlap: { edit: p => { p.fit.lag = -6; } },
+  overlap: { edit: p => { p.fit.early = { clad: 6 }; } }, // only the walls may still be going on, never the electrics
 };
 
 // does this team work on day i?
@@ -201,8 +201,11 @@ function run(p) {
   const done = {};
   const visit = id => {
     if (done[id]) return done[id]; const j = p[id]; let from = 0, driver = null;
-    for (const a of j.after) { const e = visit(a).end; if (e > from || driver === null) { from = Math.max(from, e); driver = a; } }
-    for (let k = j.lag || 0; k < 0;) { from--; if (works(j.by, from)) k++; }
+    for (const a of j.after) {
+      let e = visit(a).end;
+      for (let k = (j.early && j.early[a]) || 0; k > 0;) { e--; if (works(j.by, e)) k--; }
+      if (e > from || driver === null) { from = Math.max(from, e); driver = a; }
+    }
     let i = from, left = j.days, sat = j.saturdays || 0; const on = [];
     while (left > 0) { const w = works(j.by, i), extra = !w && sat > 0 && on.length && works(j.by, i, true); if (w || extra) { on.push(i); left--; if (extra) sat--; } i++; }
     return done[id] = { ...j, start: on[0], end: i, on, driver };
@@ -210,7 +213,7 @@ function run(p) {
   Object.keys(p).forEach(visit); return done;
 }
 function schedule(updates = [], options = []) {
-  const make = () => { const p = Object.fromEntries(JOBS.map(j => [j.id, { ...j, lag: 0 }])); for (const u of updates) UPDATES[u].edit(p); for (const o of options) OPTIONS[o].edit(p); return p; };
+  const make = () => { const p = Object.fromEntries(JOBS.map(j => [j.id, { ...j }])); for (const u of updates) UPDATES[u].edit(p); for (const o of options) OPTIONS[o].edit(p); return p; };
   const jobs = run(make()), last = Object.values(jobs).reduce((a, b) => b.end > a.end ? b : a), end = last.end, path = [];
   for (let c = last.id; c; c = jobs[c].driver) path.unshift(c);
   // spare time: how many more of its own days a job can take before the building finishes later
@@ -247,7 +250,7 @@ if (typeof module !== 'undefined') module.exports = { schedule, dateOf, weekdays
       + `<div class="acts"><button class="btn ghost" data-a="ask">${st.asked ? icon(st.copied ? 'tick' : 'copy') + (st.copied ? 'Copied' : 'Copy the question') : 'Write them a question'}</button><button class="sw" role="switch" aria-checked="${st.interiors}" data-a="count">Believe it anyway</button></div>`
       + (st.asked ? `<p class="q">${ASK}</p>` : '');
     if (id === 'groundworks') return dl([['Planned', '16 days'], ['Now', '20 days'], ['They said', '“We hit an old pipe.”'], ['So', 'Only the road waits for the drains, and it has months to spare.']]);
-    if (id === 'electrical') return dl([['Planned', '14 days'], ['Now', '12 days'], ['They said', '“We found a faster way.”'], ['So', 'Good news, but the interiors still have to wait for the walls.']]);
+    if (id === 'electrical') return dl([['Planned', '11 days'], ['Now', '9 days'], ['They said', '“We found a faster way.”'], ['So', 'Good news, but the interiors still have to wait for the walls.']]);
     return dl([['Planned', 'Not in the plan'], ['Now', '6 days, after the roof'], ['They said', '“We forgot it last time.”'], ['So', 'No other job waits for it.']]);
   }
 
