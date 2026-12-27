@@ -4,6 +4,7 @@ COPY index.html prompts.md /usr/share/nginx/html/
 COPY before /usr/share/nginx/html/before
 COPY after /usr/share/nginx/html/after
 COPY planlab /usr/share/nginx/html/planlab
+COPY scope /usr/share/nginx/html/scope
 COPY img /usr/share/nginx/html/img
 COPY fonts /usr/share/nginx/html/fonts
 EXPOSE 80
