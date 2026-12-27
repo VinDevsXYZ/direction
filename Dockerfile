@@ -13,6 +13,7 @@ COPY real /usr/share/nginx/html/real
 COPY true /usr/share/nginx/html/true
 COPY price /usr/share/nginx/html/price
 COPY bill /usr/share/nginx/html/bill
+COPY pan /usr/share/nginx/html/pan
 COPY img /usr/share/nginx/html/img
 COPY fonts /usr/share/nginx/html/fonts
 EXPOSE 80

@@ -1,0 +1,5 @@
+import {work,read,CUT,LIM} from './src/calc.js';let n=0,bad=0;const ok=(c,m)=>{n++;if(!c&&bad++<5)console.log('WRONG',m)};
+for(const m of['alu','steel'])for(let kg=500;kg<=50000;kg+=137)for(const e of[1,9.99,30,87.35,250,2000])for(const q of[1,37,200000,5000000]){const r=work(m,kg/1000,e,q),w=CUT[m];
+  ok(Number.isInteger(r.g2)&&Number.isInteger(r.c2),'whole');ok(r.g2+r.dg===r.g&&r.c2+r.dc===r.c,'adds up');ok(Math.abs(r.dg/r.g*100-w.w)<=50/r.g+1e-9,'weight %');ok(Math.abs(r.dc/r.c*100-w.c)<=50/r.c+1e-9,'cost %');ok(r.yg===r.dg*q&&r.yc===r.dc*q&&Number.isSafeInteger(r.yc),'year')}
+const T=[['kg','4',4],['kg','4,5',4.5],['kg','0.4',null],['kg','abc',null],['kg','',null],['kg','-3',null],['kg','51',null],['eur','12.50',12.5],['eur','0',null],['n','200,000',200000],['n','200.000',200000],['n','1 000',1000],['n','1e5',null],['n','0',null],['n','5,000,001',null],['kg','3.',3]];
+for(const [k,s,v] of T)ok(read(k,s)===v,k+' '+s+' -> '+read(k,s));const a=work('alu',4,30,200000),s=work('steel',4,30,200000);ok(a.g2===3200&&a.c2===2400&&a.yg===160000000&&a.yc===120000000,'example alu');ok(s.g2===2400&&s.c2===1500,'example steel');console.log(n+' checks, '+bad+' wrong');
