@@ -4,12 +4,20 @@ const WV='\nvec4 _w=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n_w=instanceMat
 // soft shadows: the further the thing is from its shadow, the wider the edge, using the real size of the sun
 export const SHADOW_W=62,SHADOW_R=190;
 T.ShaderChunk.shadowmap_pars_fragment=(()=>{const s=T.ShaderChunk.shadowmap_pars_fragment,i=s.indexOf('float getShadow(');let d=0,j=s.indexOf('{',i),k=j;for(;k<s.length;k++){if(s[k]==='{')d++;if(s[k]==='}'&&--d===0)break}
- return s.slice(0,i)+`float getShadow(sampler2D m,vec2 size,float inten,float bias,float rad,vec4 c){c.xyz/=c.w;vec3 qx=dFdx(c.xyz),qy=dFdy(c.xyz);float qd=qx.x*qy.y-qx.y*qy.x;vec2 gz=rad<0.&&abs(qd)>1e-12?clamp(vec2(qy.y*qx.z-qx.y*qy.z,qx.x*qy.z-qy.x*qx.z)/qd,-3.,3.):vec2(0.);c.z+=bias;if(c.x<0.||c.x>1.||c.y<0.||c.y>1.||c.z>1.)return 1.;
+ return s.slice(0,i)+`
+#ifdef SH_LOW
+#define SHB 4
+#define SHP 6
+#else
+#define SHB 9
+#define SHP 14
+#endif
+float getShadow(sampler2D m,vec2 size,float inten,float bias,float rad,vec4 c){c.xyz/=c.w;vec3 qx=dFdx(c.xyz),qy=dFdy(c.xyz);float qd=qx.x*qy.y-qx.y*qy.x;vec2 gz=rad<0.&&abs(qd)>1e-12?clamp(vec2(qy.y*qx.z-qx.y*qy.z,qx.x*qy.z-qy.x*qx.z)/qd,-3.,3.):vec2(0.);c.z+=bias;if(c.x<0.||c.x>1.||c.y<0.||c.y>1.||c.z>1.)return 1.;
  float a=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2831853;vec2 cs=vec2(cos(a),sin(a));mat2 R=mat2(cs.x,cs.y,-cs.y,cs.x);float r;
- if(rad<0.){const float SR=.0034;float s=0.,n=0.;for(int i=0;i<12;i++){float q=sqrt((float(i)+.5)/12.),t=float(i)*2.39996323;vec2 of=R*vec2(cos(t),sin(t))*q*SR;float d=unpackRGBAToDepth(texture2D(m,c.xy+of));if(d<c.z+dot(of,gz)-.00003){s+=d;n+=1.;}}if(n<.5)return 1.;r=clamp((c.z-s/n)*${SHADOW_R.toFixed(1)}*.0058/${SHADOW_W.toFixed(1)},.55/size.x,SR);}else r=rad/size.x;
- float s=0.;for(int i=0;i<18;i++){float q=sqrt((float(i)+.5)/18.),t=float(i)*2.39996323;vec2 of=R*vec2(cos(t),sin(t))*q*r;s+=step(c.z+dot(of,gz),unpackRGBAToDepth(texture2D(m,c.xy+of)));}return mix(1.,s/18.,inten);}`+s.slice(k+1)})();
+ if(rad<0.){const float SR=.0034;float s=0.,n=0.;for(int i=0;i<SHB;i++){float q=sqrt((float(i)+.5)/float(SHB)),t=float(i)*2.39996323;vec2 of=R*vec2(cos(t),sin(t))*q*SR;float d=unpackRGBAToDepth(texture2D(m,c.xy+of));if(d<c.z+dot(of,gz)-.00003){s+=d;n+=1.;}}if(n<.5)return 1.;r=clamp((c.z-s/n)*${SHADOW_R.toFixed(1)}*.0058/${SHADOW_W.toFixed(1)},.55/size.x,SR);}else r=rad/size.x;
+ float s=0.;for(int i=0;i<SHP;i++){float q=sqrt((float(i)+.5)/float(SHP)),t=float(i)*2.39996323;vec2 of=R*vec2(cos(t),sin(t))*q*r;s+=step(c.z+dot(of,gz),unpackRGBAToDepth(texture2D(m,c.xy+of)));}return mix(1.,s/float(SHP),inten);}`+s.slice(k+1)})();
 export function patch(m,{u={},vp='',v=[],fp='',f=[],key='x'}){m.onBeforeCompile=s=>{Object.assign(s.uniforms,G,u);s.vertexShader='varying vec3 vW;uniform float uT;\n'+vp+'\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>'+WV);for(const[a,b]of v){if(!s.vertexShader.includes(a))console.error('patch v',key,a);s.vertexShader=s.vertexShader.replace(a,b)}
-  s.fragmentShader='varying vec3 vW;uniform float uT,uWet,uRain,uNight;uniform vec3 uSunE,uSunD;\n'+NOISE+fp+'\n'+s.fragmentShader;for(const[a,b]of f){if(!s.fragmentShader.includes(a))console.error('patch f',key,a);s.fragmentShader=s.fragmentShader.replace(a,b)}};m.customProgramCacheKey=()=>key;return m}
+  s.fragmentShader='varying vec3 vW;uniform float uT,uWet,uRain,uNight;uniform vec3 uSunE,uSunD;\n'+NOISE+fp+'\n'+s.fragmentShader;for(const[a,b]of f){if(!s.fragmentShader.includes(a))console.error('patch f',key,a);s.fragmentShader=s.fragmentShader.replace(a,b)}};m.customProgramCacheKey=()=>key;if(['leaf','blade','bark','gnd','hill','surf0','surf00','surf01','link','net','tile','win'].includes(key))m.defines={...m.defines,SH_LOW:1};return m}
 const NM='#include <normal_fragment_maps>',RM='#include <roughnessmap_fragment>',CM='#include <color_fragment>';
 export {NM,RM,CM};
 // every close surface varies three ways: colour, shine and height

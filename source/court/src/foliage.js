@@ -18,7 +18,7 @@ export function plant(){reseed(11);const add=(x,z,k,s,l)=>{const r=(k===2?3.1:4.
  // trees behind you: you only ever see their shadows
  [[-14,27,1],[-4,33,0],[7,30,1],[16,27,0],[-24,22,0]].forEach(([x,z,k])=>add(x,z,k,1,2));return spots}
 export function trees(D,tex,small){const{m,b}=D,out=new T.Group,leafT=tex.leaves;
- const shape=(k,l)=>m.find((e,i)=>i===k*3+l);for(let k=0;k<3;k++)for(let l=0;l<3;l++){const L=spots.filter(s=>s.k===k&&Math.min(2,s.lod+(small?1:0))===l);if(!L.length)continue;const e=shape(k,l),bark=k===2?'birch':'oak';
+ const shape=(k,l)=>m.find((e,i)=>i===k*3+l);for(let k=0;k<3;k++)for(let l=0;l<3;l++){const L=spots.filter(s=>s.k===k&&Math.min(2,s.lod+(small?1:0))===l).sort((a,b)=>Math.hypot(a.x,a.z-17)-Math.hypot(b.x,b.z-17));if(!L.length)continue;const e=shape(k,l),bark=k===2?'birch':'oak';
   const mk=(g,mat)=>{const im=new T.InstancedMesh(g,mat,L.length),o=new T.Object3D;L.forEach((s,i)=>{o.position.set(s.x,-.06,s.z);o.rotation.set(0,s.ry,0);o.scale.setScalar(s.s*Q);o.updateMatrix();im.setMatrixAt(i,o.matrix);const v=.86+.28*((i*37+k*11+s.x*3.1)%1+1)%1;{const q=v*[1,.86,.62][l];im.setColorAt(i,new T.Color(q*(.94+.1*Math.sin(s.z)),q,q*.94))}});im.castShadow=im.receiveShadow=true;im.frustumCulled=false;out.add(im);return im};
   const fr_=[1,.75,.30][l],u={uTr:{value:new T.Vector3(.78,.80,.30).multiplyScalar(fr_)},uCt:{value:new T.Vector3(...e.c)}};
   const lm=patch(new T.MeshStandardMaterial({map:leafT,side:T.DoubleSide,roughness:.56,alphaToCoverage:true,envMapIntensity:.9}),{key:'leaf',u,vp:'attribute vec2 la;varying vec3 vCr;varying float vSky,vR;uniform vec3 uCt;',
