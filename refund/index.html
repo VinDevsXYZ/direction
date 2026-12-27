@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Is this still your customer? - a concept by Ahmed Alshafee</title>
+<style>
+@font-face{font-family:Int;src:url(/fonts/inter-latin-400-normal.woff2);font-weight:400}@font-face{font-family:Int;src:url(/fonts/inter-latin-500-normal.woff2);font-weight:500}@font-face{font-family:Int;src:url(/fonts/inter-latin-600-normal.woff2);font-weight:600}
+:root{--n:#070a14;--v:#5b4be7;--t:#364153;--i:#101828;--l:#dfe3ea;--g:#f6f7f8;--a:#8a4b00;--as:#fff6e6;--r:#b42318;--rs:#fef1f0;--ok:#0b6b45;--oks:#ebf7f1}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font:400 16px/24px Int,system-ui,sans-serif;color:var(--t);background:var(--n);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;text-align:left}:focus-visible{outline:3px solid #a79eff;outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:44px 32px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px 48px;align-items:start}
+.top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;color:#c9cfdb}h1{font-size:50px;line-height:56px;font-weight:600;letter-spacing:-.035em;color:#fff}.top p{font-size:18px;line-height:28px;margin-top:12px;max-width:36em}
+h2{font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:600;color:var(--i)}
+.card{background:#fff;border-radius:14px;padding:28px}
+.try{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}.try button{min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid #c9cfda;color:var(--i);font-weight:500}.try [aria-pressed=true]{background:var(--i);border-color:var(--i);color:#fff}
+.ad{margin-top:24px;display:grid;gap:14px}.ad div>span{display:block;font-size:15px;line-height:22px}.ad p{font:500 20px/30px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--i);display:flex;flex-wrap:wrap;gap:0 12px;margin-top:2px}.ad mark{background:none;color:var(--r);box-shadow:inset 0 -2px 0 var(--r)}.new mark{color:var(--a);box-shadow:inset 0 -2px 0 #d08a1c}
+.say{margin-top:24px;padding:20px 22px;border-radius:12px;background:var(--b);color:var(--c)}.say h3{font-size:19px;line-height:26px;font-weight:600;letter-spacing:-.01em}.say p{margin-top:6px;color:var(--i)}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.b{min-height:48px;padding:11px 20px;border-radius:10px;font-weight:600;border:1px solid #c9cfda;color:var(--i)}.b.f{background:var(--v);border-color:var(--v);color:#fff}.b.d{background:#e9ecf1;border-color:#e9ecf1;color:#5a6475;cursor:default}
+.sum .am{font-size:40px;line-height:46px;font-weight:600;letter-spacing:-.03em;color:var(--i);margin-top:4px}.sum dl{margin-top:20px}.sum dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--l)}.sum dd{color:var(--i);font-weight:500;text-align:right}
+.log{list-style:none;margin-top:20px;border-top:1px solid var(--l);padding-top:16px;display:grid;gap:10px}.log li{display:flex;gap:12px}.log time{width:44px;flex:none;color:#5a6475}.log b{font-weight:500;color:var(--i)}
+.who{margin-top:16px;padding:18px 22px;border:1px dashed #aab2c0;border-radius:12px}.who p{color:var(--i);font-weight:500}
+.by{grid-column:1/-1;color:#aeb6c5;font-size:15px}
+@media(max-width:960px){main{grid-template-columns:1fr;padding:28px 18px}h1{font-size:36px;line-height:42px}.top{display:block}.card{padding:20px}.ad p{font-size:17px;gap:0 8px}}
+</style></head><body><main>
+<div class="top"><div><h1>Is this still your customer?</h1><p>“I lost my old wallet, please send the refund to this one.” It might be true. It’s also how people steal refunds, and once it’s sent nobody can get it back.</p></div></div>
+<section class="card"><h2>Where should the refund go?</h2><div class="try" role="group" aria-label="Try an address"><button data-k="new">A new wallet</button><button data-k="fake">A look-alike</button><button data-k="same">The one that paid</button></div>
+<div class="ad" id="ad"></div><div class="say" id="say" aria-live="polite"></div><div class="act" id="act"></div><div class="who" id="who" hidden><p>Be the customer for a moment. The email asks if this address is yours.</p><div class="act" style="margin-top:12px"><button class="b" id="yes">Yes, that’s my wallet</button><button class="b" id="nope">No, I never asked for this</button></div></div></section>
+<aside class="card sum"><h2>Refund for order 1182</h2><p class="am" id="am"></p><p id="eu"></p><dl id="dl"></dl><ol class="log" id="log"></ol></aside>
+<p class="by">A concept by Ahmed Alshafee. The order, addresses and exchange rate are made up.</p></main>
+<script>
+const EUR=120,RATE=.86,PAID='71C49bA2e05f3Dd81C6aB7E4c9d20F58A3b6E1f4',A={same:PAID,fake:'71C4D08e6B31aC97f52E0bD3486A7Fc15e92E1f4',new:'3Ea8F15c7D42b09E6Af1C83d5B7e94A0f26Dc8B9'};
+const s={k:'new',step:'edit'},$=i=>document.getElementById(i),grp=a=>a.match(/.{4}/g);
+const diff=a=>[...a].filter((c,i)=>c.toLowerCase()!=PAID[i].toLowerCase()).length,ends=a=>a.slice(0,4)==PAID.slice(0,4)&&a.slice(-4)==PAID.slice(-4);
+const kind=()=>{const a=A[s.k];return!diff(a)?'same':ends(a)?'fake':'new'};
+const show=(a,m)=>'<p>'+grp(a).map((g,i)=>m&&g.toLowerCase()!=grp(PAID)[i].toLowerCase()?`<mark>${g}</mark>`:`<span>${g}</span>`).join('')+'</p>';
+function draw(){const k=kind(),a=A[s.k],n=diff(a);document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==s.k));
+ $('ad').className='ad '+k;$('ad').innerHTML=`<div><span>The wallet that paid</span>${show(PAID)}</div><div><span>The wallet you were given</span>${show(a,1)}</div>`;
+ const V={new:['--as','--a','This isn’t the wallet that paid','That can be fine. People change wallets, and some pay from an exchange. So ask the customer, using the email on the order. Don’t reply to the message you got.'],
+  fake:['--rs','--r','Almost the same, and that’s the trick',`The first and last four characters match, which is all most people check. But ${n} of the 40 characters are different.`],
+  same:['--oks','--ok','This is the wallet that paid','If they paid from an exchange, it may not reach them there. The email asks them to check that too.']}[k];
+ const S={asked:['--as','--a','Waiting for the customer','We emailed the address on the order. Nothing has been sent.'],yes:['--oks','--ok','The customer said yes','They confirmed this exact wallet from the email on the order. You can send it now.'],no:['--rs','--r','The customer never asked for this','Someone else sent you that message. The refund is stopped, and this wallet can’t be used for the order.'],sent:['--oks','--ok','The refund is on its way','It can’t be taken back now, and both of you have a record of who agreed to what.']}[s.step]||V;
+ $('say').style.cssText=`--b:var(${S[0]});--c:var(${S[1]})`;$('say').innerHTML=`<h3>${S[2]}</h3><p>${S[3]}</p>`;
+ $('who').hidden=s.step!='asked';
+ $('act').innerHTML=s.step=='edit'?(k=='fake'?'<button class="b f" data-g="clear">Don’t use this address</button>':'<button class="b f" data-g="asked">Ask the customer</button>')+'<span class="b d">Send refund</span>':s.step=='yes'?'<button class="b f" data-g="sent">Send refund</button><button class="b" data-g="edit">Go back</button>':s.step=='asked'?'<button class="b" data-g="edit">Cancel</button>':'<button class="b" data-g="edit">Start again</button>';
+ $('am').textContent=(EUR/RATE).toFixed(2)+' USDC';$('eu').textContent='€'+EUR.toFixed(2)+' at today’s rate';
+ $('dl').innerHTML=[['They paid','€120.00'],['Leaves your balance','€120.00'],['Sent yet?',s.step=='sent'?'Yes, and it’s final':'No']].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+ const L=[['14:02','A message asked for a refund']];if(s.step!='edit')L.push(['14:05','You asked the customer by email']);if(s.step=='yes'||s.step=='sent')L.push(['14:11','They confirmed the wallet']);if(s.step=='no')L.push(['14:11','They said it wasn’t them']);if(s.step=='sent')L.push(['14:12','You sent the refund']);
+ $('log').innerHTML=L.map(l=>`<li><time>${l[0]}</time><b>${l[1]}</b></li>`).join('');
+ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(b.dataset.g=='clear'){s.k='same'}else s.step=b.dataset.g;draw()})}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{s.k=b.dataset.k;s.step='edit';draw()});$('yes').onclick=()=>{s.step='yes';draw()};$('nope').onclick=()=>{s.step='no';draw()};draw();
+</script></body></html>

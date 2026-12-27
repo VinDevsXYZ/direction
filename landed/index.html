@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Landed, and nothing loads - a concept by Ahmed Alshafee</title>
+<style>
+@font-face{font-family:Pop;src:url(/fonts/poppins-latin-400-normal.woff2);font-weight:400}@font-face{font-family:Pop;src:url(/fonts/poppins-latin-500-normal.woff2);font-weight:500}@font-face{font-family:Pop;src:url(/fonts/poppins-latin-600-normal.woff2);font-weight:600}
+:root{--y:#fff500;--g:#f3f4f6;--s:#5b626d;--l:#d9dce1}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font:400 16px/24px Pop,system-ui,sans-serif;color:#000;background:#fff;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}:focus-visible{outline:3px solid #000;outline-offset:3px}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+.w{max-width:1160px;margin:0 auto;padding:40px 32px;display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:32px 88px;align-items:center;min-height:100vh}
+h1{font-size:56px;line-height:60px;letter-spacing:-.035em}.lead{font-size:18px;line-height:28px;margin-top:20px;max-width:34em;color:#22262c}
+.tabs{display:inline-flex;background:var(--g);border-radius:99px;padding:4px;margin-top:32px}.tabs button{padding:10px 22px;border-radius:99px;min-height:44px}.tabs [aria-pressed=true]{background:#000;color:#fff}
+.set{margin-top:28px;max-width:500px}.set h2{font-size:18px;line-height:26px}.set>p{font-size:14px;line-height:21px;color:var(--s);margin-bottom:8px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:60px;border-top:1px solid var(--l);padding:10px 0}.sw:last-of-type{border-bottom:1px solid var(--l)}
+.sw i{width:52px;height:32px;border-radius:99px;background:#aab0ba;position:relative;flex:none;transition:background .2s}.sw i:after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.sw[aria-checked=true] i{background:#000}.sw[aria-checked=true] i:after{transform:translateX(20px)}
+.by{font-size:14px;line-height:21px;color:var(--s);margin-top:24px}
+.ph{background:#000;border-radius:56px;padding:12px;height:780px}.sc{background:var(--bg,#fff);border-radius:45px;height:100%;padding:18px 26px 26px;display:flex;flex-direction:column;transition:background .35s;overflow:hidden}
+.st{display:flex;justify-content:space-between;font-weight:500;font-size:15px;padding:0 8px;min-height:24px}
+.nm{font-size:15px;color:#22262c;margin-top:36px}.sc h2{font-size:34px;line-height:40px;letter-spacing:-.03em;margin-top:6px}.sc .p{margin-top:12px;font-size:16px;line-height:25px;color:#22262c}
+.steps{list-style:none;margin-top:22px;background:#fff;border-radius:20px;padding:6px 18px;border:1px solid var(--l)}.steps li{display:flex;gap:14px;padding:11px 0;font-size:16px;line-height:24px}.steps li+li{border-top:1px solid #e8eaee}.steps b{font-weight:500;width:16px;flex:none;color:var(--s)}.steps li.f{font-weight:500;background:var(--y);margin:0 -18px -6px;padding:13px 18px;border-radius:0 0 19px 19px;border-top-color:transparent}.steps li.f b{color:#000}
+.found{margin-top:auto;font-size:14px;line-height:21px;color:#22262c}.found div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid rgba(0,0,0,.14)}.found span:last-child{font-weight:500}
+.go{display:block;width:100%;text-align:center;background:#000;color:#fff;border-radius:99px;min-height:52px;font-weight:500;margin-top:16px}
+.fade{animation:f .3s cubic-bezier(.2,.8,.2,1)}@keyframes f{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:900px){.w{grid-template-columns:1fr;padding:28px 20px;gap:36px}h1{font-size:40px;line-height:44px}.ph{max-width:392px;width:100%;margin:0 auto;height:740px}.sc{padding:18px 20px 22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main class="w"><div>
+<h1>You’ve landed, and nothing loads.</h1>
+<p class="lead">The help article that fixes it needs the internet you don’t have. So the app works out what’s wrong on its own, and shows you one thing to change.</p>
+<div class="tabs" role="group" aria-label="When"><button id="t0" aria-pressed="false">Before the flight</button><button id="t1" aria-pressed="true">Just landed</button></div>
+<div class="set"><h2>The phone’s settings</h2><p>Change one and watch what the app says.</p>
+<button class="sw" role="switch" id="line"><span>Travel SIM is on</span><i></i></button><button class="sw" role="switch" id="data"><span>Travel SIM is used for data</span><i></i></button><button class="sw" role="switch" id="roam"><span>Data roaming is on</span><i></i></button></div>
+<p class="by">A concept by Ahmed Alshafee. The trip and the phone are made up.</p></div>
+<div class="ph"><div class="sc" id="sc" aria-live="polite"></div></div></main>
+<script>
+const s={landed:true,line:true,data:true,roam:false,mode:'landed'};
+const $=i=>document.getElementById(i);
+// The app never reads the switches when it has landed. It only sees signal, which SIM carries data, and whether anything loads.
+const sees=()=>({signal:s.line,travel:s.line&&s.data,loads:s.line&&s.data&&s.roam});
+function verdict(){const e=sees();
+ if(!s.landed){const left=['line','data','roam'].filter(k=>!s[k]);
+  return left.length?{bg:'#fff',n:'Tokyo, tomorrow',h:left.length==1?'One thing to do on Wi-Fi':`${left.length} things to do on Wi-Fi`,p:'Your plan is on this phone. It starts when you arrive.',steps:left.map(k=>({line:'Turn on the travel SIM',data:'Use the travel SIM for mobile data',roam:'Turn on data roaming for the travel SIM'})[k]),fix:left[0]}
+   :{bg:'#fff500',n:'Tokyo, tomorrow',h:'Ready to fly',p:'Your plan is on this phone and starts when you arrive. These steps are saved too, in case you need them without internet.'}}
+ if(e.loads)return{bg:'#fff500',n:'Tokyo',h:'You’re online',p:'Your plan started just now. You can put your phone away.',e};
+ if(!e.signal)return{bg:'#fff',n:'Tokyo',h:'The travel SIM is off',p:'There’s no signal from it at all, so that’s the first thing to change.',steps:['Open Settings','Tap Mobile Service','Tap your travel SIM','Turn on this line'],fix:'line',e};
+ if(!e.travel)return{bg:'#fff',n:'Tokyo',h:'Your home SIM is in use',p:'Your phone is using it for data here, and your home network may charge you for that.',steps:['Open Settings','Tap Mobile Service','Tap Mobile Data','Choose your travel SIM'],fix:'data',e};
+ return{bg:'#fff',n:'Tokyo',h:'Signal, but no internet',p:'That usually means data roaming is off. Turning it on for this SIM doesn’t cost extra.',steps:['Open Settings','Tap Mobile Service','Tap your travel SIM','Turn on Data Roaming'],fix:'roam',e}}
+function draw(){for(const k of['line','data','roam'])$(k).setAttribute('aria-checked',s[k]);$('t0').setAttribute('aria-pressed',!s.landed);$('t1').setAttribute('aria-pressed',s.landed);
+ const v=verdict(),y=t=>t?'Yes':'No';$('sc').style.setProperty('--bg',v.bg);
+ $('sc').innerHTML=`<div class="st"><span>${s.landed?'06:42':'21:10'}</span><span>${s.landed?(v.e.loads?'5G':v.e.signal?'Signal only':'No service'):'Wi-Fi'}</span></div><div class="fade"><p class="nm">${v.n}</p><h2>${v.h}</h2><p class="p">${v.p}</p>${v.steps?`<ol class="steps">${v.steps.map((x,i)=>`<li${s.landed&&i==3?' class="f"':''}><b>${i+1}</b>${x}</li>`).join('')}</ol>`:''}</div><div class="found">${v.e?`<div><span>Signal from the travel SIM</span><span>${y(v.e.signal)}</span></div><div><span>Used for data</span><span>${y(v.e.travel)}</span></div><div><span>Pages load</span><span>${y(v.e.loads)}</span></div>`:''}</div>${v.fix?`<button class="go" id="go">${s.landed?'I’ve changed it':'Do the first one'}</button>`:''}`;
+ if(v.fix)$('go').onclick=()=>{s[v.fix]=true;draw()}}
+for(const k of['line','data','roam'])$(k).onclick=()=>{s[k]=!s[k];draw()};
+$('t0').onclick=()=>{s.landed=false;draw()};$('t1').onclick=()=>{s.landed=true;draw()};draw();
+</script></body></html>
