@@ -11,6 +11,7 @@ COPY pay /usr/share/nginx/html/pay
 COPY court /usr/share/nginx/html/court
 COPY real /usr/share/nginx/html/real
 COPY true /usr/share/nginx/html/true
+COPY price /usr/share/nginx/html/price
 COPY img /usr/share/nginx/html/img
 COPY fonts /usr/share/nginx/html/fonts
 EXPOSE 80
