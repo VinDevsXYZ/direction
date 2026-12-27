@@ -53,9 +53,9 @@ function setHour(h){hour=h;if(!ready)return;dirty=true;const s=sunAt(h),c=cloudA
  for(const l of lampL)l.intensity=lamp*330;led.material.uniforms.k.value=lamp*62;led.material.uniforms.day.value=day;const dusk=1-ss(-1,7,s.alt);G.uWin.value=dusk*.85;wallL.intensity=dusk*5.5;wall.material.color.setRGB(1,.72,.42).multiplyScalar(.15+dusk*13);
  G.uWet.value=wetAt(h);G.uRain.value=rainAt(h);G.uSunE.value.copy(Ec);G.uSunD.value.copy(Dv);G.uNight.value=1-day;rain.material.uniforms.k.value=.42*rainAt(h);rain.material.uniforms.c.value.copy(cC).multiplyScalar(2.4);rain.visible=rainAt(h)>.01;
  // eyes adjust: bright noon and lamp light both end up readable
- const lum=(Ec.r*.3+Ec.g*.6+Ec.b*.1)*sn+skyE*(1-c*.25)+c*.5*day+lamp*2.6;P.mF.uniforms.ex.value=2.35/Math.pow(lum+.05,.80)*mix(1,.56,lamp)*mix(1,.63,c);
- const f=P.mFog.uniforms;f.sunE.value.copy(Ec);f.sunD.value.copy(Dv);f.amb.value.copy(cC).multiplyScalar(mix(.18,.27,c)).add(new T.Color(.0006,.0009,.0016));f.dens.value=mix(.0016,.0085,1-ss(7,9.0,h))+c*.0006+rainAt(h)*.0026+lamp*.0042+(1-ss(6,16,s.alt))*.0022*(1-lamp);f.nL.value=lamp;f.lC.value.setRGB(1,.92,.78).multiplyScalar(lamp*330/5);
- P.mC.uniforms.aer.value=mix(.0024,.0062,Math.max(c*.45,rainAt(h)));P.mBr.uniforms.th.value=mix(6.5,3.2,1-day)/Math.max(P.mF.uniforms.ex.value,.1)*1.0}
+ const lum=(Ec.r*.3+Ec.g*.6+Ec.b*.1)*sn+skyE*(1-c*.25)+c*.5*day+lamp*2.6;const bk=Math.max(0,-Dv.z);P.mF.uniforms.ex.value=mix(6.0,3.35,ss(.2,.9,bk))*mix(1,.80,lamp)/Math.pow(lum+.05,.80)*mix(1,.88,lamp)*mix(1,.52,c);
+ const f=P.mFog.uniforms;f.sunE.value.copy(Ec);f.sunD.value.copy(Dv);f.amb.value.copy(cC).multiplyScalar(mix(.18,.27,c)).add(new T.Color(.0006,.0009,.0016));f.dens.value=mix(.0011,.0060,1-ss(7,9.0,h))+c*.0002+rainAt(h)*.0012+lamp*.0036+(1-ss(6,16,s.alt))*.0014*(1-lamp);f.nL.value=lamp;f.lC.value.setRGB(1,.92,.78).multiplyScalar(lamp*330/5);
+ P.mC.uniforms.aer.value=mix(.0020,.0040,Math.max(c*.4,rainAt(h)));P.mBr.uniforms.th.value=mix(9.5,3.2,1-day)/Math.max(P.mF.uniforms.ex.value,.1)*1.0}
 export {setHour};
 /* what the puddles see: the scene again from under the ground, half size, only when the clay is wet */
 const nP=new T.Vector3(0,1,0);function mirror(){const y=.004;mirCam.fov=cam.fov;mirCam.aspect=cam.aspect;mirCam.near=cam.near;mirCam.far=cam.far;const p=cam.position,t=new T.Vector3(0,0,-1).applyQuaternion(cam.quaternion).add(p);mirCam.position.set(p.x,2*y-p.y,p.z);mirCam.up.set(0,1,0);mirCam.lookAt(t.x,2*y-t.y,t.z);mirCam.updateMatrixWorld();mirCam.projectionMatrix.copy(cam.projectionMatrix);
@@ -69,9 +69,9 @@ export function draw(dt){G.uT.value+=dt;cx=mix(cx,quiet?0:mx,Math.min(1,dt*3));c
  R.setRenderTarget(P.main);R.clear();R.render(S,cam);const f=P.mFog.uniforms;if(sun.shadow.map){f.tS.value=sun.shadow.map.texture;f.sM.value.copy(sun.shadow.matrix)}f.seed.value=0;
  const u=P.mF.uniforms,v=Dv.clone().multiplyScalar(300).add(cam.position).project(cam),alt=sunAt(hour).alt,on=v.z<1&&Math.abs(v.x)<1.3&&Math.abs(v.y)<1.5;u.sunP.value.set(v.x*.5+.5,v.y*.5+.5);u.dz.value=on?ss(1,6,alt)*(1-ss(26,40,alt))*(1-cloudAt(hour)):0;u.dzC.value.copy(E).multiply(new T.Color(1,.80,.52));u.t.value=quiet?0:G.uT.value%10;P.run(cam,skyRT.texture);dirty=false}
 /* only draw when something moves: 60 while you drag, 30 for the wind, nothing when it's off screen */
-let vis=true,last=0,slow=0,busy=0,shown=false;export const wake=()=>{busy=performance.now()+700};
+let vis=true,last=0,slow=0,busy=0,shown=false,seen=0,held=0,ups=0;export const wake=()=>{busy=performance.now()+700};
 export function start(){new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(box);const f=now=>{requestAnimationFrame(f);if(!vis||document.hidden){last=now;return}const act=hooks.tick&&hooks.tick(Math.min(.05,(now-last)/1000));if(act)busy=now+300;const gap=now-last;if(!act&&now>busy&&gap<30)return;if(quiet&&!act&&!dirty&&shown){last=now;return}
   draw(Math.min(.05,gap/1000));last=now;if(!shown){shown=true;requestAnimationFrame(()=>{R.domElement.style.transition='opacity .7s';R.domElement.style.opacity=1;box.classList.add('live')})}
-  // step down by itself if this computer can't keep up
-  if(act&&gap<200){slow=slow*.93+gap*.07;if(slow>27&&scale>.55){scale*=.82;slow=16;if(!window.__dbg.hold)size()}}};requestAnimationFrame(f)}
-window.__dbg={get S(){return S},get P(){return P},scale(s){scale=s;size()},hold:0};window.__court={setHour,draw,sunAt,shadeAt,rel,spots,look,stats,get R(){return R},show(){R.domElement.style.opacity=1}};
+  // step down by itself if this computer can't keep up, and back up again when it can. loading frames don't count
+  if(act&&gap<200&&++seen>45){slow=slow?slow*.95+gap*.05:gap;if(slow>25&&scale>.55&&++held>30){scale*=.84;slow=0;held=0;ups++;size()}else if(slow<13&&scale<1&&ups<3&&++held>90){scale=Math.min(1,scale/.84);slow=0;held=0;size()}}};requestAnimationFrame(f)}
+window.__court={setHour,draw,sunAt,shadeAt,rel,spots,look,stats,get R(){return R},show(){R.domElement.style.opacity=1}};

@@ -1,0 +1,9 @@
+import {MeshBVH} from 'three-mesh-bvh';import * as T from 'three';import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';import {props} from '../src/props.js';import {plant,spots} from '../src/foliage.js';
+window.__check={};const t=new T.Texture;props({},false,()=>0);plant();
+const G={};for(const k in window.__check){const g=mergeGeometries(window.__check[k].map(g=>{const c=new T.BufferGeometry;c.setAttribute('position',g.attributes.position);return c}));g.boundsTree=new MeshBVH(g);G[k]=g}
+const I=new T.Matrix4,out=[],N=Object.keys(G);let pairs=0;const tri2=new T.Triangle;
+for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){pairs++;const a=G[N[i]],b=G[N[j]];if(!a.boundsTree.intersectsGeometry(b,I))continue;const bx=new T.Box3;let n=0;a.boundsTree.bvhcast(b.boundsTree,I,{intersectsTriangles(x,y){if(x.intersectsTriangle(y)){n++;for(const p of[y.a,y.b,y.c])bx.expandByPoint(p)}return false}});out.push([N[i],N[j],n,bx.min.toArray().map(v=>+v.toFixed(3)),bx.max.toArray().map(v=>+v.toFixed(3))])}
+// crowns and trunks against everything built
+const crown=[];for(const s of spots){const b=s.k===2,c=new T.Vector3(s.x,(b?9.4:7.0)*s.s,s.z),e=new T.Vector3((b?3.2:5.2)*s.s,(b?4.1:5)*s.s,(b?3.2:5.2)*s.s);for(const k of['fence','lamps','house','chair']){const p=G[k].attributes.position;let hit=0,v=new T.Vector3;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).sub(c).divide(e);if(v.lengthSq()<1)hit++}if(hit)crown.push([k,s.x,s.z,hit])}for(let u=0;u<spots.length;u++){}}
+let close=[];for(let i=0;i<spots.length;i++)for(let j=i+1;j<spots.length;j++){const a=spots[i],b=spots[j],d=Math.hypot(a.x-b.x,a.z-b.z);if(d<(a.r+b.r)*.93)close.push([a.x|0,a.z|0,b.x|0,b.z|0,+d.toFixed(1)])}
+window.R={pairs,parts:N,out,crown,close:close.length,tris:Object.fromEntries(N.map(k=>[k,G[k].attributes.position.count/3]))};

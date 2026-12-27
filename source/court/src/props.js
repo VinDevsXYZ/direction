@@ -20,14 +20,14 @@ export function props(tex,small,hAt){reseed(5);const out=new T.Group,B={},seg=sm
   orange:surf('#c65322','#a13d15',{rough:.45,f:[12,12,12],bump:.3}),
   pot:surf('#a4583a','#7e3e27',{rough:.85,f:[10,10,10],bump:.8,grime:.4}),
  };
- const put=(m,g,mx)=>{if(mx)g.applyMatrix4(mx);g=g.index?g.toNonIndexed():g;for(const k of Object.keys(g.attributes))if(!['position','normal','uv'].includes(k))g.deleteAttribute(k);(B[m]=B[m]||[]).push(g)};
+ const put=(m,g,mx)=>{if(mx)g.applyMatrix4(mx);g=g.index?g.toNonIndexed():g;for(const k of Object.keys(g.attributes))if(!['position','normal','uv'].includes(k))g.deleteAttribute(k);(B[m]=B[m]||[]).push(g);if(window.__check)(window.__check[tag]=window.__check[tag]||[]).push(g)};let tag='x';
  let base=new T.Matrix4;const at=(x,y,z,ry=0,rx=0,rz=0)=>new T.Matrix4().multiplyMatrices(base,new T.Matrix4().compose(V(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz,'YXZ')),V(1,1,1)));
  const box=(m,w,h,d,x,y,z,ry=0,rx=0,rz=0,r=.006,s=1)=>put(m,new RoundedBoxGeometry(w,h,d,s,Math.min(r,w*.45,h*.45,d*.45)),at(x,y,z,ry,rx,rz));
  const tube=(m,a,b,r,r2=r,n=seg)=>{const d=b.clone().sub(a),L=d.length(),g=new T.CylinderGeometry(r2,r,L,n,1),q=new T.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize());put(m,g,new T.Matrix4().multiplyMatrices(base,new T.Matrix4().compose(a.clone().add(b).multiplyScalar(.5),q,V(1,1,1))))};
  const ball=(m,x,y,z,r,sy=1,n=seg)=>put(m,new T.SphereGeometry(r,n*2,n).scale(1,sy,1),at(x,y,z));const lathe=(m,pts,x,y,z,n=seg*2)=>put(m,new T.LatheGeometry(pts.map(p=>new T.Vector2(...p)),n),at(x,y,z));
  const curve=(m,pts,r,n=24,k=8)=>put(m,new T.TubeGeometry(new T.CatmullRomCurve3(pts),n,r,k),base.clone());const lerp=(a,b,t)=>a.clone().lerp(b,t);
 
- /* umpire chair. real ones: seat 1.86 m up, ladder at the front, every rung ends inside both rails */
+ tag='chair';/* umpire chair. real ones: seat 1.86 m up, ladder at the front, every rung ends inside both rails */
  base=new T.Matrix4().makeRotationY(Math.PI/2).setPosition(-7.55,hAt(-7.55,0)-.002,0);
  {const R=.021,s=[-1,1],fA=k=>V(k*.36,.03,.80),fB=k=>V(k*.285,1.84,.27),bA=k=>V(k*.36,.03,-.56),bB=k=>V(k*.285,1.84,-.27);
   for(const k of s){tube('alu',fA(k),fB(k),R);tube('alu',bA(k),bB(k),R);for(const p of[fA(k),bA(k)]){lathe('rubber',[[0,0],[.031,0],[.033,.012],[.030,.045],[.022,.05]],p.x,-.012,p.z,14)}
@@ -37,40 +37,40 @@ export function props(tex,small,hAt){reseed(5);const out=new T.Group,B={},seg=sm
   for(let i=1;i<=5;i++){const t=i/6.05,a=lerp(fA(-1),fB(-1),t),b=lerp(fA(1),fB(1),t);tube('alu',a,b,.011);box('alu',b.x-a.x-.036,.022,i===4?.17:.078,0,a.y+.014,a.z-(i===4?.045:0),0,0,0,.007)}
   for(let i=0;i<6;i++)box('wood',.60,.022,.082,0,1.874,-.245+i*.099,0,0,0,.008,2);for(let i=0;i<4;i++){const t=.30+i*.19,p=lerp(bB(0),V(0,2.52,-.40),t);box('wood',.60,.098,.020,0,p.y,p.z+.030,0,-.19,0,.008,2)}
   box('woodx',.30,.018,.23,.285,2.172,.075,0,0,0,.007,2);box('tape',.17,.004,.21*.95,.28,2.184,.075,.12,0,0,.0015);tube('dark',V(.22,2.193,.02),V(.30,2.193,.12),.004)}
- /* net posts, winder, cable */
+ tag='netposts';/* net posts, winder, cable */
  base=new T.Matrix4;
  for(const k of[-1,1]){box('green',.08,1.07,.08,k*6.40,.555,0,0,0,0,.014,2);box('green',.092,.022,.092,k*6.40,1.099,0,0,0,0,.01,2);lathe('alu',[[0,0],[.085,0],[.088,.006],[.08,.012],[.056,.014]],k*6.40,.018,0);tube('alu',V(k*6.40,1.055,-.052),V(k*6.40,1.055,.052),.016);tube('alu',V(k*6.36,1.053,0),V(k*6.30,1.052,0),.0035,.0035,6)}
  box('alu',.05,.10,.05,6.465,.80,0,0,0,0,.01,2);tube('alu',V(6.49,.80,0),V(6.545,.80,0),.010);tube('alu',V(6.545,.80,0),V(6.545,.69,.03),.008);tube('dark',V(6.545,.69,.03),V(6.60,.69,.03),.013);
- /* fence: posts every three metres, rails, tension wire, concrete feet */
+ tag='fence';/* fence: posts every three metres, rails, tension wire, concrete feet */
  const post=(x,z,h=3.06)=>{tube('green',V(x,-.02,z),V(x,h,z),.030);lathe('green',[[.0315,0],[.036,.004],[.034,.022],[.018,.036],[0,.04]],x,h-.004,z);lathe('conc',[[0,.03],[.10,.028],[.115,.016],[.12,0],[.12,-.06]],x,-.018,z,14)};
  const X=9.50,Z=-18.72,ZN=13.5;for(let i=0;i<=6;i++)post(-X+i*(2*X/6),Z);for(let i=1;i<=10;i++)for(const k of[-1,1])post(k*X,Z+i*(ZN-Z)/10);
  for(const y of[.10,3.0]){const r=y>1?.021:.004;tube('green',V(-X,y,Z),V(X,y,Z),r);for(const k of[-1,1])tube('green',V(k*X,y,Z),V(k*X,y,ZN),r)}
- /* kerb round the clay */
- for(let i=0;i<37;i++)for(const k of[-1,1])box('conc',.085,.12,.978,k*9.21,-.022,-18+i+(rnd()-.5)*.004,(rnd()-.5)*.004,0,0,.012,2);for(let i=0;i<19;i++)box('conc',.955,.12,.085,-9+i,-.022,-18.36,0,0,(rnd()-.5)*.004,.012,2);
- /* bench */
+ tag='kerb';/* kerb round the clay */
+ for(let i=0;i<37;i++)for(const k of[-1,1])box('conc',.085,.12,.978,k*9.21,-.022,-18+i+(rnd()-.5)*.004,(rnd()-.5)*.004,0,0,.012,1);for(let i=0;i<19;i++)box('conc',.955,.12,.085,-9+i,-.022,-18.36,0,0,(rnd()-.5)*.004,.012,1);
+ tag='bench';/* bench */
  base=new T.Matrix4().makeRotationY(-Math.PI/2).setPosition(8.05,(hAt(8.05,2.5)+hAt(8.05,4.1))/2-.002,3.3);
  {for(const x of[-.78,.78]){curve('green',[V(x,.02,.26),V(x,.22,.22),V(x,.415,.20)],.020);curve('green',[V(x,.02,-.30),V(x,.22,-.235),V(x,.43,-.215),V(x,.66,-.262),V(x,.90,-.33)],.020);tube('green',V(x,.412,.20),V(x,.412,-.215),.018);for(const z of[.26,-.30])lathe('green',[[0,0],[.042,0],[.044,.008],[.03,.016],[.02,.018]],x,0,z,14);curve('green',[V(x,.415,.19),V(x,.60,.205),V(x,.655,.12),V(x,.655,-.255)],.013)}
   for(let i=0;i<5;i++)box('wood',1.86,.032,.078,0,.447,.185-i*.089,0,0,0,.011,2);for(let i=0;i<3;i++)box('wood',1.86,.078,.028,0,.565+i*.118,-.215-i*.034,0,-.27,0,.011,2);
-  /* towel folded over the back */
-  const g=new T.PlaneGeometry(.46,1,18,40),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),t=(.5-p.getY(i)),w=(Math.sin(x*21+t*3)*.5+.5)*.010+(Math.sin(x*47+1)*.5+.5)*.004;let y,z;const L=.95*t,F=q=>-.262+(.845-q)*.288;if(L<.40){y=.848-.40+L;z=F(y)-.056-w}else if(L<.47){const a=(L-.40)/.07*Math.PI;y=.848+Math.sin(a)*.012;z=F(.848)-.028-Math.cos(a)*.028}else{y=.848-(L-.47);z=F(y)+w}p.setXYZ(i,x*(1-.03*Math.sin(t*9))-.42,y,z)}g.computeVertexNormals();put('towel',g,base.clone());
-  /* racket on the seat */
-  const pts=[];for(let i=0;i<=40;i++){const a=i/40*6.2832;pts.push(V(.28+Math.cos(a)*.168,.4785,.02+Math.sin(a)*.128))}put('orange',new T.TubeGeometry(new T.CatmullRomCurve3(pts,true),60,.0115,8,true),base.clone());
-  for(let i=-6;i<=6;i++){const o=i*.0245,h=.120*Math.sqrt(Math.max(0,1-(o/.168)**2))*.98;tube('tape',V(.28+o,.4785,.02-h),V(.28+o,.4785,.02+h),.0011,.0011,4)}for(let i=-4;i<=4;i++){const o=i*.026,h=.160*Math.sqrt(Math.max(0,1-(o/.128)**2))*.98;tube('tape',V(.28-h,.4792,.02+o),V(.28+h,.4792,.02+o),.0011,.0011,4)}
-  tube('orange',V(.436,.4785,-.035),V(.545,.4785,.012),.009);tube('orange',V(.436,.4785,.075),V(.545,.4785,.028),.009);tube('orange',V(.54,.4785,.02),V(.62,.4785,.02),.0125);tube('dark',V(.62,.4785,.02),V(.80,.4785,.02),.0155,.0165);
-  /* bottle and a tube of balls */
+  tag='bench_towel';/* towel folded over the back */
+  const g=new T.PlaneGeometry(.46,1,18,40),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),t=(.5-p.getY(i)),w=(Math.sin(x*21+t*3)*.5+.5)*.010+(Math.sin(x*47+1)*.5+.5)*.004;let y,z;const L=.815*t,F=q=>-.262+(.845-q)*.288;if(L<.40){y=.848-(.40-L)*.70;z=F(y)-.056-w}else if(L<.47){const a=(L-.40)/.07*Math.PI;y=.848+Math.sin(a)*.012;z=F(.848)-.028-Math.cos(a)*.028}else{y=.848-(L-.47);z=F(y)+w}p.setXYZ(i,x*(1-.03*Math.sin(t*9))-.42,y,z)}g.computeVertexNormals();put('towel',g,base.clone());
+  tag='bench_racket';/* racket on the seat */
+  const pts=[];for(let i=0;i<=40;i++){const a=i/40*6.2832;pts.push(V(.28+Math.cos(a)*.168,.4818,.02+Math.sin(a)*.128))}put('orange',new T.TubeGeometry(new T.CatmullRomCurve3(pts,true),60,.0115,8,true),base.clone());
+  for(let i=-6;i<=6;i++){const o=i*.0245,h=.120*Math.sqrt(Math.max(0,1-(o/.168)**2))*.98;tube('tape',V(.28+o,.4818,.02-h),V(.28+o,.4818,.02+h),.0011,.0011,4)}for(let i=-4;i<=4;i++){const o=i*.026,h=.160*Math.sqrt(Math.max(0,1-(o/.128)**2))*.98;tube('tape',V(.28-h,.4825,.02+o),V(.28+h,.4825,.02+o),.0011,.0011,4)}
+  tube('orange',V(.436,.4818,-.035),V(.545,.4818,.012),.009);tube('orange',V(.436,.4818,.075),V(.545,.4818,.028),.009);tube('orange',V(.54,.4818,.02),V(.62,.4818,.02),.0125);tube('dark',V(.62,.4818,.02),V(.80,.4818,.02),.0155,.0165);
+  tag='bench_bottle';/* bottle and a tube of balls */
   lathe('bag',[[0,0],[.034,0],[.037,.006],[.037,.15],[.030,.175],[.018,.19],[.018,.20]],-.18,.4635,.06);lathe('tape',[[0,.225],[.014,.225],[.019,.22],[.019,.198]],-.18,.4635,.06)}
- /* racket bag on the ground beside it */
+ tag='bag';/* racket bag on the ground beside it */
  base=new T.Matrix4().makeRotationY(1.34).setPosition(8.12,hAt(8.12,1.72)-.022,1.72);
  {const g=new RoundedBoxGeometry(.80,.30,.27,5,.10),p=g.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const t=(x+.4)/.8,b=.72+.34*Math.sin(Math.min(1,t*1.15)*2.6);y=(y+.15)*b;z*=b*(1+.07*Math.sin(x*17)*Math.sin(y*20));y*=1+.05*Math.sin(x*13+z*9);p.setXYZ(i,x,y,z)}g.computeVertexNormals();put('bag',g,base.clone());curve('dark',[V(-.20,.24,.02),V(-.10,.36,.03),V(.08,.37,.02),V(.17,.27,.02)],.011);curve('tape',[V(-.36,.17,.115),V(-.1,.235,.128),V(.14,.225,.128),V(.36,.13,.09)],.0035,30,6)}
- /* wide drag brush leaning on the fence, and a line brush */
+ tag='brush';/* wide drag brush leaning on the fence, and a line brush */
  base=new T.Matrix4;tube('woodx',V(-8.62,.10,-11.2),V(-9.516,1.80,-11.45),.016);box('wood',.09,.05,1.9,-8.60,.108,-11.2,0,0,0,.01,2);for(let i=0;i<46;i++)box('dark',.055,.075,.030,-8.60+(rnd()-.5)*.006,.052,-12.1+i*.040,0,(rnd()-.5)*.1,0,.004);
  /* court number on the green cloth */
- /* stray balls: 6.7 cm, resting on the clay */
+ tag='balls';/* stray balls: 6.7 cm, resting on the clay */
  for(const[x,z]of[[7.18,2.05],[7.32,2.12],[7.24,2.19],[-5.62,-16.4],[-7.9,-9.7],[3.42,-13.9],[2.1,5.2]])ball('felt',x,hAt(x,z)+.0285,z,.0335,1,small?8:14);
- /* floodlights */
+ tag='lamps';/* floodlights */
  const lamps=[];for(const k of[-1,1])for(const z of[-9.4,7.2]){const x=k*10.15;base=new T.Matrix4().setPosition(x,-.05,z);lathe('green',[[0,.03],[.17,.03],[.18,.02],[.18,0]],0,0,0);for(let i=0;i<4;i++){const a=i*1.5708+.785;lathe('alu',[[0,.022],[.014,.022],[.016,.0]],Math.cos(a)*.14,.03,Math.sin(a)*.14,8)}tube('green',V(0,.02,0),V(0,8.9,0),.095,.055,18);lathe('green',[[.056,0],[.058,.02],[0,.05]],0,8.9,0);
   curve('green',[V(0,8.62,0),V(-k*.30,8.78,0),V(-k*.72,8.80,0)],.028);box('green',.05,.05,1.36,-k*.72,8.80,0,0,0,0,.012,2);for(const s of[-.38,.38]){const m=new T.Matrix4().multiplyMatrices(base,new T.Matrix4().compose(V(-k*.86,8.72,s),new T.Quaternion().setFromEuler(new T.Euler(0,0,-k*.34)),V(1,1,1))),q=(mm,g)=>put(mm,g,m);q('dark',new RoundedBoxGeometry(.42,.07,.52,2,.018));for(let i=0;i<9;i++)q('dark',new RoundedBoxGeometry(.36,.045,.012,1,.004).translate(0,.055,-.2+i*.05));lamps.push({m:m.clone(),k,x,z,s})}}
- /* clubhouse, red boards and white trim like the wooden houses round Stockholm */
+ tag='house';/* clubhouse, red boards and white trim like the wooden houses round Stockholm */
  base=new T.Matrix4().makeRotationY(.10).setPosition(18.9,0,-14.8);
  const W=3.2,H=2.95,D=7,wins=[-4.9,-2.55,3.1,5.3],door=.55;{box('conc',W*2+.16,.42,D*2+.16,0,.12,0,0,0,0,.03,2);box('red',W*2,H,D*2,0,.33+H/2,0,0,0,0,.012);
   const solid=z=>wins.some(w=>Math.abs(z-w)<.70)||Math.abs(z-door)<.66;for(let z=-D+.10;z<D;z+=.205)if(!solid(z))box('red',.030,H-.05,.046,-W-.012,.34+H/2,z,0,0,0,.006);else box('red',.030,Math.abs(z-door)<.66?.42:.50,.046,-W-.012,Math.abs(z-door)<.66?3.03:3.0,z,0,0,0,.006);for(let x=-W+.10;x<W;x+=.205)box('red',.046,H-.05,.030,x,.34+H/2,D+.012,0,0,0,.006);
@@ -85,8 +85,8 @@ export function props(tex,small,hAt){reseed(5);const out=new T.Group,B={},seg=sm
   tube('dark',V(0,.33+H+(W+ov)*Math.tan(pitch)-.13,-D-.5),V(0,.33+H+(W+ov)*Math.tan(pitch)-.13,D+.5),.085);for(const z of[-D-.49,D+.49])for(const s of[-1,1])box('trim',rw,.17,.030,s*(W+ov)/2,.33+H+(W+ov)/2*Math.tan(pitch)-.26,z,0,0,-s*pitch,.006);
   const gs=new T.Shape([[-W,0],[W,0],[0,W*Math.tan(pitch)]].map(p=>new T.Vector2(...p)));for(const z of[-D,D-.05])put('red',new T.ExtrudeGeometry(gs,{depth:.05,bevelEnabled:false}),at(0,.33+H,z));
   box('conc',.55,1.15,.55,.9,5.55,-3.4,0,0,0,.02,2);box('dark',.64,.06,.64,.9,6.14,-3.4,0,0,0,.014,2);tube('dark',V(-W-2.32,2.87,-D-.3),V(-W-2.32,2.87,D+.3),.055,.055,10);tube('dark',V(-W-2.02,2.80,D-.1),V(-W-2.02,.36,D-.1),.034,.034,10);
-  /* two pots by the steps */
-  for(const z of[-1.35,1.12])lathe('pot',[[0,0],[.115,0],[.13,.02],[.165,.25],[.18,.26],[.18,.29],[.16,.29],[.155,.25],[0,.24]],-W-1.55,.317,z);
+  tag='house_pots';/* two pots by the steps */
+  for(const z of[-1.35,1.12])lathe('pot',[[0,0],[.115,0],[.13,.02],[.165,.25],[.18,.26],[.18,.29],[.16,.29],[.155,.25],[0,.24]],-W-1.55,.3185,z);
   tube('dark',V(-W-.02,2.36,door+.86),V(-W-.16,2.42,door+.86),.012);lathe('dark',[[.012,.13],[.05,.12],[.085,.03],[.088,.02]],-W-.16,2.30,door+.86)}
  const house=base.clone();base=new T.Matrix4;
  M.tile=patch(new T.MeshStandardMaterial({color:'#4a4442',roughness:.8}),{key:'tile',u:{uI:{value:house.clone().invert()}},fp:`uniform mat4 uI;float tH(vec3 q){float v=q.y*2.05+abs(q.x)*0.;float s=length(vec2(q.x+3.2,q.y))*2.9;vec2 p=vec2(q.z*4.6,s);float row=floor(p.y);float u=fract(p.x+.0*row);return sqrt(max(0.,1.-pow(abs(u-.5)*2.,2.)))*.030+fract(p.y)*.022;}`,f:[[CM,CM+`\nvec3 lp=(uI*vec4(vW,1.)).xyz;vec2 id=floor(vec2(lp.z*4.6,length(vec2(lp.x+3.2,lp.y))*2.9));float tr=h21(id);diffuseColor.rgb*=(.72+.55*tr)*mix(vec3(1.),vec3(.62,.70,.48),smoothstep(.55,.8,fbm3(vW*1.3))*.6)*mix(1.,.6,uWet);float th=tH(lp);diffuseColor.rgb*=.55+.45*smoothstep(.0,.022,th);`],[RM,RM+'\nroughnessFactor=mix(roughnessFactor-.15*tr,.32,uWet);'],[NM,NM+`\n{float e=.012;vec3 g=vec3(tH(lp+vec3(e,0,0))-th,tH(lp+vec3(0,e,0))-th,tH(lp+vec3(0,0,e))-th)/e;g=(viewMatrix*vec4(transpose(mat3(uI))*g,0.)).xyz;normal=normalize(normal-(g-dot(g,normal)*normal)*.9);}`]]});

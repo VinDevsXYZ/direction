@@ -33,6 +33,7 @@ export function makeClay(R,small){const W=small?1024:1536,H=W*2,q=new T.Mesh(new
    [NM,NM+`\nvec2 tx=vec2(1./1536.,1./3072.)*1.2;float h0=hh.r,hx=texture2D(uClayH,vC+vec2(tx.x,0.)).r-h0,hz=texture2D(uClayH,vC+vec2(0.,tx.y)).r-h0;vec2 sl=vec2(hx/(tx.x*${GW.toFixed(2)}),hz/(tx.y*${GH.toFixed(2)}))*1.15;{float e=.0022;sl+=vec2(det(vW.xz+vec2(e,0.))-dt,det(vW.xz+vec2(0.,e))-dt)/e*.00085*nr*(1.-damp*.5);}
    sl=mix(sl,vec2(0.),pud);vec2 rp=vec2(0.);if(pud>.01){rp=ring(vW.xz,uT)*.16*uRain*exp(-vd*.06);vec2 wq=vW.xz*7.+uT*.6;rp+=(vec2(vn2(wq),vn2(wq+9.))-.5)*.018;sl+=rp*pud;}
    normal=normalize((viewMatrix*vec4(normalize(vec3(-sl.x,1.,-sl.y)),0.)).xyz);`],
+   ['#include <aomap_fragment>','#include <aomap_fragment>\nreflectedLight.indirectSpecular*=mix(1.,.18,damp);'],
    ['#include <opaque_fragment>',`if(uMirOn>.01){vec3 V=normalize(vViewPosition);float fr=.02+.98*pow(1.-max(dot(normal,V),0.),5.);vec2 su=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uRes+rp*.22+sl*(1.-pud)*.12;vec3 mr=mix(textureLod(uMir,su,3.4).rgb,textureLod(uMir,su,0.).rgb,pud);float k=uMirOn*(fr*pud+fr*damp*.22*(1.-pud));outgoingLight=mix(outgoingLight,mr,clamp(k,0.,1.));}\n#include <opaque_fragment>`]]});
  const px=new Uint16Array(4),o3=new T.Mesh(g,m);o3.receiveShadow=true;
  // real height of the clay at a spot, so everything standing on it touches it
