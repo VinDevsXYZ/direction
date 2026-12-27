@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Is the building late? A concept for Planlab</title><meta name="description" content="A concept by Ahmed Alshafee for Planlab. One screen that shows if a building will be late, why, and how to catch up.">
+<style>/*FONT*/
+/*CSS*/</style></head><body>
+<div class="bar"><div><p class="proj">Alder Lane Depot <span>January</span></p>
+<div class="roles" role="group" aria-label="See it as"><span class="see" aria-hidden="true">See it as</span></div>
+<p class="who">A concept for Planlab by Ahmed Alshafee</p></div></div>
+<main>
+<div class="head"><div aria-live="polite"><h1></h1><p id="sub"></p></div>
+<div class="dates"><div><span id="dp">Planned</span><strong id="d0"></strong></div><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><div class="now"><span id="dl">Now</span><strong id="d1"></strong></div></div></div>
+<div class="grid">
+<div class="col"><section class="card" aria-labelledby="s1"><header><span class="n" aria-hidden="true">1</span><h2 id="s1"></h2><div class="key" aria-hidden="true"><span><i class="k-m"></i>Late</span><span><i class="k-g"></i>On time</span><span><i class="k-o"></i>Planned</span><span><i class="k-w"></i>Week off</span></div></header>
+<p class="how"></p>
+<div class="sch"><div class="months" aria-hidden="true"></div><div class="rows" role="list"></div></div></section>
+<section class="card report c4 plan" aria-labelledby="s4"><header><span class="n" aria-hidden="true">4</span><h2 id="s4">What do we tell the client?</h2></header><div class="rep"></div>
+<footer><p class="stale" hidden>The plan changed after you added this.</p><button class="btn solid" id="add">Add to the report</button><p class="done" role="status" hidden><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.8"/></svg>In the January report</p><button class="btn ghost" id="undo" hidden>Undo</button></footer></section>
+</div><div class="col"><section class="card plan" aria-labelledby="s2"><header><span class="n" aria-hidden="true">2</span><h2 id="s2">Why is it late?</h2></header><ul class="ups"></ul></section>
+<section class="card plan" aria-labelledby="s3"><header><span class="n" aria-hidden="true">3</span><h2 id="s3">How do we catch up?</h2></header>
+<div class="opts"><button class="opt" role="switch" aria-checked="false" data-o="saturdays"><strong>Work three Saturdays</strong><span class="gain"></span><span class="why">On the outer walls. Costs overtime.</span></button>
+<button class="opt" role="switch" aria-checked="false" data-o="overlap"><strong>Start the interiors early</strong><span class="gain"></span><span class="why">The walls team is still there for 6 days.</span></button></div><p class="sum" id="sum"></p></section>
+<section class="card team" aria-labelledby="t2"><header><span class="n" aria-hidden="true">2</span><h2 id="t2">Your calendar</h2></header><p class="cal-says"></p>
+<div class="cal-nav"><button class="btn ghost" data-m="-1" aria-label="Month before"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button><h3 aria-live="polite"></h3><button class="btn ghost" data-m="1" aria-label="Month after"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div>
+<div class="cal" role="img"></div><ul class="cal-jobs"></ul></section>
+<section class="card team" aria-labelledby="t3"><header><span class="n" aria-hidden="true">3</span><h2 id="t3">What you need to do</h2></header><div class="todo"></div></section>
+</div>
+</div></main>
+<div class="foot"><p>Sample project. “Days late” counts weekdays. Every team follows its own calendar, and UK bank holidays are skipped.</p><button id="reset">Start again</button></div>
+<script>/*SCHEDULE*/
+/*APP*/</script></body></html>
