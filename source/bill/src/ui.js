@@ -1,4 +1,4 @@
-import{LINES,bill,usd,FIRST}from'./calc.js';import{load,make,proj,nrm,crs,add,sub,dot}from'./gl.js';
+import{LINES,bill,usd,FIRST}from'./calc.js';import{load,make,proj,nrm,crs,add,sub,dot}from'./gl.js';import J from'../out/m.json';
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches||!!window.__still;
 const TXT={fill:{code:'D2391 #19 O',raw:'RESIN COMP 1S POST',name:'A filling',where:'Lower left, second from the back',
   s:['There was a hole in this tooth. From outside it was a tiny dark dot. Inside, it had spread, and that’s why it hurt.','The dentist cleaned out the soft part, so there was nothing left to keep growing.','The space is filled and sealed shut. You can chew on it like before.'],
@@ -39,16 +39,17 @@ $('steps').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.
 // ---------- the scan
 const cm=v=>v.map(x=>x/10),cl=(x,a,b)=>Math.min(b,Math.max(a,x)),ez=t=>t<.5?4*t*t*t:1-(2-2*t)**3/2;
 async function scan(){const st=$('stage'),cv=$('c');let pr=0;const say=k=>{pr=Math.max(pr,k);$('ldb').style.transform=`scaleX(${pr})`};
- const D=await load('/bill/a/',say);const G=await make(cv,D,()=>say(Math.min(.98,pr+.03))),F=D.J.foc;
+ let ready=false;const one=load('/bill/a/'+J.chunks[0].f,J.chunks[0],say);one.catch(()=>{});const G=await make(cv,J,await one,()=>say(Math.min(.98,pr+.03))),F=J.foc;
+ load('/bill/a/'+J.chunks[1].f,J.chunks[1]).then(d=>{G.put(d,J.chunks[1]);ready=true;dirty=true},e=>{console.error(e);$('hint').textContent='The inside of the teeth didn’t load. Reload to try again.';$('hint').classList.remove('off')});
  const HOME={at:[0,.05,-1.4],yaw:.10,pit:.17,d:28.5},VIEW={19:{yaw:1.10,pit:.16,d:11.5},8:{yaw:-.20,pit:.02,d:11},30:{yaw:-1.10,pit:.16,d:11.5}};
  const cam={at:[...HOME.at],yaw:HOME.yaw,pit:HOME.pit,d:HOME.d},s={f:19,x:0,w:[0,1,0],fill:0,warm:1,nerve:0,line:0,sx:0,shot:0,hk:0,reach:.95,fov:.46,off:[0,0],ap:.05,y:4.2,sl:0,g:{8:0,19:0,30:0}};
  let fly=null,intro=null,k=0,dirty=true,last=0,vel=0,drag=null,VP=null,scale=1,slow=0,tm=0,want=0,calm=0;const N=still?24:32,Y0=(()=>{const h=cm(F[19].hot);return h[1]+Math.tan(.2269)*(h[2]+1.7)-.42})(),YS=()=>100*(s.y+5.5)/9.5;
- const tgt=()=>{const id=S.f,f=id?L(id).tooth:0;return{x:f?1:0,w:S.step==0?[0,1,0]:[0,0,1],fill:f&&S.step==2?1:0,warm:S.step==0?1:S.step==1?.55:0,nerve:f?[1,.45,.22][S.step]:0,hk:f?[1,.38,-.42][S.step]:0,shot:f?[1,.45,-.55][S.step]:0}};
+ const tgt=()=>{const id=S.f,f=id&&ready?L(id).tooth:0;return{x:f?1:0,w:S.step==0?[0,1,0]:[0,0,1],fill:f&&S.step==2?1:0,warm:S.step==0?1:S.step==1?.55:0,nerve:f?[1,.45,.22][S.step]:0,hk:f?[1,.38,-.42][S.step]:0,shot:f?[1,.45,-.55][S.step]:0}};
  const near=(a,b,r)=>Math.abs(a-b)<.0015?b:a+(b-a)*r;
  function size(){const r=st.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2)*scale,m=Math.min(1,Math.sqrt(3.4e6/(r.width*r.height*d*d)));const w=Math.max(2,Math.round(r.width*d*m)),h=Math.max(2,Math.round(r.height*d*m));if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h;dirty=true}return r}
  function slicePlane(){const f=S.f&&F[L(S.f).tooth];if(f){const w=f.w,c=cm(f.sc);s.plane=[...w,dot(w,c)+s.sl];s.sr=f.sr;s.sc=c;s.sf=3.5}else{const q=cl((1.2-s.y)/2.2,0,1),an=.2269*q*q*(3-2*q),n=[0,Math.cos(an),Math.sin(an)],c=[0,s.y,-1.7];s.plane=[...n,dot(n,c)];s.sr=[1,0,0];s.sc=add(c,[0,-Math.sin(an),Math.cos(an)],.35);s.sf=8.2}}
  function step(t){const dt=cl((t-last)/1000,0,.05);last=t;const T=tgt(),r=still?1:1-Math.exp(-dt*5.5);let mv=false;const set=(o,a,v,q=r)=>{const n=near(o[a],v,q);if(n!==o[a]){o[a]=n;mv=true}};
-  if(!fly||fly.t>.25||!S.f)set(s,'x',T.x,still?1:1-Math.exp(-dt*4.2));for(let i=0;i<3;i++)set(s.w,i,T.w[i]);set(s,'fill',T.fill,still?1:1-Math.exp(-dt*3));set(s,'warm',T.warm);set(s,'nerve',T.nerve*1.1);set(s,'hk',T.hk);set(s,'shot',T.shot);s.sx=s.x>.02||S.f?1:0;if(!S.f)s.sx=0;
+  if(!fly||fly.t>.25||!S.f)set(s,'x',T.x,still?1:1-Math.exp(-dt*4.2));for(let i=0;i<3;i++)set(s.w,i,T.w[i]);set(s,'fill',T.fill,still?1:1-Math.exp(-dt*3));set(s,'warm',T.warm);set(s,'nerve',T.nerve*1.1);set(s,'hk',T.hk);set(s,'shot',T.shot);s.sx=S.f&&ready?1:0;
   if(intro){intro.t+=dt/3.4;const e=cl(intro.t,0,1);s.y=4.0-8.6*(.5-.5*Math.cos(e*Math.PI));s.line=cl(4*e,0,1)*cl(5*(1.12-e),0,1);mv=true;$('sl').value=100*(s.y+5.5)/9.5;if(e>=1){intro=null;want=1.6}}
   else if(want>0){want-=dt;mv=true;s.y+=(Y0-s.y)*(1-Math.exp(-dt*4));s.line+=(.0-s.line)*.0;$('sl').value=100*(s.y+5.5)/9.5;if(want<=0)s.line=.4}
   for(const l of LINES){const n=l.tooth,on=!S.seen.has(l.id)&&!S.f&&(!intro||s.y<F[n].hot[1]/10+.6);set(s.g,n,on?.85:0,still?1:1-Math.exp(-dt*6))}
@@ -71,8 +72,8 @@ async function scan(){const st=$('stage'),cv=$('c');let pr=0;const say=k=>{pr=Ma
  st.addEventListener('keydown',e=>{if(e.target!==st)return;const a={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(a){e.preventDefault();cam.yaw+=a[0];cam.pit=cl(cam.pit+a[1],-.75,.95);dirty=true}});
  new ResizeObserver(()=>{dirty=true}).observe(st);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();run=false;location.reload()});
  if(still){s.y=Y0;s.line=.4;s.g={8:.85,19:.85,30:.85};$('sl').value=YS()}else if(!S.f)intro={t:0};else R.focus(S.f);
- last=tm=performance.now();size();slicePlane();render(2);G.show(0);say(1);window.__r={cam,s,F,G,N,get k(){return k},get scale(){return scale}};st.classList.add('on');setTimeout(()=>$('ld').classList.add('off'),250);requestAnimationFrame(loop);draw()}
+ last=tm=performance.now();size();slicePlane();render(2);G.show(0);say(1);window.__r={get ready(){return ready},cam,s,F,G,N,get k(){return k},get scale(){return scale}};st.classList.add('on');setTimeout(()=>$('ld').classList.add('off'),250);requestAnimationFrame(loop);draw()}
 for(const l of LINES){const b=document.createElement('button');b.id='pin-'+l.id;b.className='pin off';b.dataset.go=l.id;b.setAttribute('aria-label',`${TXT[l.id].where}, ${usd(bill().rows.find(r=>r.id==l.id).you)}`);$('stage').append(b)}
 draw();
 const begin=()=>scan().catch(e=>{console.error(e);$('ld').innerHTML=e.message=='nogl'?'This browser can’t show the scan. The bill still works.':'The scan didn’t load. <button id="again">Try again</button>';$('again')?.addEventListener('click',()=>location.reload())});
-requestAnimationFrame(()=>setTimeout(begin,0));
+setTimeout(begin,20);

@@ -116,10 +116,13 @@ if __name__=='__main__':
         if n==19:
             U0=BY[20].centroid-BY[18].centroid;U0[1]=0;t=U0/np.linalg.norm(U0);w=np.array([t[2],0,-t[0]]);w*=np.sign(w[0]);X,Y,Z=q['X'],q['Y'],q['Z'];c=q['c'];U=(X-c[0])*t[0]+(Z-c[2])*t[2];W=(X-c[0])*w[0]+(Z-c[2])*w[2]
             v=BY[19].vertices;near=(abs((v-c)@t+.2)<.8)&(abs((v-c)@w)<.8);fis=v[near,1].max();dp=fis-Y;n1=noise(X.shape,3.2,1)
-            hole=(np.sqrt(((U+.2)/2.5)**2+((dp-2.35)/1.65)**2+(W/2.0)**2)-1)*1.7+n1*.16;nk=np.maximum(np.hypot(U+.2,W)-.55+n1*.07,dp-2);dec_=np.minimum(hole,nk)
-            prep=np.sqrt(np.maximum(abs(U+.2)-2.0,0)**2+np.maximum(abs(W)-1.5,0)**2)-.95;prep=smax(prep,dp-4.25,.22)
+            n4=noise(X.shape,6,12)
+            hole=(np.sqrt(((U+.2)/2.2)**2+((dp-1.95)/1.32)**2+(W/1.75)**2)-1)*1.5+n1*.13+n4*.12;nk=np.maximum(np.hypot(U+.2,W)-.52+n1*.06,dp-2);dec_=np.minimum(hole,nk)
+            # the cleaned space is the hole itself, a little larger, with a soft mouth that follows the grooves. never a box
+            arm=np.arctan2(W,U+.2);mouth=np.hypot((U+.2)/1.25,W)-(1.12+.20*np.cos(4*arm+.6)+.10*np.cos(3*arm))+n4*.10+.10*np.maximum(dp,-1);mouth=smax(mouth,dp-2.2,.5)
+            u_,v_=hole-.42,mouth;kk=.8;qq=np.clip(.5+.5*(v_-u_)/kk,0,1);prep=v_*(1-qq)+u_*qq-kk*qq*(1-qq);prep=nd.gaussian_filter(prep.astype(np.float32),1.1)
             f=np.maximum(q['d']+.03,prep);OUT['t19']['p']=mesh(np.maximum(q['pul'],.55-np.minimum(prep,dec_)),q['o'],3000)
-            OUT['19']=dict(ea=mesh(smax(q['d'],-dec_,.06),q['o'],9000),da=mesh(smax(q['den'],-dec_,.06),q['o'],6000),soft=mesh(np.maximum(dec_+.05,q['d']+.1),q['o'],3000),eb=mesh(smax(q['d'],-prep,.10),q['o'],8000),db=mesh(smax(q['den'],-prep,.10),q['o'],5000),f=mesh(f+.03,q['o'],4000),hot=np.array([*(c-.2*t)[[0]],fis-3.7,(c-.2*t)[2]]),t=t,w=w)
+            OUT['19']=dict(ea=mesh(smax(q['d'],-dec_,.06),q['o'],9000),da=mesh(smax(q['den'],-dec_,.06),q['o'],6000),soft=mesh(np.maximum(dec_+.05,q['d']+.1),q['o'],3000),eb=mesh(smax(q['d'],-prep,.22),q['o'],8000),db=mesh(smax(q['den'],-prep,.10),q['o'],5000),f=mesh(f+.03,q['o'],4000),hot=np.array([*(c-.2*t)[[0]],fis-2.2,(c-.2*t)[2]]),t=t,w=w)
         if n==8:
             X,Y,Z=q['X'],q['Y'],q['Z'];xo=BY[8].vertices[:,0].min();lo=q['top'];n2=noise(X.shape,3.4,5);n3=noise(X.shape,9,6)
             wd=((X-xo)*.74+(lo-Y)*.67)-4.1-n2*.09-n3*.24;c=q['c'];wb=nd.gaussian_filter(((X-xo)*.74+(lo-Y)*.67)-4.55,1)

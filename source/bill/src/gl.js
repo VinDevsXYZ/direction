@@ -22,7 +22,7 @@ void main(){if(h1(vec3(gl_FragCoord.xy,sd*61.7))>al)discard;vec3 v=normalize(eye
 const GLASS=H+`uniform sampler2D tD;uniform float zn,zf;uniform vec4 rho;uniform vec3 hot;uniform float fal;
 void main(){vec2 u=gl_FragCoord.xy/res;float fd=rho.x!=0.?smoothstep(4.35,1.9,wp.y)*smoothstep(-6.6,-3.4,wp.z):1.;float z=texture(tD,u).r;z=z*2.-1.;float ez=2.*zn*zf/(zf+zn-z*(zf-zn));vec3 r=wp-eye;float d=length(r),cz=1./gl_FragCoord.w,sdist=ez*d/cz;float hid=step(sdist,d);float t=min(d,sdist)-t0;
  vec3 n=normalize(nn),v=-r/d;float s=gl_FrontFacing?-1.:1.,f=1.-abs(dot(n,v));vec4 c=vec4(rho.x*s*t*fd,rho.y*s*t,0.,rho.w*s*t*(fal>0.?exp(-dot(wp-hot,wp-hot)/(fal*fal)):1.));
- if(rho.z>0.&&hid<.5){vec3 nf=s<0.?n:-n;float w=dot(wet(wp,nf,v,s<0.?.07:.22),vec3(.3,.6,.1));float q=abs(dot(wp,pl.xyz)-pl.w);c.z=fd*rho.z*(.012+.55*f*f*f+(s<0.?w*.9:w*.12)+exp(-q*q*1300.)*1.1);}
+ if(rho.z>0.&&hid<.5){vec3 nf=s<0.?n:-n;float w=dot(wet(wp,nf,v,rho.x!=0.?(s<0.?.10:.22):.42),vec3(.3,.6,.1));float q=abs(dot(wp,pl.xyz)-pl.w);c.z=fd*rho.z*(.012+.55*f*f*f+(s<0.?w*.9:w*.12)+exp(-q*q*1300.)*1.1);}
  o=c;}`;
 const SLICE=`#version 300 es
 precision highp float;in vec3 wp,nn,bk;out vec4 o;uniform vec4 rho;uniform vec4 pl;void main(){if(dot(wp,pl.xyz)>pl.w)discard;o=vec4(rho.x+rho.y,rho.w,0,0)*(gl_FrontFacing?-1.:1.);}`;
@@ -35,7 +35,7 @@ void main(){vec2 p=(u-sc)*vec2(res.x/res.y,1.);vec4 s=texture(tS,u),g=texture(tG
  vec3 bg=mix(vec3(.0035,.0125,.026),vec3(.0008,.0028,.0065),smoothstep(.1,1.05,length(p)))+vec3(.002,.012,.022)*exp(-dot(p,p)*3.);
  vec3 c=bg*(1.-s.a)+s.rgb;float bone=max(g.r,0.),x=max(g.g,0.),w=max(g.b,0.);
  c*=exp(-bone*.55*(1.-xr*.5));float b=1.-exp(-bone*1.15);c+=vec3(.045,.105,.155)*b*(1.-.35*b)*mix(1.,.55,xr)+vec3(.42,.78,1.)*w*.55;
- float d=1.-exp(-x*.72);vec3 xc=mix(vec3(.05,.13,.20)*d*2.2,vec3(.86,.94,1.)*1.25,smoothstep(.10,.95,d))*d;c=mix(c,c*(1.-d*.75)+xc,step(.0001,x));
+ float d=1.-exp(-pow(x,.80)*.62);vec3 xc=mix(vec3(.05,.13,.20)*d*2.2,vec3(.86,.94,1.)*1.25,smoothstep(.10,.95,d))*d;c=mix(c,c*(1.-d*.75)+xc,step(.0001,x));
  float nv=max(g.a,0.);for(int i=0;i<3;i++){vec2 q=(u-hs[i].xy)*vec2(res.x/res.y,1.);float r=length(q),k=abs(hs[i].w),z=hs[i].z;vec3 hc=hs[i].w>0.?vec3(1.,.19,.045):vec3(.10,.62,1.);c+=hc*k*(mix(1.5,.34,xr)*exp(-r*r/(z*z*.16))+mix(.42,.50,xr)*exp(-r*r/(z*z))+.10*exp(-r/(z*1.6)));}
  vec3 nc=mix(vec3(.12,.66,1.),vec3(1.,.24,.06),hr.x);c+=nc*(1.-exp(-nv*3.))*hr.y;
  o=vec4(c,wt);}`;
@@ -52,41 +52,41 @@ void main(){if(mode>.5){vec2 p=u;float v=sm(p);vec2 px=p*vec2(textureSize(tO,0))
 export const M4={mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)o[j*4+i]=a[i]*b[j*4]+a[i+4]*b[j*4+1]+a[i+8]*b[j*4+2]+a[i+12]*b[j*4+3];return o},
  look(e,c,u){const z=nrm(sub(e,c)),x=nrm(crs(u,z)),y=crs(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1])}};
 export const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nrm=a=>{const l=Math.hypot(...a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
-export async function load(base,say){let tot0=0;
- const get=async(n,bin)=>{let e;for(let k=0;k<4;k++){try{const r=await fetch(base+n);if(!r.ok)throw new Error(n+' '+r.status);if(!bin)return await r.json();
-  const tot=tot0,rd=r.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;if(tot)say(.08+.72*Math.min(got/tot,1))}
-  const b=new Uint8Array(got);let p=0;for(const c of ch){b.set(c,p);p+=c.length}return b}catch(x){e=x;await new Promise(r=>setTimeout(r,500*(k+1)))}}throw e};
- const J=await get('m.json');tot0=J.bytes;const z=await get('m.bin',1);let raw=z;if(z[0]==31&&z[1]==139)raw=new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
- const tick=()=>new Promise(r=>setTimeout(r,0)),n=J.nv;let q=0;const P=new Int16Array(n*4),N=new Int8Array(n*4),C=new Uint8Array(J.ns*4),I=new Uint32Array(J.ni);
+export async function load(url,c,say){let e;for(let k=0;k<4;k++){try{const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);const rd=r.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;say&&say(.06+.74*Math.min(got/c.bytes,1))}
+  const z=new Uint8Array(got);let p=0;for(const q of ch){z.set(q,p);p+=q.length}return await decode(z,c)}catch(x){e=x;await new Promise(r=>setTimeout(r,500*(k+1)))}}throw e}
+async function decode(z,c){let raw=z;if(z[0]==31&&z[1]==139)raw=new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ const tick=()=>new Promise(r=>setTimeout(r,0)),n=c.nv;let q=0;const P=new Int16Array(n*4),N=new Int8Array(n*4),C=new Uint8Array(n*4),I=new Uint32Array(c.ni);
  for(let k=0;k<3;k++){let a=0;const l=q,h=q+n;q+=2*n;for(let i=0;i<n;i++){const z=raw[l+i]|raw[h+i]<<8;a=a+((z>>>1)^-(z&1))|0;P[i*4+k]=a}}await tick();
- for(let k=0;k<2;k++){let a=0;for(let i=0;i<n;i++){a=a+raw[q++]&255;N[i*4+k]=a<<24>>24}}for(let k=0;k<3;k++){let a=0;for(let i=0;i<J.ns;i++){a=a+raw[q++]&255;C[i*4+k]=a}}await tick();
- let hw=0;const m=J.ni;for(let i=0;i<m;i++){const v=hw-(raw[q+i]|raw[q+m+i]<<8|raw[q+2*m+i]<<16);I[i]=v;if(v==hw)hw++;if(i%200000==0)await tick()}
- return{J,P,N,C,I}}
-export async function make(cv,D,say=()=>{}){
+ for(let k=0;k<2;k++){let a=0;for(let i=0;i<n;i++){a=a+raw[q++]&255;N[i*4+k]=a<<24>>24}}for(let k=0;k<3&&c.ns;k++){let a=0;for(let i=0;i<c.ns;i++){a=a+raw[q++]&255;C[i*4+k]=a}}await tick();
+ let hw=0;const m=c.ni;for(let i=0;i<m;i++){const v=hw-(raw[q+i]|raw[q+m+i]<<8|raw[q+2*m+i]<<16);I[i]=v+c.v0;if(v==hw)hw++;if(i%200000==199999)await tick()}
+ return{P,N,C,I}}
+export async function make(cv,J,D,say=()=>{}){
  const g=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:!!window.__still});if(!g||!g.getExtension('EXT_color_buffer_float'))throw new Error('nogl');
  const f32=!!g.getExtension('EXT_float_blend'),par=g.getExtension('KHR_parallel_shader_compile');
  const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);return x},start=(v,f)=>{const p=g.createProgram();p.b=sh(g.FRAGMENT_SHADER,f);g.attachShader(p,sh(g.VERTEX_SHADER,v));g.attachShader(p,p.b);g.linkProgram(p);return p};
  const wait=async p=>{if(par)while(!g.getProgramParameter(p,par.COMPLETION_STATUS_KHR))await new Promise(r=>setTimeout(r,12));if(!g.getProgramParameter(p,g.LINK_STATUS))throw new Error('shader '+g.getShaderInfoLog(p.b)+g.getProgramInfoLog(p));const U={};for(let i=0,n=g.getProgramParameter(p,g.ACTIVE_UNIFORMS);i<n;i++){const a=g.getActiveUniform(p,i);U[a.name.replace('[0]','')]=g.getUniformLocation(p,a.name)}p.U=U;return p};
  const ps=[start(VS,SOLID),start(VS,GLASS),start(VS,SLICE),start(FV,COMP),start(FV,SHOW)];for(const p of ps){await wait(p);say(1/5)}const[pS,pG,pC,pM,pW]=ps;
- const vao=g.createVertexArray();g.bindVertexArray(vao);const buf=(d,l,s,t)=>{const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,d,g.STATIC_DRAW);g.enableVertexAttribArray(l);g.vertexAttribPointer(l,s,t,true,4*(t==g.SHORT?2:1),0)};
- buf(D.P,0,3,g.SHORT);buf(D.N,1,2,g.BYTE);const C=new Uint8Array(D.J.nv*4);C.set(D.C);buf(C,2,3,g.UNSIGNED_BYTE);const ib=g.createBuffer();g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,ib);g.bufferData(g.ELEMENT_ARRAY_BUFFER,D.I,g.STATIC_DRAW);const ev=g.createVertexArray();
+ const vao=g.createVertexArray();g.bindVertexArray(vao);const buf=(l,s,t,w)=>{const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,J.nv*w,g.STATIC_DRAW);g.enableVertexAttribArray(l);g.vertexAttribPointer(l,s,t,true,w,0);return b};
+ const bs=[buf(0,3,g.SHORT,8),buf(1,2,g.BYTE,4),buf(2,3,g.UNSIGNED_BYTE,4)],ib=g.createBuffer();g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,ib);g.bufferData(g.ELEMENT_ARRAY_BUFFER,J.ni*4,g.STATIC_DRAW);let have=0;
+ const put=(d,c)=>{g.bindVertexArray(vao);[d.P,d.N,d.C].forEach((a,i)=>{g.bindBuffer(g.ARRAY_BUFFER,bs[i]);g.bufferSubData(g.ARRAY_BUFFER,c.v0*(i?4:8),a)});g.bufferSubData(g.ELEMENT_ARRAY_BUFFER,c.i0*4,d.I);have=c.i0+c.ni;g.bindVertexArray(null)};put(D,J.chunks[0]);
+ const ev=g.createVertexArray();
  const tex=(w,h,i,f,t,fl)=>{const x=g.createTexture();g.bindTexture(g.TEXTURE_2D,x);g.texStorage2D(g.TEXTURE_2D,1,i,w,h);for(const k of[g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,k,fl||g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);return x};
  const fbo=(c,d)=>{const f=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,f);if(c)g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,c,0);if(d)g.framebufferTexture2D(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.TEXTURE_2D,d,0);return f};
  let W=0,Hh=0,R=null;const NS=512,tO=tex(NS,NS,g.RGBA16F,0,0,g.LINEAR),fO=fbo(tO);
  const size=(w,h)=>{if(w==W&&h==Hh)return;W=w;Hh=h;if(R){for(const t of R.t)g.deleteTexture(t);for(const f of R.f)g.deleteFramebuffer(f)}
   const tS=tex(w,h,g.RGBA16F),tD=tex(w,h,g.DEPTH_COMPONENT24),tG=tex(w,h,f32?g.RGBA32F:g.RGBA16F),tA=tex(w,h,f32?g.RGBA32F:g.RGBA16F);R={tS,tD,tG,tA,fS:fbo(tS,tD),fG:fbo(tG),fA:fbo(tA)};R.t=[tS,tD,tG,tA];R.f=[R.fS,R.fG,R.fA]};
- const PT=D.J.parts.map(([name,kind,tooth,state,at,n])=>({name,kind,tooth,state,at:at*4,n}));let cnt=0;
+ const PT=J.parts.map(([name,kind,tooth,state,at,n])=>({name,kind,tooth,state,at:at*4,n}));let cnt=0;
  {const cen=k=>{const q=PT.find(p=>p.kind=='solid'&&p.tooth==k),m=[0,0,0];let c=0;for(let i=q.at/4;i<q.at/4+q.n;i+=9){const v=D.I[i]*4;m[0]+=D.P[v];m[1]+=D.P[v+1];m[2]+=D.P[v+2];c++}return m.map(x=>x/c/8191*7)},ce={};for(const p of PT)if(p.kind=='solid')ce[p.tooth]=cen(p.tooth);for(const p of PT)if(ce[p.tooth]&&p.kind!='bone'&&p.kind!='gum'&&p.kind!='mar'){p.far={};for(const f of[8,19,30]){const d=Math.hypot(...sub(ce[p.tooth],ce[f]));p.far[f]=d*d/3.2}}}
  const bind=(u,t,n)=>{g.activeTexture(g.TEXTURE0+n);g.bindTexture(g.TEXTURE_2D,t);g.uniform1i(u,n)};
  // density of each part in this view: [bone and gum, tooth, surface light, nerve glow]
- const rho=(p,s)=>{const f=p.tooth==s.f?1:0,x=s.x,E=2.5,DN=1.05,PU=.12;
+ const rho=(p,s)=>{const f=p.tooth==s.f?1:0,x=s.x,E=2.6,DN=.80,PU=.02;
   if(p.kind=='mar')return[-.34*(1-.5*x),0,.10*(1-.6*x),0];if(p.kind=='bone')return[.74*(1-.5*x),0,1*(1-.72*x),0];if(p.kind=='gum')return[.17*(1-.6*x),0,.16*(1-.8*x),0];
   const w=f?1:p.far==null?.3:.07+.33*Math.exp(-p.far[s.f]);if(p.kind=='solid'){const k=f?s.w[0]:1;return[0,E*w*k*x,(f?1.3:.22)*x*k,0]}if(p.kind=='den'){const k=f?s.w[0]:1;return[0,(DN-E)*w*k*x,0,0]}
   if(p.kind=='pul')return[0,(PU-DN)*w*x,f?.35*x:0,f?1.6*x:0];if(!f)return[0,0,0,0];const k=p.state==1?s.w[1]:s.w[2];
-  if(p.kind=='enx')return[0,E*k*x,1.3*k*x,0];if(p.kind=='dnx')return[0,(DN-E)*k*x,0,0];if(p.kind=='soft')return[0,.25*s.w[1]*x,.5*s.w[1]*x,0];return[0,(p.tooth==30?3.4:4.6)*s.fill*x,1.5*s.fill*x,0]};
+  if(p.kind=='enx')return[0,E*k*x,1.3*k*x,0];if(p.kind=='dnx')return[0,(DN-E)*k*x,0,0];if(p.kind=='soft')return[0,.05*s.w[1]*x,.7*s.w[1]*x,0];return[0,(p.tooth==30?3.1:2.95)*s.fill*x,(p.tooth==30?1.1:.45)*s.fill*x,0]};
  const SR={bone:.56,mar:-.24,gum:.13,solid:1,den:-.42,pul:-.40,enx:1,dnx:-.42,soft:.16,fill:1.25};
  const srho=(p,s)=>{const x=s.sx;let k=1;if('solid den'.includes(p.kind)&&p.tooth==s.f)k=1-x+x*s.w[0];else if(p.kind=='enx'||p.kind=='dnx')k=p.tooth==s.f?x*s.w[p.state]:0;else if(p.kind=='soft')k=p.tooth==s.f?x*s.w[1]:0;else if(p.kind=='fill')k=p.tooth==s.f?x*s.fill:0;return SR[p.kind]*k};
- const draw=p=>g.drawElements(g.TRIANGLES,p.n,g.UNSIGNED_INT,p.at);
+ const draw=p=>p.at/4<have&&g.drawElements(g.TRIANGLES,p.n,g.UNSIGNED_INT,p.at);
  function frame(s,k,n){ // k = how many pictures are already added together
   size(cv.width,cv.height);const a=W/Hh,jt=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=i/b|0}return r},jx=n>1?jt(k+1,2)-.5:0,jy=n>1?jt(k+1,3)-.5:0;
   const zn=4,zf=90,f=1/Math.tan(s.fov/2),fwd=nrm(sub(s.at,s.eye)),rx=nrm(crs(fwd,[0,1,0])),uy=crs(rx,fwd),la=k*2.399963,lr=Math.sqrt((k+.5)/n)*s.ap*(n>1?1:0),eye=add(add(s.eye,rx,Math.cos(la)*lr),uy,Math.sin(la)*lr);
@@ -104,5 +104,5 @@ export async function make(cv,D,say=()=>{}){
   for(const p of PT){const v=srho(p,s);if(Math.abs(v)<.002)continue;g.uniform4f(pC.U.rho,v,0,0,0);draw(p)}g.disable(g.BLEND);
   const hp=proj(VP,s.hot);g.bindVertexArray(ev);g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(...rect);g.useProgram(pW);bind(pW.U.tO,tO,1);bind(pW.U.tA,R.tA,0);g.uniform1f(pW.U.mode,1);g.uniform1f(pW.U.t,t%97);g.uniform4f(pW.U.sl,0,pl[3]*3,rect[2],.35/s.sf*1.1);g.uniform3f(pW.U.hx,hp[0],hp[1],s.shot);g.drawArrays(g.TRIANGLES,0,3)}
  function show(t){g.bindVertexArray(ev);g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,W,Hh);g.useProgram(pW);bind(pW.U.tA,R.tA,0);bind(pW.U.tO,tO,1);g.uniform1f(pW.U.mode,0);g.uniform1f(pW.U.t,t%97);g.uniform2f(pW.U.res,W,Hh);g.drawArrays(g.TRIANGLES,0,3)}
- return{g,frame,slice,show,f32}}
+ return{g,frame,slice,show,f32,put}}
 export const proj=(m,p)=>{const w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];return[(m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12])/w*.5+.5,(m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13])/w*.5+.5]};
