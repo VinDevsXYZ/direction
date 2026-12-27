@@ -43,5 +43,5 @@ const cv=()=>$('c');cv().addEventListener('webglcontextlost',e=>{e.preventDefaul
 (async()=>{for(let k=0;k<3;k++){try{gl=await make(cv(),'/price/a/',load);break}catch(e){console.error(e);window.__err=String(e);if(String(e).includes('nogl'))break;const o=cv(),n=o.cloneNode();o.replaceWith(n);await new Promise(r=>setTimeout(r,700*(k+1)))}}
  if(!gl){$('ld').classList.add('off');$('hint').textContent='The 3D view needs a newer browser, but the price still works';$('flat').hidden=true;window.__ready=-1;return}
  if(still||window.__still)S.phi=Math.PI/2;size(false);gl.shape(S);gl.frame(false,1);await gl.done();load(1);window.__gl=gl;window.__s=S;window.__set=(o)=>{if('goal' in o)goalPhi=o.goal};window.__p=P;window.__up=up;window.__ready=1;sg.classList.add('on');setTimeout(()=>$('ld').classList.add('off'),200);if(window.__still)return;
- last=performance.now();setTimeout(()=>{if(!drag&&goalYaw==null&&!still)goalYaw=S.yaw-.5;dirty=true;kick()},900)})();
+ last=performance.now();setTimeout(()=>{if(!drag&&goalYaw==null&&!still)goalYaw=S.yaw+.34;dirty=true;kick()},900)})();
 window.__first=async(n)=>{const c=$('c');gl.size(1500,1000,1);gl.shape(S);for(let i=0;i<n;i++)gl.frame(false,2);return c.toDataURL('image/webp',.9)};window.__still1=(n=24,sp=2)=>{Object.assign(S,P);size(false);gl.shape(S);for(let i=0;i<n;i++)gl.frame(false,sp);dims()};
