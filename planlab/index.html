@@ -72,7 +72,7 @@ svg.chain path{fill:none;stroke:var(--rust);stroke-width:1.5;opacity:.75}
 .tag svg{width:14px;height:14px}
 .t-moves{background:var(--rust);color:#fff}.t-check{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.t-none{background:var(--page);color:var(--calm-ink)}
 .det{padding:0 12px 12px;font-size:15px;line-height:22px}
-.det dl{display:grid;grid-template-columns:72px 1fr;gap:4px 12px;border-top:1px solid var(--line);padding-top:12px}
+.det dl{display:grid;grid-template-columns:76px 1fr;gap:4px 12px;border-top:1px solid var(--line);padding-top:12px}
 .det dt{color:var(--soft)}.det dd{color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--ri);font-weight:500;line-height:20px;transition:background .15s,transform .1s,box-shadow .15s}
@@ -110,77 +110,114 @@ svg.chain path{fill:none;stroke:var(--rust);stroke-width:1.5;opacity:.75}
 #fin{top:10px;font-weight:500}
 .sum{min-height:24px}
 .key .k-g{background:var(--green)}.paper .row.late .now-b{background:var(--rust)}.row.late .tip,.paper .row.late .tip{color:var(--rust-deep)}
+
+.bar>div{flex-wrap:wrap;padding:8px 24px;gap:4px 24px}
+.roles{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.see{font-size:14px;color:var(--soft);margin-right:8px}
+.roles button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 8px;border-radius:var(--ri);font-size:15px;color:var(--ink);transition:background .15s}
+.roles button:hover{background:#ECECE5}.roles button[aria-pressed=true]{background:var(--ink);color:#fff}
+.av{width:24px;height:24px;border-radius:50%;background:var(--peach);color:var(--ink);display:grid;place-items:center;font-size:12px;line-height:1;font-weight:600}
+.is-team .plan,body:not(.is-team) .team{display:none!important}
+.dates strong.bad{color:var(--rust)!important}.dates strong.good{color:var(--green)!important}
+.off{position:absolute;top:10px;height:16px;background:repeating-linear-gradient(135deg,#fff 0 3px,#C3CDD7 3px 5px);transition:left .25s var(--ease)}
+.key .k-w{background:repeating-linear-gradient(135deg,#fff 0 3px,#C3CDD7 3px 5px);box-shadow:inset 0 0 0 1px #C3CDD7}
+.row.other .now-b,.row.other .off,.row.other .was-b{opacity:.25}.row.other .tip{display:none}.row.other .nm{color:var(--soft)}
+.row.mine .nm{color:var(--ink);font-weight:500}.row.mine.dim .now-b{background:#5F7488}
+.is-team svg.chain{opacity:.25}
+.cal-says{color:var(--ink)}.cal-nav{display:flex;align-items:center;justify-content:space-between;margin:12px 0}.cal-nav h3{font-size:18px;line-height:24px;letter-spacing:-.02em}
+.cal-nav .btn{padding:0;width:44px}.cal-nav .btn:disabled{opacity:.35;cursor:default;background:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal b{font-size:14px;line-height:20px;font-weight:400;color:var(--soft);text-align:center}
+.cal span{height:36px;display:grid;place-items:center;border-radius:var(--ri);font-size:15px;line-height:1;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.cal .on{background:var(--navy);color:#fff;font-weight:500;box-shadow:none}.cal .no{background:var(--page);color:var(--soft);box-shadow:none}
+.cal-jobs{list-style:none;margin-top:12px;display:grid;gap:4px}.cal-jobs li{display:flex;justify-content:space-between;gap:12px}.cal-jobs strong{font-weight:500;color:var(--ink)}
+.todo{display:grid;gap:12px;color:var(--ink)}.todo .acts,.todo .q{margin-top:0}.todo .done{min-height:24px}
+@media(max-width:1300px){.bar .who{flex-basis:100%;margin-left:0}}
+@media(max-width:620px){.roles{gap:4px;flex-basis:100%;display:grid;grid-template-columns:repeat(3,1fr)}.see{grid-column:1/-1;margin:4px 0 0}.roles button{padding:0 8px}}
 </style></head><body>
-<div class="bar"><div><p class="proj">Alder Lane Depot <span>January, updates from 5 teams</span></p><p class="who">A concept for Planlab by Ahmed Alshafee. Sample project.</p></div></div>
+<div class="bar"><div><p class="proj">Alder Lane Depot <span>January</span></p>
+<div class="roles" role="group" aria-label="See it as"><span class="see" aria-hidden="true">See it as</span></div>
+<p class="who">A concept for Planlab by Ahmed Alshafee</p></div></div>
 <main>
 <div class="head"><div aria-live="polite"><h1></h1><p id="sub"></p></div>
-<div class="dates"><div><span>Planned</span><strong id="d0"></strong></div><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><div class="now"><span id="dl">Now</span><strong id="d1"></strong></div></div></div>
+<div class="dates"><div><span id="dp">Planned</span><strong id="d0"></strong></div><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><div class="now"><span id="dl">Now</span><strong id="d1"></strong></div></div></div>
 <div class="grid">
-<div class="col"><section class="card" aria-labelledby="s1"><header><span class="n" aria-hidden="true">1</span><h2 id="s1">What changed?</h2><div class="key" aria-hidden="true"><span><i class="k-m"></i>Late</span><span><i class="k-g"></i>On time</span><span><i class="k-o"></i>Planned</span></div></header>
-<p class="how">Each bar is one job, and the grey line under it is the plan. When one job runs late, the next has to wait.</p>
+<div class="col"><section class="card" aria-labelledby="s1"><header><span class="n" aria-hidden="true">1</span><h2 id="s1"></h2><div class="key" aria-hidden="true"><span><i class="k-m"></i>Late</span><span><i class="k-g"></i>On time</span><span><i class="k-o"></i>Planned</span><span><i class="k-w"></i>Week off</span></div></header>
+<p class="how"></p>
 <div class="sch"><div class="months" aria-hidden="true"></div><div class="rows" role="list"></div></div></section>
-<section class="card report c4" aria-labelledby="s4"><header><span class="n" aria-hidden="true">4</span><h2 id="s4">What do we tell the client?</h2></header><div class="rep"></div>
+<section class="card report c4 plan" aria-labelledby="s4"><header><span class="n" aria-hidden="true">4</span><h2 id="s4">What do we tell the client?</h2></header><div class="rep"></div>
 <footer><p class="stale" hidden>The plan changed after you added this.</p><button class="btn solid" id="add">Add to the report</button><p class="done" role="status" hidden><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.8"/></svg>In the January report</p><button class="btn ghost" id="undo" hidden>Undo</button></footer></section>
-</div><div class="col"><section class="card" aria-labelledby="s2"><header><span class="n" aria-hidden="true">2</span><h2 id="s2">Why is it late?</h2></header><ul class="ups"></ul></section>
-<section class="card" aria-labelledby="s3"><header><span class="n" aria-hidden="true">3</span><h2 id="s3">How do we catch up?</h2></header>
-<div class="opts"><button class="opt" role="switch" aria-checked="false" data-o="saturdays"><strong>Work three Saturdays</strong><span class="gain"></span><span class="why">On the walls and electrics. Costs overtime.</span></button>
+</div><div class="col"><section class="card plan" aria-labelledby="s2"><header><span class="n" aria-hidden="true">2</span><h2 id="s2">Why is it late?</h2></header><ul class="ups"></ul></section>
+<section class="card plan" aria-labelledby="s3"><header><span class="n" aria-hidden="true">3</span><h2 id="s3">How do we catch up?</h2></header>
+<div class="opts"><button class="opt" role="switch" aria-checked="false" data-o="saturdays"><strong>Work three Saturdays</strong><span class="gain"></span><span class="why">On the outer walls. Costs overtime.</span></button>
 <button class="opt" role="switch" aria-checked="false" data-o="overlap"><strong>Start the interiors early</strong><span class="gain"></span><span class="why">The walls team is still there for 6 days.</span></button></div><p class="sum" id="sum"></p></section>
+<section class="card team" aria-labelledby="t2"><header><span class="n" aria-hidden="true">2</span><h2 id="t2">Your calendar</h2></header><p class="cal-says"></p>
+<div class="cal-nav"><button class="btn ghost" data-m="-1" aria-label="Month before"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button><h3 aria-live="polite"></h3><button class="btn ghost" data-m="1" aria-label="Month after"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div>
+<div class="cal" role="img"></div><ul class="cal-jobs"></ul></section>
+<section class="card team" aria-labelledby="t3"><header><span class="n" aria-hidden="true">3</span><h2 id="t3">What you need to do</h2></header><div class="todo"></div></section>
 </div>
 </div></main>
-<div class="foot"><p>Days here are working days. Weekends and UK bank holidays are skipped.</p><button id="reset">Start again</button></div>
-<script>// A small critical path scheduler. Working days only, UK bank holidays skipped.
-const DAY = 864e5, HOLIDAYS = new Set(['2027-03-26', '2027-03-29', '2027-05-03', '2027-05-31', '2027-08-30']);
-const START = Date.UTC(2027, 0, 4), iso = t => new Date(t).toISOString().slice(0, 10);
-const works = t => { const d = new Date(t).getUTCDay(); return d > 0 && d < 6 && !HOLIDAYS.has(iso(t)); };
-const CAL = []; for (let t = START; CAL.length < 260; t += DAY) if (works(t)) CAL.push(t);
-const dateOf = i => CAL[i];
-
+<div class="foot"><p>Sample project. “Days late” counts weekdays. Every team follows its own calendar, and UK bank holidays are skipped.</p><button id="reset">Start again</button></div>
+<script>// A small critical path scheduler. Every team works to its own calendar.
+const DAY = 864e5, D0 = Date.UTC(2027, 0, 4), iso = t => new Date(t).toISOString().slice(0, 10), dateOf = i => D0 + i * DAY, dayNo = s => Math.round((Date.parse(s) - D0) / DAY);
+const HOLIDAYS = new Set(['2027-03-26', '2027-03-29', '2027-05-03', '2027-05-31', '2027-08-30']);
+const TEAMS = {
+  steel: { name: 'Steel team', days: [1, 2, 3, 4, 5], says: 'Monday to Friday' },
+  groundworks: { name: 'Ground team', days: [1, 2, 3, 4, 5, 6], says: 'Monday to Saturday' },
+  roofing: { name: 'Roofing team', days: [1, 2, 3, 4, 5], closed: ['2027-03-30', '2027-04-02'], says: 'Monday to Friday, closed the week after Easter' },
+  electrical: { name: 'Electrical team', days: [1, 2, 3, 4], says: 'Monday to Thursday, longer days' },
+  interiors: { name: 'Interiors team', days: [1, 2, 3, 4, 5], says: 'Monday to Friday' },
+};
 const JOBS = [
-  { id: 'steel', name: 'Steel arrives', by: 'Steel', days: 20, after: [] },
-  { id: 'slab', name: 'Concrete floor', by: 'Groundworks', days: 15, after: [] },
-  { id: 'frame', name: 'Steel frame', by: 'Steel', days: 20, after: ['steel', 'slab'] },
-  { id: 'roof', name: 'Roof', by: 'Roofing', days: 15, after: ['frame'] },
-  { id: 'clad', name: 'Outer walls', by: 'Roofing', days: 20, after: ['roof'] },
-  { id: 'elec', name: 'Electrics', by: 'Electrical', days: 20, after: ['roof'] },
-  { id: 'fit', name: 'Interiors', by: 'Interiors', days: 25, after: ['clad', 'elec'] },
-  { id: 'test', name: 'Final checks', by: 'Electrical', days: 10, after: ['fit'] },
-  { id: 'drain', name: 'Drains', by: 'Groundworks', days: 15, after: ['slab'] },
-  { id: 'road', name: 'Road', by: 'Groundworks', days: 20, after: ['drain'] },
+  { id: 'steel', name: 'Steel arrives', by: 'steel', days: 20, after: [] },
+  { id: 'slab', name: 'Concrete floor', by: 'groundworks', days: 16, after: [] },
+  { id: 'frame', name: 'Steel frame', by: 'steel', days: 20, after: ['steel', 'slab'] },
+  { id: 'roof', name: 'Roof', by: 'roofing', days: 15, after: ['frame'] },
+  { id: 'clad', name: 'Outer walls', by: 'roofing', days: 20, after: ['roof'] },
+  { id: 'elec', name: 'Electrics', by: 'electrical', days: 14, after: ['roof'] },
+  { id: 'fit', name: 'Interiors', by: 'interiors', days: 25, after: ['clad', 'elec'] },
+  { id: 'test', name: 'Final checks', by: 'electrical', days: 8, after: ['fit'] },
+  { id: 'drain', name: 'Drains', by: 'groundworks', days: 16, after: ['slab'] },
+  { id: 'road', name: 'Road', by: 'groundworks', days: 22, after: ['drain'] },
 ];
-const GUTTERS = { id: 'gutter', name: 'Gutters', by: 'Roofing', days: 6, after: ['roof'], lag: 0, isNew: true };
-
-// Each contractor's update is a small edit to the schedule.
+const GUTTERS = { id: 'gutter', name: 'Gutters', by: 'roofing', days: 6, after: ['roof'], lag: 0, isNew: true };
 const UPDATES = {
   steel: { edit: p => { p.steel.days = 29; } },
   interiors: { edit: p => { p.fit.days = 15; } },
-  groundworks: { edit: p => { p.drain.days = 19; } },
-  electrical: { edit: p => { p.elec.days = 18; } },
+  groundworks: { edit: p => { p.drain.days = 20; } },
+  electrical: { edit: p => { p.elec.days = 12; } },
   roofing: { edit: p => { p.gutter = { ...GUTTERS }; } },
 };
 const OPTIONS = {
-  saturdays: { edit: p => { p.clad.days -= 3; p.elec.days -= 3; } },
+  saturdays: { edit: p => { p.clad.saturdays = 3; } },
   overlap: { edit: p => { p.fit.lag = -6; } },
 };
 
-function schedule(updates = [], options = []) {
-  const p = Object.fromEntries(JOBS.map(j => [j.id, { ...j, lag: 0 }]));
-  for (const u of updates) UPDATES[u].edit(p);
-  for (const o of options) OPTIONS[o].edit(p);
-  const done = {}, visit = id => {
-    if (done[id]) return done[id]; const j = p[id]; let s = 0, driver = null;
-    for (const a of j.after) { const e = visit(a).end + j.lag; if (e > s || (e === s && !driver)) { s = e; driver = a; } }
-    return done[id] = { ...j, start: Math.max(0, s), end: Math.max(0, s) + j.days, driver };
+// does this team work on day i?
+const works = (team, i, plus) => { const t = dateOf(i), d = new Date(t).getUTCDay(), s = iso(t), c = TEAMS[team]; if (HOLIDAYS.has(s) || (c.closed && s >= c.closed[0] && s <= c.closed[1])) return false; return c.days.includes(d) || !!(plus && d === 6); };
+// ordinary weekdays between two days, used for "days late"
+const weekdays = (a, b) => { let n = 0; const s = Math.sign(b - a); for (let i = Math.min(a, b); i < Math.max(a, b); i++) { const t = dateOf(i), d = new Date(t).getUTCDay(); if (d > 0 && d < 6 && !HOLIDAYS.has(iso(t))) n++; } return n * s; };
+
+function run(p) {
+  const done = {};
+  const visit = id => {
+    if (done[id]) return done[id]; const j = p[id]; let from = 0, driver = null;
+    for (const a of j.after) { const e = visit(a).end; if (e > from || driver === null) { from = Math.max(from, e); driver = a; } }
+    for (let k = j.lag || 0; k < 0;) { from--; if (works(j.by, from)) k++; }
+    let i = from, left = j.days, sat = j.saturdays || 0; const on = [];
+    while (left > 0) { const w = works(j.by, i), extra = !w && sat > 0 && on.length && works(j.by, i, true); if (w || extra) { on.push(i); left--; if (extra) sat--; } i++; }
+    return done[id] = { ...j, start: on[0], end: i, on, driver };
   };
-  Object.keys(p).forEach(visit);
-  const last = Object.values(done).reduce((a, b) => b.end > a.end ? b : a), end = last.end;
-  // spare time: how far each job can slip before handover moves
-  const late = {}, order = Object.values(done).sort((a, b) => b.start - a.start || b.end - a.end);
-  const latest = id => { if (late[id] !== undefined) return late[id]; let l = end; for (const j of Object.values(done)) if (j.after.includes(id)) l = Math.min(l, latest(j.id) - j.days - j.lag); return late[id] = l; };
-  order.forEach(j => { j.spare = latest(j.id) - j.end; });
-  const path = []; for (let c = last.id; c; c = done[c].driver) path.unshift(c);
-  return { jobs: done, end, handover: dateOf(end - 1), path };
+  Object.keys(p).forEach(visit); return done;
 }
-if (typeof module !== 'undefined') module.exports = { schedule, dateOf, CAL, UPDATES, OPTIONS };
+function schedule(updates = [], options = []) {
+  const make = () => { const p = Object.fromEntries(JOBS.map(j => [j.id, { ...j, lag: 0 }])); for (const u of updates) UPDATES[u].edit(p); for (const o of options) OPTIONS[o].edit(p); return p; };
+  const jobs = run(make()), last = Object.values(jobs).reduce((a, b) => b.end > a.end ? b : a), end = last.end, path = [];
+  for (let c = last.id; c; c = jobs[c].driver) path.unshift(c);
+  // spare time: how many more of its own days a job can take before the building finishes later
+  const spare = id => { let n = 0; for (; n < 90; n++) { const p = make(); p[id].days += n + 1; if (Math.max(...Object.values(run(p)).map(j => j.end)) > end) break; } return n; };
+  return { jobs, end, handover: dateOf(end - 1), path, spare };
+}
+if (typeof module !== 'undefined') module.exports = { schedule, dateOf, weekdays, works, TEAMS, JOBS, UPDATES, OPTIONS, iso, HOLIDAYS };
 
 (() => {
   const $ = s => document.querySelector(s), COUNTED = ['steel', 'groundworks', 'electrical', 'roofing'];
@@ -188,8 +225,8 @@ if (typeof module !== 'undefined') module.exports = { schedule, dateOf, CAL, UPD
   const dm = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }), ds = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const I = { arrow: '<path d="M3 8h10M9 4l4 4-4 4"/>', ask: '<path d="M5.5 6a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.8-1.1 1.6M8 12.6v.1"/>', tick: '<path d="M3 8.5l3.2 3L13 4.8"/>', copy: '<rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>' };
   const icon = k => `<svg class="i" viewBox="0 0 16 16" aria-hidden="true">${I[k]}</svg>`;
-  const st = { open: 'steel', interiors: false, asked: false, copied: false, opts: new Set(), added: null };
-  const alone = id => schedule([id]).end - before.end, spareWas = before.jobs;
+  const FRESH = () => ({ role: 'planner', month: null, open: 'steel', interiors: false, answer: null, sure: false, asked: false, copied: false, opts: new Set(), added: null }), st = FRESH(), paper = () => st.interiors && st.answer !== 'crew';
+  const lateBy = s => weekdays(before.end - 1, s.end - 1), LAG = '\u2019';
   const LIST = [
     { id: 'steel', name: 'Steel team', line: 'Steel arrives 9 days late', kind: 'moves' },
     { id: 'interiors', name: 'Interiors team', line: 'Now says 15 days, not 25', kind: 'check' },
@@ -199,23 +236,25 @@ if (typeof module !== 'undefined') module.exports = { schedule, dateOf, CAL, UPD
   ];
   const TAG = { moves: ['arrow', 'Makes us late'], check: ['ask', 'Ask them first'], none: ['tick', 'No problem'] };
   const ASK = 'Last month you planned 25 days for the interiors. Now it says 15. What changed, or is it a typo?';
-  const calc = () => { const o = [...st.opts], u = st.interiors ? [...COUNTED, 'interiors'] : COUNTED, s = schedule(u, o); return { s, late: s.end - before.end, noOpts: schedule(u).end - before.end }; };
+  const calc = () => { const o = [...st.opts], u = st.interiors ? [...COUNTED, 'interiors'] : COUNTED, s = schedule(u, o); return { s, late: lateBy(s), noOpts: lateBy(schedule(u)) }; };
 
   function detail(id, now) {
-    const j = now.s.jobs, dl = r => `<dl>${r.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
-    if (id === 'steel') return dl([['Planned', `Here by ${dm(dateOf(before.jobs.steel.end - 1))}`], ['Now', `Here by ${dm(dateOf(j.steel.end - 1))}`], ['They said', '“The factory moved our slot.”'], ['So', 'Nobody can build the frame yet, and everything after it waits.']]);
+    const j = now.s.jobs, dl = r => `<dl>${[...r, ['They work', TEAMS[id].says]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+    if (id === 'steel') return dl([['Planned', `Here by ${dm(dateOf(before.jobs.steel.end - 1))}`], ['Now', `Here by ${dm(dateOf(j.steel.end - 1))}`], ['They said', st.sure ? `“The factory moved our slot. ${dm(dateOf(j.steel.end - 1))} is confirmed.”` : '“The factory moved our slot.”'], ['So', 'Nobody can build the frame yet, and everything after it waits.']]);
+    if (id === 'interiors' && st.answer === 'typo') return dl([['Planned', '25 days'], ['Now', '25 days'], ['They said', '“Sorry, that was a typo.”'], ['So', 'Nothing changes. The job still takes 25 days.']]);
+    if (id === 'interiors' && st.answer === 'crew') return dl([['Planned', '25 days'], ['Now', '15 days'], ['They said', '“A second crew is joining us.”'], ['So', 'That’s a real reason, so you can use it. It wins back the days we lost to the steel.']]) + `<div class="acts"><button class="sw" role="switch" aria-checked="${st.interiors}" data-a="count">Use the 15 days</button></div>`;
     if (id === 'interiors') return dl([['Planned', '25 days'], ['Now', '15 days'], ['They said', 'Nothing'], ['So', 'If we just believe it, the building looks on time and nobody notices the late steel.']])
       + `<div class="acts"><button class="btn ghost" data-a="ask">${st.asked ? icon(st.copied ? 'tick' : 'copy') + (st.copied ? 'Copied' : 'Copy the question') : 'Write them a question'}</button><button class="sw" role="switch" aria-checked="${st.interiors}" data-a="count">Believe it anyway</button></div>`
       + (st.asked ? `<p class="q">${ASK}</p>` : '');
-    if (id === 'groundworks') return dl([['Planned', '15 days'], ['Now', '19 days'], ['They said', '“We hit an old pipe.”'], ['So', `Only the road waits for the drains, and it has ${pl(schedule(['groundworks']).jobs.road.spare, 'day')} to spare.`]]);
-    if (id === 'electrical') return dl([['Planned', '20 days'], ['Now', '18 days'], ['They said', '“We have a second crew.”'], ['So', 'Good news, but the interiors still have to wait for the walls.']]);
+    if (id === 'groundworks') return dl([['Planned', '16 days'], ['Now', '20 days'], ['They said', '“We hit an old pipe.”'], ['So', 'Only the road waits for the drains, and it has months to spare.']]);
+    if (id === 'electrical') return dl([['Planned', '14 days'], ['Now', '12 days'], ['They said', '“We found a faster way.”'], ['So', 'Good news, but the interiors still have to wait for the walls.']]);
     return dl([['Planned', 'Not in the plan'], ['Now', '6 days, after the roof'], ['They said', '“We forgot it last time.”'], ['So', 'No other job waits for it.']]);
   }
 
   // ---------- the schedule ----------
   const CHAIN = ['steel', 'frame', 'roof', 'clad', 'fit', 'test'], REST = ['slab', 'elec', 'gutter', 'drain', 'road'], ORDER = [...CHAIN, ...REST], T0 = Date.UTC(2027, 0, 1), T1 = Date.UTC(2027, 6, 31);
-  const X = t => (t - T0) / (T1 - T0) * 100, xs = i => X(dateOf(i)), xe = i => X(dateOf(i - 1) + 864e5);
-  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'], row = id => `<div class="row" role="listitem" data-j="${id}"><div class="nm"></div><div class="track"><div class="now-b"></div><div class="was-b"></div><div class="tip"></div></div></div>`;
+  const X = t => (t - T0) / (T1 - T0) * 100, xs = i => X(dateOf(i)), xe = i => X(dateOf(i));
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'], row = id => `<div class="row" role="listitem" data-j="${id}"><div class="nm"></div><div class="track"><div class="now-b"></div><div class="off"></div><div class="was-b"></div><div class="tip"></div></div></div>`;
   $('.months').innerHTML = MONTHS.map((m, i) => `<span style="left:${X(Date.UTC(2027, i, 1))}%">${m}</span>`).join('');
   $('.rows').innerHTML = `<div class="top"><div class="plot"><div class="gap"></div><svg class="chain" aria-hidden="true"></svg></div>${CHAIN.map(row).join('')}<div class="row hand"><div class="nm">Finished</div><div class="track"><div class="dia was"></div><div class="dia nw"></div><div class="tip" id="fin"></div></div></div></div>`
     + `<p class="rest">These jobs have days to spare, so they don’t delay the building.</p>${REST.map(row).join('')}`;
@@ -223,14 +262,16 @@ if (typeof module !== 'undefined') module.exports = { schedule, dateOf, CAL, UPD
   function draw(now) {
     const small = $('.track').clientWidth < 440;
     for (const id of ORDER) {
-      const r = $(`[data-j="${id}"]`), j = now.s.jobs[id], o = before.jobs[id], b = r.querySelector('.now-b'), w = r.querySelector('.was-b'), tip = r.querySelector('.tip'), main = CHAIN.includes(id), flag = id === 'fit' && st.interiors, d = o ? j.end - o.end : 0;
-      r.classList.toggle('sets', main); r.classList.toggle('dim', !main); r.classList.toggle('flag', flag); r.classList.toggle('fine', main && d <= 0 && !st.interiors); r.classList.toggle('late', main && d > 0);
+      const r = $(`[data-j="${id}"]`), j = now.s.jobs[id], o = before.jobs[id], b = r.querySelector('.now-b'), w = r.querySelector('.was-b'), tip = r.querySelector('.tip'), main = CHAIN.includes(id), flag = id === 'fit' && paper(), d = o ? weekdays(o.end - 1, j.end - 1) : 0, mine = st.role === 'planner' || j.by === st.role, off = r.querySelector('.off'), shut = TEAMS[j.by].closed;
+      r.classList.toggle('other', !mine); r.classList.toggle('mine', st.role !== 'planner' && mine);
+      const s0 = shut ? dayNo('2027-03-26') : 0, s1 = shut ? dayNo('2027-04-05') : 0; off.hidden = !shut || j.start >= s0 || j.end <= s1; if (!off.hidden) off.style.cssText = `left:${xs(s0)}%;width:${xs(s1) - xs(s0)}%`;
+      r.classList.toggle('sets', main); r.classList.toggle('dim', !main); r.classList.toggle('flag', flag); r.classList.toggle('fine', main && d <= 0 && !paper()); r.classList.toggle('late', main && d > 0);
       r.querySelector('.nm').textContent = j.name;
       b.style.left = xs(j.start) + '%'; b.style.width = xe(j.end) - xs(j.start) + '%';
       w.hidden = !o || !main; if (o) { w.style.left = xs(o.start) + '%'; w.style.width = xe(o.end) - xs(o.start) + '%'; }
-      const longer = id === 'steel' ? j.days - o.days : 0; b.classList.toggle('ext', longer > 0); if (longer > 0) b.style.setProperty('--x', (xe(j.end) - xe(o.end)) / (xe(j.end) - xs(j.start)) * 100 + '%');
+      const longer = id === 'steel' ? j.end - o.end : 0; b.classList.toggle('ext', longer > 0); if (longer > 0) b.style.setProperty('--x', (xe(j.end) - xe(o.end)) / (xe(j.end) - xs(j.start)) * 100 + '%');
       if (flag) { tip.textContent = small ? '10 days cut' : '10 days cut, no reason'; tip.style.cssText = `right:${100 - xs(j.start)}%;padding:0 8px 0 0`; }
-      else { tip.textContent = main ? lateText(d) : ''; tip.style.cssText = small && xe(j.end) > 68 ? `right:${100 - xs(j.start)}%;padding:0 8px 0 0` : `left:${xe(j.end)}%`; }
+      else { tip.textContent = main ? lateText(d) : ''; tip.style.cssText = small && xe(j.end) > 68 ? `right:${100 - xs(j.start)}%;padding:0 8px 0 0` : `left:${Math.max(xe(j.end), CHAIN[CHAIN.indexOf(id) + 1] && main ? xs(now.s.jobs[CHAIN[CHAIN.indexOf(id) + 1]].start) : 0)}%`; }
       r.setAttribute('aria-label', `${j.name}, ${dm(dateOf(j.start))} to ${dm(dateOf(j.end - 1))}${o && main ? `, ${lateText(d)}` : ''}`);
     }
     const a = xe(before.end), z = xe(now.s.end), g = $('.gap'); g.style.left = Math.min(a, z) + '%'; g.style.width = Math.abs(z - a) + '%'; g.classList.toggle('early', z < a);
@@ -245,41 +286,82 @@ if (typeof module !== 'undefined') module.exports = { schedule, dateOf, CAL, UPD
   function words(now) {
     const l = now.late, held = !st.interiors, o = st.opts.size;
     let h, p;
-    if (!held) { h = l < 0 ? `Now it looks ${pl(-l, 'day')} early. It isn’t.` : 'Now it looks better. It isn’t.'; p = 'The interiors team cut 10 days from their job and didn’t say why. The steel is still 9 days late.'; }
-    else if (!o) { h = `The building will be ${pl(l, 'day')} late.`; p = 'The steel is late, and everything after it has to wait. One other team changed their dates without saying why.'; }
-    else if (l > 0) { h = `The building will be ${pl(l, 'day')} late.`; p = `This plan saves ${pl(now.noOpts - l, 'day')} of the 9 we lost.`; }
+    if (paper()) { h = l < 0 ? `Now it looks ${pl(-l, 'day')} early. Ask why first.` : 'Now it looks better. Ask why first.'; p = 'The interiors team cut 10 days from their job and didn’t say why. The steel is still 9 days late.'; }
+    else if (st.interiors) { h = l < 0 ? `The building will be ${pl(-l, 'day')} early.` : 'The building is back on time.'; p = 'The second interiors crew wins back all the days we lost to the late steel.'; }
+    else if (l > 0) { h = `The building will be ${pl(l, 'day')} late.`; p = st.opts.size ? `This plan saves ${pl(now.noOpts - l, 'day')} of the 9 we lost.` : 'The steel is late, and everything after it has to wait.' + (st.answer ? '' : ' One other team changed their dates without saying why.'); }
     else { h = 'The building is back on time.'; p = 'This plan saves all 9 days we lost to the late steel.'; }
     return { h, p };
   }
+  // what each team sees about its own work
+  const KEY = { steel: 'frame', groundworks: 'drain', roofing: 'roof', electrical: 'elec', interiors: 'fit' };
+  function teamWords(now) {
+    const t = st.role, id = KEY[t], j = now.s.jobs[id], o = before.jobs[id], d = weekdays(o.start, j.start), start = d > 0 ? `You start ${pl(d, 'day')} late.` : d < 0 ? `You start ${pl(-d, 'day')} early.` : 'You start on time.';
+    if (t === 'steel') return { h: 'Your steel is 9 days late.', p: `Five jobs have to wait for it. You can start the frame on ${dm(dateOf(j.start))}.` };
+    if (t === 'groundworks') return { h: 'You’re not holding anyone up.', p: 'Your drains take 4 days longer, but only your own road waits for them.' };
+    if (t === 'roofing') return { h: start, p: `The late steel pushes the roof into your week off, so you finish it on ${dm(dateOf(j.end - 1))}. The outer walls come next.` };
+    if (t === 'electrical') return { h: start, p: `The roof has to be done first. You can take ${pl(now.s.spare('elec'), 'extra day')} on the electrics without delaying the building.` };
+    return { h: start, p: st.answer ? 'Thanks, the planner can see your answer.' : 'You also changed your job from 25 days to 15. The planner wants to know why.' };
+  }
+  function todo(now) {
+    const t = st.role, li = x => `<p>${x}</p>`, sat = now.s.jobs.clad.on.filter(i => new Date(dateOf(i)).getUTCDay() === 6).map(i => ds(dateOf(i)));
+    if (t === 'steel') return li(`Tell the planner that ${dm(dateOf(now.s.jobs.steel.end - 1))} is certain. If it moves again, everyone else moves too.`) + (st.sure ? `<p class="done">${icon('tick')}Confirmed. The planner can see it.</p>` : `<div class="acts"><button class="btn solid" data-a="sure">Confirm ${dm(dateOf(now.s.jobs.steel.end - 1))}</button></div>`);
+    if (t === 'interiors') return (st.answer ? li(st.answer === 'crew' ? 'You said a second crew is joining, so 15 days is real.' : 'You said it was a typo, so your job is still 25 days.') + `<p class="done">${icon('tick')}Sent to the planner</p><div class="acts"><button class="btn ghost" data-a="redo">Change my answer</button></div>` : `<p class="q">${ASK}</p><div class="acts"><button class="btn solid" data-a="crew">A second crew is joining</button><button class="btn ghost" data-a="typo">It was a typo</button></div>`) + (st.opts.has('overlap') ? li(`Start on ${dm(dateOf(now.s.jobs.fit.start))}. The walls team will still be there for 6 days.`) : '');
+    if (t === 'roofing' && sat.length) return li(`Work these Saturdays on the walls: ${sat.slice(0, -1).join(', ')} and ${sat[sat.length - 1]}.`);
+    return li('Nothing today. If your dates move, you’ll see it here.');
+  }
+  const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
+  function calendar(now) {
+    const t = st.role, mine = Object.values(now.s.jobs).filter(j => j.by === t).sort((a, b) => a.start - b.start), m = st.month === null ? new Date(dateOf(now.s.jobs[KEY[t]].start)).getUTCMonth() : st.month;
+    $('.cal-says').textContent = `You work ${TEAMS[t].says}.`; $('.cal-nav h3').textContent = `${MN[m]} 2027`; $('[data-m="-1"]').disabled = m === 0; $('[data-m="1"]').disabled = m === 6;
+    const first = new Date(Date.UTC(2027, m, 1)), pad = (first.getUTCDay() + 6) % 7, n = new Date(Date.UTC(2027, m + 1, 0)).getUTCDate(), on = new Map(); mine.forEach(j => j.on.forEach(i => on.set(i, j)));
+    let h = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(d => `<b>${d}</b>`).join('') + '<i></i>'.repeat(pad), busy = 0;
+    for (let d = 1; d <= n; d++) { const i = dayNo(iso(Date.UTC(2027, m, d))), j = on.get(i); if (j) busy++; h += `<span class="${j ? 'on' : i < 0 || !works(t, i) ? 'no' : ''}">${d}</span>`; }
+    const cal = $('.cal'); cal.innerHTML = h; cal.setAttribute('aria-label', `${MN[m]}: ${pl(busy, 'day')} on your jobs`);
+    const a = dayNo(iso(Date.UTC(2027, m, 1))), z = a + n;
+    const here = mine.filter(j => j.start < z && j.end > a); $('.cal-jobs').innerHTML = here.length ? here.map(j => `<li><strong>${j.name}</strong><span>${ds(dateOf(j.start))} to ${ds(dateOf(j.end - 1))}</span></li>`).join('') : '<li><span>No jobs for you this month.</span></li>'; st.shown = m;
+  }
   function report(now) {
-    const l = now.late, r = [], real = schedule(COUNTED);
-    r.push(`<b>What happened</b> The building will finish on ${dm(real.handover)}, not ${dm(before.handover)}. That’s ${pl(real.end - before.end, 'working day')} late.`);
-    r.push(`<b>Why</b> The steel arrives on ${dm(dateOf(real.jobs.steel.end - 1))}, because the factory moved the slot. We’re also asking the interiors team why they cut 10 days from their job.`);
-    const plan = [st.opts.has('saturdays') && 'work three Saturdays', st.opts.has('overlap') && 'start the interiors 6 days early'].filter(Boolean), end = schedule(COUNTED, [...st.opts]);
-    r.push(`<b>What we need from you</b> ${plan.length ? `A yes to our plan: ${plan.join(' and ')}. The building then finishes on ${dm(end.handover)}${end.end === before.end ? ', as planned' : ''}.` : 'A choice. Accept the later date, or pay to catch up.'}`);
+    const l = now.late, r = [], real = schedule(COUNTED), used = st.interiors && !paper(), done = dm(now.s.handover);
+    r.push(`<b>What happened</b> ${used ? `The steel is 9 days late, but the building will still finish on ${done}.` : `The building will finish on ${dm(real.handover)}, not ${dm(before.handover)}. That’s ${pl(lateBy(real), 'working day')} late.`}`);
+    r.push(`<b>Why</b> The steel arrives on ${dm(dateOf(real.jobs.steel.end - 1))}, because the factory moved the slot. ${used ? 'The interiors team added a second crew, which saves 10 days.' : st.answer === 'crew' ? 'The interiors team can add a second crew, which would save 10 days.' : st.answer === 'typo' ? '' : 'We’re also asking the interiors team why they cut 10 days from their job.'}`);
+    const plan = [st.opts.has('saturdays') && 'work three Saturdays', st.opts.has('overlap') && 'start the interiors 6 days early'].filter(Boolean), end = used ? now.s : schedule(COUNTED, [...st.opts]);
+    r.push(`<b>What we need from you</b> ${plan.length ? `A yes to our plan: ${plan.join(' and ')}. The building then finishes on ${dm(end.handover)}${end.end === before.end ? ', as planned' : ''}.` : used ? 'Nothing. We’re back on track.' : 'A choice. Accept the later date, or pay to catch up.'}`);
     return r;
   }
 
+  const ROLES = [['planner', 'Planner', 'P'], ['steel', 'Steel', 'S'], ['groundworks', 'Ground', 'G'], ['roofing', 'Roofing', 'R'], ['electrical', 'Electrical', 'E'], ['interiors', 'Interiors', 'I']];
+  $('.roles').insertAdjacentHTML('beforeend', ROLES.map(([id, n, i]) => `<button data-r="${id}"><span class="av" aria-hidden="true">${i}</span>${n}</button>`).join(''));
   function render(focus) {
-    const now = calc(), w = words(now), rep = report(now), key = rep.join('');
-    document.body.classList.toggle('ok', now.late <= 0 && !st.interiors); document.body.classList.toggle('paper', st.interiors); $('#dl').textContent = st.interiors ? 'Looks like' : 'Now';
-    $('#sum').innerHTML = st.interiors ? 'Ask the interiors team before you plan with these dates.' : `The building finishes on <b>${dm(now.s.handover)}</b>, ${now.late > 0 ? `${pl(now.late, 'day')} late` : 'as planned'}.`;
-    $('h1').textContent = w.h; $('#sub').textContent = w.p; $('#d0').textContent = ds(before.handover); $('#d1').textContent = ds(now.s.handover);
-    $('.ups').innerHTML = LIST.map(u => { const open = st.open === u.id, [ic, t] = TAG[u.kind]; return `<li class="up${open ? ' open' : ''}"><button data-u="${u.id}" aria-expanded="${open}"><span><strong>${u.name}</strong><em>${u.line}</em></span><span class="tag t-${u.kind}">${icon(ic)}${t}</span></button>${open ? `<div class="det">${detail(u.id, now)}</div>` : ''}</li>`; }).join('');
-    for (const k of ['saturdays', 'overlap']) { const e = $(`[data-o="${k}"]`), on = st.opts.has(k), others = [...st.opts].filter(x => x !== k), u = st.interiors ? [...COUNTED, 'interiors'] : COUNTED; e.setAttribute('aria-checked', on); e.querySelector('.gain').textContent = `Saves ${pl(schedule(u, others).end - schedule(u, [...others, k]).end, 'day')}`; }
+    const now = calc(), me = st.role, team = me !== 'planner', w = team ? teamWords(now) : words(now), rep = report(now), key = rep.join(''), B = document.body.classList;
+    B.toggle('ok', now.late <= 0 && !paper()); B.toggle('paper', paper()); B.toggle('is-team', team);
+    document.querySelectorAll('[data-r]').forEach(e => { e.setAttribute('aria-pressed', e.dataset.r === me); });
+    const k = team ? [before.jobs[KEY[me]].start, now.s.jobs[KEY[me]].start] : null;
+    $('h1').textContent = w.h; $('#sub').textContent = w.p; $('#dp').textContent = team ? 'You planned to start' : 'Planned'; $('#dl').textContent = team ? 'You start' : paper() ? 'Looks like' : 'Now';
+    $('#d0').textContent = ds(team ? dateOf(k[0]) : before.handover); $('#d1').textContent = ds(team ? dateOf(k[1]) : now.s.handover); $('#d1').className = team ? (k[1] > k[0] ? 'bad' : 'good') : '';
+    $('#s1').textContent = team ? 'Your jobs' : 'What changed?'; $('.how').textContent = team ? 'Your jobs are in full colour. The faded ones belong to other teams.' : 'Each bar is one job, and the grey line under it is the plan. When one job runs late, the next has to wait.';
+    if (team) { calendar(now); $('.todo').innerHTML = todo(now); }
+    const LI = LIST.map(x => x.id !== 'interiors' || !st.answer ? x : st.answer === 'crew' ? { ...x, line: '15 days, with a second crew', kind: 'none', tag: 'They answered' } : { ...x, line: 'Still 25 days, it was a typo', kind: 'none' });
+    $('#sum').innerHTML = paper() ? 'Ask the interiors team before you plan with these dates.' : `The building finishes on <b>${dm(now.s.handover)}</b>, ${now.late > 0 ? `${pl(now.late, 'day')} late` : now.late < 0 ? `${pl(-now.late, 'day')} early` : 'as planned'}.`;
+    $('.ups').innerHTML = LI.map(u => { const open = st.open === u.id, [ic, t0] = TAG[u.kind], t = u.tag || t0; return `<li class="up${open ? ' open' : ''}"><button data-u="${u.id}" aria-expanded="${open}"><span><strong>${u.name}</strong><em>${u.line}</em></span><span class="tag t-${u.kind}">${icon(ic)}${t}</span></button>${open ? `<div class="det">${detail(u.id, now)}</div>` : ''}</li>`; }).join('');
+    for (const k of ['saturdays', 'overlap']) { const e = $(`[data-o="${k}"]`), on = st.opts.has(k), others = [...st.opts].filter(x => x !== k), u = st.interiors ? [...COUNTED, 'interiors'] : COUNTED; e.setAttribute('aria-checked', on); e.querySelector('.gain').textContent = `Saves ${pl(lateBy(schedule(u, others)) - lateBy(schedule(u, [...others, k])), 'day')}`; }
     $('.rep').innerHTML = rep.map(x => `<p>${x}</p>`).join('');
     const stale = st.added && st.added !== key; $('#add').hidden = !!st.added && !stale; $('#add').textContent = stale ? 'Update the report' : 'Add to the report'; $('.done').hidden = !st.added || stale; $('.stale').hidden = !stale; $('#undo').hidden = !st.added;
     draw(now); if (focus) { const e = $(focus); e && e.focus({ preventScroll: true }); }
   }
   document.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return; const { u, a, o } = b.dataset;
-    if (u) { st.open = st.open === u ? null : u; render(`[data-u="${u}"]`); }
+    const b = e.target.closest('button'); if (!b) return; const { u, a, o, r, m } = b.dataset;
+    if (r) { st.role = r; st.month = null; render(`[data-r="${r}"]`); }
+    else if (m) { st.month = Math.max(0, Math.min(6, st.shown + +m)); render(); }
+    else if (u) { st.open = st.open === u ? null : u; render(`[data-u="${u}"]`); }
     else if (a === 'count') { st.interiors = !st.interiors; render('[data-a="count"]'); }
+    else if (a === 'sure') { st.sure = true; render('[data-r="steel"]'); }
+    else if (a === 'crew' || a === 'typo') { st.answer = a; st.interiors = false; st.open = 'interiors'; render('[data-a="redo"]'); }
+    else if (a === 'redo') { st.answer = null; st.interiors = false; render('[data-a="crew"]'); }
     else if (a === 'ask') { if (!st.asked) st.asked = true; else { st.copied = true; if (navigator.clipboard) navigator.clipboard.writeText(ASK).catch(() => { st.copied = false; render(); }); setTimeout(() => { st.copied = false; render(document.activeElement && document.activeElement.dataset.a === 'ask' ? '[data-a="ask"]' : null); }, 1600); } render('[data-a="ask"]'); }
     else if (o) { st.opts.has(o) ? st.opts.delete(o) : st.opts.add(o); render(); }
     else if (b.id === 'add') { st.added = report(calc()).join(''); render('#undo'); }
     else if (b.id === 'undo') { st.added = null; render('#add'); }
-    else if (b.id === 'reset') { Object.assign(st, { open: 'steel', interiors: false, asked: false, copied: false, opts: new Set(), added: null }); render(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+    else if (b.id === 'reset') { Object.assign(st, FRESH()); render(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
   });
   new ResizeObserver(() => draw(calc())).observe($('.sch'));
   render();
