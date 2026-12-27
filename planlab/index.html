@@ -255,20 +255,26 @@ if (typeof module !== 'undefined') module.exports = { schedule, dateOf, weekdays
   }
 
   // ---------- the schedule ----------
-  const CHAIN = ['steel', 'frame', 'roof', 'clad', 'fit', 'test'], REST = ['slab', 'elec', 'gutter', 'drain', 'road'], ORDER = [...CHAIN, ...REST], T0 = Date.UTC(2027, 0, 1), T1 = Date.UTC(2027, 6, 31);
+  let CHAIN = [], REST = [], ORDER = []; const T0 = Date.UTC(2027, 0, 1), T1 = Date.UTC(2027, 6, 31);
   const X = t => (t - T0) / (T1 - T0) * 100, xs = i => X(dateOf(i)), xe = i => X(dateOf(i));
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'], row = id => `<div class="row" role="listitem" data-j="${id}"><div class="nm"></div><div class="track"><div class="now-b"></div><div class="off"></div><div class="was-b"></div><div class="tip"></div></div></div>`;
   $('.months').innerHTML = MONTHS.map((m, i) => `<span style="left:${X(Date.UTC(2027, i, 1))}%">${m}</span>`).join('');
-  $('.rows').innerHTML = `<div class="top"><div class="plot"><div class="gap"></div><svg class="chain" aria-hidden="true"></svg></div>${CHAIN.map(row).join('')}<div class="row hand"><div class="nm">Finished</div><div class="track"><div class="dia was"></div><div class="dia nw"></div><div class="tip" id="fin"></div></div></div></div>`
-    + `<p class="rest">These jobs have days to spare, so they don’t delay the building.</p>${REST.map(row).join('')}`;
+  // the rows follow the path the scheduler works out: jobs that set the finish date first, the rest below
+  function rows(s) {
+    if (CHAIN.join() === s.path.join()) return;
+    CHAIN = s.path; REST = Object.keys(s.jobs).filter(id => !CHAIN.includes(id)); ORDER = [...CHAIN, ...REST];
+    $('.rows').innerHTML = `<div class="top"><div class="plot"><div class="gap"></div><svg class="chain" aria-hidden="true"></svg></div>${CHAIN.map(row).join('')}<div class="row hand"><div class="nm">Finished</div><div class="track"><div class="dia was"></div><div class="dia nw"></div><div class="tip" id="fin"></div></div></div></div><p class="rest"></p>${REST.map(row).join('')}`;
+  }
   const lateText = d => d > 0 ? `${pl(d, 'day')} late` : d < 0 ? `${pl(-d, 'day')} early` : 'on time';
   function draw(now) {
+    rows(now.s); const tight = REST.filter(id => now.s.spare(id) === 0), names = tight.map(id => now.s.jobs[id].name).join(' and ');
+    $('.rest').textContent = tight.length ? `${names} just became as urgent as the jobs above, with no days to spare. The other jobs still have some.` : 'These jobs have days to spare, so they don’t delay the building.';
     const small = $('.track').clientWidth < 440;
     for (const id of ORDER) {
       const r = $(`[data-j="${id}"]`), j = now.s.jobs[id], o = before.jobs[id], b = r.querySelector('.now-b'), w = r.querySelector('.was-b'), tip = r.querySelector('.tip'), main = CHAIN.includes(id), flag = id === 'fit' && paper(), d = o ? weekdays(o.end - 1, j.end - 1) : 0, mine = st.role === 'planner' || j.by === st.role, off = r.querySelector('.off'), shut = TEAMS[j.by].closed;
       r.classList.toggle('other', !mine); r.classList.toggle('mine', st.role !== 'planner' && mine);
       const s0 = shut ? dayNo('2027-03-26') : 0, s1 = shut ? dayNo('2027-04-05') : 0; off.hidden = !shut || j.start >= s0 || j.end <= s1; if (!off.hidden) off.style.cssText = `left:${xs(s0)}%;width:${xs(s1) - xs(s0)}%`;
-      r.classList.toggle('sets', main); r.classList.toggle('dim', !main); r.classList.toggle('flag', flag); r.classList.toggle('fine', main && d <= 0 && !paper()); r.classList.toggle('late', main && d > 0);
+      r.classList.toggle('sets', main); r.classList.toggle('dim', !main && !tight.includes(id)); r.classList.toggle('flag', flag); r.classList.toggle('fine', main && d <= 0 && !paper()); r.classList.toggle('late', main && d > 0);
       r.querySelector('.nm').textContent = j.name;
       b.style.left = xs(j.start) + '%'; b.style.width = xe(j.end) - xs(j.start) + '%';
       w.hidden = !o || !main; if (o) { w.style.left = xs(o.start) + '%'; w.style.width = xe(o.end) - xs(o.start) + '%'; }
@@ -302,7 +308,7 @@ if (typeof module !== 'undefined') module.exports = { schedule, dateOf, weekdays
     if (t === 'steel') return { h: 'Your steel is 9 days late.', p: `Five jobs have to wait for it. You can start the frame on ${dm(dateOf(j.start))}.` };
     if (t === 'groundworks') return { h: 'You’re not holding anyone up.', p: 'Your drains take 4 days longer, but only your own road waits for them.' };
     if (t === 'roofing') return { h: start, p: `The late steel pushes the roof into your week off, so you finish it on ${dm(dateOf(j.end - 1))}. The outer walls come next.` };
-    if (t === 'electrical') return { h: start, p: `The roof has to be done first. You can take ${pl(now.s.spare('elec'), 'extra day')} on the electrics without delaying the building.` };
+    if (t === 'electrical') return { h: start, p: `The roof has to be done first. ` + (now.s.spare('elec') ? `You can take ${pl(now.s.spare('elec'), 'extra day')} on the electrics without delaying the building.` : 'There are no days to spare, so any delay here makes the building late.') };
     return { h: start, p: st.answer ? 'Thanks, the planner can see your answer.' : 'You also changed your job from 25 days to 15. The planner wants to know why.' };
   }
   function todo(now) {
