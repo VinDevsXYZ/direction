@@ -1,0 +1,5 @@
+import{work,bill,LINES,usd}from'./src/calc.js';let bad=0,n=0;const ok=(c,m)=>{n++;if(!c){bad++;console.log('WRONG',m)}};
+const a=work();ok(a.you==41200,'total');ok(a.rows.map(r=>r.you).join()=='7600,5200,28400','rows '+a.rows.map(r=>r.you));ok(a.price==115000&&a.ins==73800,'sums');
+for(let m=0;m<8;m++){const h=LINES.filter((_,i)=>m>>i&1).map(l=>l.id),b=bill(h);ok(b.now+b.wait==41200,'hold '+h);ok(b.now>=0,'neg');const w=work(LINES.filter(l=>!h.includes(l.id)));ok(b.without==w.you,'w');ok(w.rows.every(r=>r.you+r.ins==r.price&&r.own+r.rest==r.price),'row');ok(w.rows.reduce((s,r)=>s+r.own,0)==(w.rows.length?5000:0),'first')}
+for(let i=0;i<20000;i++){const L=Array.from({length:1+i%5},()=>({price:Math.floor(Math.random()*200000)+1,pays:Math.floor(Math.random()*101)})),f=Math.floor(Math.random()*30000),w=work(L,f);ok(w.you+w.ins==w.price&&w.rows.every(r=>r.you>=0&&r.ins>=0&&r.own<=r.price)&&w.rows.reduce((s,r)=>s+r.own,0)==Math.min(f,w.price),'rand')}
+console.log(n,'checks',bad,'wrong',usd(41200),usd(115000),usd(123456),[1,2,3].map(k=>bill(LINES.filter((_,i)=>i==k-1).map(l=>l.id)).without))

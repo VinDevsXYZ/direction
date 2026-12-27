@@ -1,0 +1,12 @@
+from view import *
+JS='''()=>{const o=[],vw=innerWidth;if(document.documentElement.scrollWidth>vw)o.push('sideways scroll '+document.documentElement.scrollWidth);
+const vis=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width&&r.height&&c.visibility!='hidden'&&c.opacity>.1&&!e.closest('.off')};
+document.querySelectorAll('body *').forEach(e=>{if(!vis(e)||e.closest('svg'))return;const t=[...e.childNodes].some(n=>n.nodeType==3&&n.data.trim());if(t){const f=parseFloat(getComputedStyle(e).fontSize);if(f<16)o.push('small '+f+' '+e.textContent.slice(0,30));if(e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline')o.push('cut '+e.textContent.slice(0,40))}
+if(e.matches('button,input')){const r=e.getBoundingClientRect();if(r.height<36)o.push('short tap '+r.height+' '+e.id+e.textContent.slice(0,20))}});
+const P=[...document.querySelectorAll('.pin:not(.off)'),...(document.getElementById('card').offsetParent?[document.getElementById('cut')]:[]),...(getComputedStyle(document.getElementById('hint')).display=='none'?[]:[document.getElementById('hint')])].map(e=>[e.id,e.getBoundingClientRect()]),S=document.getElementById('stage').getBoundingClientRect();
+for(let i=0;i<P.length;i++){const a=P[i][1];if(a.left<S.left||a.right>S.right+1||a.top<S.top||a.bottom>S.bottom+1)o.push('outside '+P[i][0]);for(let j=i+1;j<P.length;j++){const b=P[j][1];if(a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom)o.push('covers '+P[i][0]+'/'+P[j][0])}}
+const p=document.getElementById('p');if(0)o.push('panel scrolls '+(p.scrollHeight-p.clientHeight));for(const i of['next','hold','pay']){const e=document.getElementById(i),r=e.getBoundingClientRect();if(innerWidth>860&&r.height&&r.bottom>innerHeight)o.push(i+' button below the screen')}return o}'''
+with sync_playwright() as p:
+    for n,(w,h,m) in enumerate([(1440,900,0),(1920,1080,0),(1280,720,0),(1512,860,0),(1024,768,0),(390,844,1),(360,740,1),(844,390,1),(820,1180,1)]):
+        b,g=page(p,w,h,has_touch=bool(m),is_mobile=bool(m),device_scale_factor=1);rest(g);r=[('bill',g.evaluate(JS))];g.screenshot(path='/home/claude/build/bill/ref/z%d.png'%n)
+        g.click('#rows [data-go=front]');rest(g);g.wait_for_timeout(300);r.append(('tooth',g.evaluate(JS)));g.screenshot(path='/home/claude/build/bill/ref/zz%d.png'%n);g.click('#wrong');g.click('[data-why]');r.append(('wrong',g.evaluate(JS)));g.click('#hold');rest(g);r.append(('held',g.evaluate(JS)));print(w,h,[x for x in r if x[1]] or 'fine',g.inner_text('#sum').replace('\n',' ')[-40:]);b.close()
