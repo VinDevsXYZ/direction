@@ -15,8 +15,15 @@ let a=D.fresh();for(let n=1;n<=40;n++)for(const l of D.page(n,a).lines)A(l&&l.t&
 console.log(D.decisions(s).map(d=>d.why+' / '+d.opts.map(o=>o[1])).join('\n'));console.log('ALL OK')
 // one rule for the limit, and time that has already passed since a reading
 A(D.atLimit(6)&&!D.atLimit(6.1));A.equal(D.life(6,8),0);
-let z=D.fresh();D.finish(z);D.decisions(z).forEach(d=>z.dec[d.id]='a');z.signed=6;
+let z=D.fresh();D.finish(z);D.decisions(z).forEach(d=>z.dec[d.id]='a');z.signed=true;z.seen=[1,2,3,4,5,6];
 A(D.QS[2].run(z).hit.some(t=>t.name==='Tank 10'));A(Math.abs(D.TANKS.find(t=>t.name==='Tank 10').left-4.583)<.01);
 z.read.S2=6;A(D.QS[2].run(z).hit.find(t=>t.name==='Tank 7').left===0);A(/no time left/.test(D.page(16,z).lines[1].t));A(/Tank 7/.test(D.QS[2].run(z).more));
 let q=D.fresh();while(q.step!=='photo')D.press(q,'main');D.press(q,'other');A(/skipped/.test(D.page(37,q).lines[0].t));A(/6 of the 40/.test(D.page(40,z).lines[1].t));
 console.log('EXTRA OK',D.QS[2].run(z).say,D.QS[2].run(z).more)
+
+// a kept bad reading is never counted as a good one, and signing alone doesn't reach the office
+let w=D.fresh();while(w.step!=='odd')D.press(w,'main');D.press(w,'other');while(w.step!=='done')D.press(w,'main');
+A.equal(D.usable(w).length,11);A(/^11 of 12/.test(D.page(2,w).lines[0].t));
+D.decisions(w).forEach(d=>w.dec[d.id]='a');A(D.canSign(w));w.signed=true;A(!D.fleet(w).some(t=>t.name==='Tank 7'));w.out=true;A(D.fleet(w).some(t=>t.name==='Tank 7'));
+// Tank 7 is judged at its thinnest place, like every other tank
+const t7=D.fleet(z).find(t=>t.name==='Tank 7');A(Math.abs(t7.rate-(t7.prev-t7.now)/t7.yrs)<1e-9);console.log('FIXES OK')
