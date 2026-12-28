@@ -1,0 +1,5 @@
+// keeps the page on the device, so it opens and scans with no internet at all
+const NAME = 'life-fruit-96076ff9', FILES = ['./', 'app.js', ...'a/a1.webp a/a2.webp a/e1.webp a/e2.webp a/f1.webp a/f2.webp a/heap.webp a/i1.png a/i2.png a/raj5.woff2 a/raj6.woff2 a/src3.woff2 a/tall.webp a/wide.webp'.split(' ')];
+self.addEventListener('install', (e) => e.waitUntil(caches.open(NAME).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('life-fruit-') && n !== NAME).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return; e.respondWith(fetch(e.request).then((r) => { if (r.ok) { const c = r.clone(); caches.open(NAME).then((k) => k.put(e.request, c)); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match('./')))); });

@@ -18,6 +18,7 @@ COPY away /usr/share/nginx/html/away
 COPY thread /usr/share/nginx/html/thread
 COPY valve /usr/share/nginx/html/valve
 COPY fruit /usr/share/nginx/html/fruit
+COPY life /usr/share/nginx/html/life
 COPY img /usr/share/nginx/html/img
 COPY fonts /usr/share/nginx/html/fonts
 EXPOSE 80
