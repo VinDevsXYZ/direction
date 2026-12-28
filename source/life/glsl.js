@@ -47,7 +47,7 @@ void main(){vec2 p=vW.xz;float dist=length(uEye-vW),px=dist*uTex;vec2 un=(p-uNB.
  float ag=age(p);float moist=smoothstep(.0,3.,ag+(vt(p*1.7)-.5)*1.5)*.22;alb*=1.-moist;
  float sm=shadow(vW+vec3(0,.02,0),.0012,.0030);float rs=mix(1.,mix(r.w,mix(1.,r2.w,.7),far),A);float nl=max(dot(N,uSun),0.);float sh=L.w*rs*sm;
  float ao=mix(1.,.62+.38*sat(r.x*11.),A);vec3 sky=airC(vec3(0.,1.,0.))*.62+airC(vec3(-uSun.x,.12,-uSun.z))*.30;vec3 c=alb*(uSunC*nl*sh+sky*uAmb*ao*(.72+.28*N.y)*mix(.80,1.,sm)+uSunC*vec3(.50,.27,.13)*.085*(1.-.6*sh));
- vec2 cell=floor(p*62.),cr=h22(cell);if(f1>0.&&cr.x>.90){vec3 gn=normalize(vec3(cr.y-.5,.55,fract(cr.x*57.)-.5)*vec3(1.6,1.,1.6));float sp=pow(max(dot(reflect(-V,gn),uSun),0.),70.);vec2 fc=fract(p*62.)-.5;c+=uSunC*sp*sh*1.7*f1*smoothstep(.42,.1,length(fc));}
+ vec2 cell=floor(p*62.),cr=h22(cell);if(f1>0.&&cr.x>.90){vec3 gn=normalize(vec3(cr.y-.5,.55,fract(cr.x*57.)-.5)*vec3(1.6,1.,1.6));float sp=pow(max(dot(reflect(-V,gn),uSun),0.),70.);vec2 fc=fract(p*62.)-.5;c+=uSunC*sp*sh*1.7*f1*smoothstep(8.,11.5,dist)*smoothstep(.42,.1,length(fc));}
  float back=pow(sat(dot(-V,uSun)),6.);c+=alb*uSunC*back*.35*sh*(1.-V.y);
  float lit=1.;float ho=r.x*A;ag=max(ag,uZ*6.);pic(c,lit,uI0,uR0,uIK.x,uPA.x,p,ag,ho,sh,mix(1.,sm,.75));pic(c,lit,uI1,uR1,uIK.y,uPA.y,p,ag,ho,sh,mix(1.,sm,.75));pic(c,lit,uI2,uR2,uIK.z,uPA.z,p,ag,ho,sh,mix(1.,sm,.75));
  // sand carried low over the ground by the wind
@@ -70,7 +70,7 @@ export const post={
  ink:`in vec2 v;out vec4 o;uniform sampler2D a,b,uNz;uniform float uFr,uTime;uniform vec2 uRes;float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return textureLod(uNz,(i+f+.5)/256.,0.).r;}float fb(vec2 p){float s=0.,k=.5;for(int i=0;i<5;i++){s+=k*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;k*=.5;}return s;}
   void main(){float as=uRes.x/uRes.y;vec2 p=vec2((1.-v.x)*as,1.-v.y);float R=length(vec2(as,1.)),r=length(p),d=r/R;vec2 w=vec2(fb(p*2.1+3.),fb(p*2.1+21.))-.48;vec2 q=p+w*.42;float th=atan(q.y,q.x+1e-4);
    // threads: long along the way it runs, thin across it
-   float t1=fb(vec2(th*(2.2+3.6*smoothstep(.1,.9,r)),length(q)*1.9)+w*1.2+uTime*.015),t2=fb(vec2(th*(4.+19.*smoothstep(.05,1.,r)),length(q)*4.6)+w*3.),t3=fb(p*34.+w*9.);float am=.31*smoothstep(0.,.5,uFr+.04)*(1.-.45*smoothstep(.9,1.5,uFr))+.05,bw=mix(.34,1.,smoothstep(.1,.5,uFr));
+   float t1=fb(vec2(th*(2.2+3.6*smoothstep(.1,.9,r)),length(q)*1.9)+w*1.2+uTime*.015),t2=fb(vec2(th*(4.+19.*smoothstep(.05,1.,r)),length(q)*4.6)+w*3.),t3=fb(p*34.+w*9.);float am=.31*smoothstep(.04,.62,uFr+.04)*(1.-.45*smoothstep(.9,1.5,uFr))+.05,bw=mix(.26,1.,smoothstep(.1,.5,uFr));
    float e=uFr-.05*step(uFr,1.)-d+((t1-.48)*1.15+(t2-.48)*.62+(t3-.48)*.16)*am*smoothstep(0.,.10,uFr);
    e/=bw;float wash=smoothstep(-.022,.030,e+(t3-.48)*.03),deep=smoothstep(.004,.060,e+(t2-.48)*.05),up=smoothstep(.030,.150,e+(t3-.48)*.05+(t2-.48)*.06),dry=smoothstep(.08,.34,e+(t1-.48)*.12);
    vec3 A=texture(a,v+(w*.030)*wash*(1.-up)).rgb;if(wash<=0.){o=vec4(A,1.);return;}vec3 B=texture(b,v-(w*.020)*(1.-dry)).rgb;
