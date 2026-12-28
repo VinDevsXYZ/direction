@@ -17,7 +17,7 @@ o=''
 for k,n,p,u,g in W:
     a=cv2.imread(f'web/{k}.webp');r=f'{a.shape[1]}/{a.shape[0]}';ext=u.startswith('http');at=f'href="{u}" target="_blank" rel="noopener"' if ext else f'href="{u}" data-of="{k}" data-name="{n}"'
     o+=f'<section class="work"><a class="pic" data-img="{k}" style="--r:{r}" {at} aria-label="{n}" tabindex="-1"></a><div class="say"><h2 data-w>{n}</h2>'+''.join(f'<p data-w>{x}</p>' for x in p)+f'<p class="go" data-w><a {at}>{g}</a></p></div><div class="name" data-w="name" aria-hidden="true">{n}</div></section>\n'
-P=''.join('<path class="p" d="M0 -5C6.6 -12 8.6 -26 5.2 -38C3.4 -43 -3.4 -43 -5.2 -38C-8.6 -26 -6.6 -12 0 -5Z"/>' for _ in range(13))
+P=''.join('<path class="p" d="M0 -23C5.6 -28 7.8 -37 5 -46C3.4 -50 -3.4 -50 -5 -46C-7.8 -37 -5.6 -28 0 -23Z"/>' for _ in range(13))
 subprocess.run([B+'../life/node_modules/.bin/esbuild','src/logo.js','--minify','--target=es2020','--outfile=out/logo.js','--log-level=error'],check=True);lg=open('out/logo.js').read().strip().replace('__MARK__',open('src/mark.json').read())
 s=open('src/index.html').read().replace('__LOGO__',lg).replace('__CV__',open('src/cv.html').read()).replace('__CSS__',open('src/style.css').read().replace('\n','')).replace('__WORK__',o).replace('__PETALS__',P).replace('__A__',f'a/{h}/');open(D+'index.html','w').write(s)
 for n in('fruit','valve'):
