@@ -8,7 +8,7 @@ for d in glob.glob('/home/claude/direction/life/a/*'):
 os.makedirs(D+'a/'+h,exist_ok=True)
 for f in F:shutil.copy(f,D+'a/'+h+'/')
 W=[('ink','INK',['A consultancy that advises Saudi Aramco and the Ministry of Culture. I built their site and have kept it running since 2023.'],'https://ink.sa','Visit it'),
-('engines','Six engines',['Six engines fire together and one opens late. The eye can&rsquo;t catch it. Slow time down, and it can.'],'valve/','Fire them'),
+('engines','Six engines',['They fire together and one opens late. The eye can&rsquo;t catch it. Slow time down, and it can.'],'valve/','Fire them'),
 ('avocados','Avocados',['Good fruit rots on the wrong shelf. This sends each crate where it can still be sold.','Thrown away before: 11.3%. After: 1.1%, over 1,000 simulated mornings.'],'fruit/','Send the crates'),
 ('court','The court',['You book a tennis court without knowing where the sun will be. Here you stand on it first, at the hour you want.'],'../court/','Stand on it'),
 ('bill','The bill',['Nobody understands a dentist&rsquo;s bill. Touch a price, and the tooth it pays for lights up.'],'../bill/','Read the bill'),
