@@ -44,21 +44,25 @@ void main(){vec2 c=iA.xy;float g=sat((lifeAt(c)-iB.x)/iB.y);g=g*g*(3.-2.*g);vM=a
 export const plantFS=`
 in vec3 vW,vN,vC;in float vM,vY;out vec4 o;void main(){vec3 V=normalize(uEye-vW),N=normalize(vN);if(dot(N,V)<0.)N=-N;float pet=step(.2,vM)*step(vM,.5),disc=step(.9,vM),leaf=step(vM,.2);vec3 a=vC;if(disc>.5)a*=.6+.8*(vn(vW.xz*170.)*.6+vn(vW.xz*80.+vW.y*130.)*.4);
  float sh=shadow(vW+N*.012,.0010,.0010),nl=dot(N,uSun);float ao=mix(.45,1.,smoothstep(.0,.25,vY));vec3 c=a*(uSunC*(sat((nl+.3)/1.3)*sh+sat(-nl+.2)*.55*(pet+leaf*.7)*mix(sh,1.,.2))+uAmb*ao*(.86+.14*N.y)+uSunC*.10*sat(-N.y+.4)*ao);o=vec4(c,1.);}`
-export const fruitVS=`
-in vec3 aP0,aN0,aP1,aN1,aD;in vec4 aA,aB;uniform mat4 projectionMatrix,viewMatrix,modelMatrix;out vec3 vW,vN,vD,vA,vB;out float vT,vR;
-void main(){float r=smoothstep(.10,.75,lifeAt(modelMatrix[3].xz));vR=r;vD=aD;vA=aA.rgb;vB=aB.rgb;vT=aA.w;vec3 n=normalize(mix(aN1,aN0,r));vec4 w=modelMatrix*vec4(mix(aP1,aP0,r),1.);vW=w.xyz;vN=mat3(modelMatrix)*n;gl_Position=projectionMatrix*viewMatrix*w;}`
-export const fruitFS=`
-in vec3 vW,vN,vD,vA,vB;in float vT,vR;out vec4 o;uniform mat4 modelMatrix;
+const solid=`
 float v3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float s=0.;for(int k=0;k<8;k++){vec3 c=vec3(k&1,(k>>1)&1,(k>>2)&1);vec3 w=mix(1.-f,f,c);s+=w.x*w.y*w.z*h33(i+c).x;}return s;}
-vec4 cell(vec3 p){vec3 i=floor(p),f=fract(p);float a=9.,b=9.;vec3 ga=vec3(0),gb=vec3(0);for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){vec3 c=vec3(x,y,z);vec3 d=c+h33(i+c)-f;float q=dot(d,d);if(q<a){b=a;gb=ga;a=q;ga=d;}else if(q<b){b=q;gb=d;}}a=sqrt(a);b=sqrt(b);return vec4(normalize(ga)-normalize(gb),b-a);}
-void main(){vec3 V=normalize(uEye-vW),N=normalize(vN);if(dot(N,V)<0.&&vT<.5)N=-N;float n1=v3(vD*3.+3.),n2=v3(vD*9.),n3=v3(vD*46.);mat3 M=mat3(modelMatrix)/length(modelMatrix[0].xyz);
- float l=lifeAt(vW.xz);float r=smoothstep(.16,.84,l*1.5-.25+(n1-.5)*.55);vec3 a;float ro,ao=1.,co=0.;vec3 Ns=normalize(N+(vec3(v3(vW*30.),v3(vW*30.+9.),v3(vW*30.+5.))-.5)*.13);
- if(vT<.25){vec4 q=cell(vD*vec3(21.,21.,17.));float e=smoothstep(.0,.42,q.w);vec3 g=q.xyz*(1.-e)*e*1.2;N=normalize(N+M*(g-dot(g,normalize(vD))*normalize(vD))*.62);a=mix(vec3(.060,.105,.030),vec3(.150,.225,.060),e*.45+.7*(n1-.25)+.3*(n2-.4));a=mix(a,vec3(.27,.34,.13),smoothstep(.72,.80,n3)*.45);ro=.32;co=.5;ao=.72+.28*e;}
- else if(vT<.75){a=vA*(.95+.1*n3);ro=.34;co=.3;}else{a=vA*(.55+.9*(.6*n2+.4*v3(vD*vec3(9.,9.,30.))));ro=.42;co=.2;}
- vec3 s=sandC(vW.xz*1.0+vW.y*.7,length(uEye-vW)*uTex);a=mix(s,a,r);N=normalize(mix(Ns,N,r));ro=mix(.95,ro,r);co*=r;ao=mix(1.,ao,r);
- 
+vec4 cell(vec3 p){vec3 i=floor(p),f=fract(p);float a=9.,b=9.;vec3 ga=vec3(0),gb=vec3(0);for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){vec3 c=vec3(x,y,z);vec3 d=c+h33(i+c)-f;float q=dot(d,d);if(q<a){b=a;gb=ga;a=q;ga=d;}else if(q<b){b=q;gb=d;}}a=sqrt(a);b=sqrt(b);return vec4(normalize(ga)-normalize(gb),b-a);}`
+// the skin, worked out once and wrapped around
+export const skinFS=`
+in vec2 v;out vec4 o;uniform float uK;`+solid+`void main(){float t=(v.x-.5)*6.2831853,p=v.y*3.14159265;vec3 d=vec3(sin(p)*cos(t),sin(p)*sin(t),cos(p));if(uK<.5){vec4 q=cell(d*vec3(21.,21.,17.));float e=smoothstep(.0,.42,q.w);vec3 g=q.xyz*(1.-e)*e*1.2;o=vec4(g-dot(g,d)*d,e);}else o=vec4(v3(d*3.+3.),v3(d*9.),v3(d*46.),.6*v3(d*11.)+.4*v3(d*vec3(9.,9.,30.)));}`
+export const fruitVS=`
+in vec3 aP0,aN0,aP1,aN1,aD;in vec4 aA,aB;uniform mat4 projectionMatrix,viewMatrix,modelMatrix;out vec3 vW,vN,vD,vA;out float vT,vL;
+void main(){float l=lifeAt(modelMatrix[3].xz);vL=l;float r=smoothstep(.10,.75,l);vD=aD;vA=aA.rgb;vT=aA.w;vec3 n=normalize(mix(aN1,aN0,r));vec4 w=modelMatrix*vec4(mix(aP1,aP0,r),1.);vW=w.xyz;vN=mat3(modelMatrix)*n;gl_Position=projectionMatrix*viewMatrix*w;}`
+export const fruitFS=`
+in vec3 vW,vN,vD,vA;in float vT,vL;out vec4 o;uniform mat4 modelMatrix;uniform sampler2D uS0,uS1;
+void main(){vec3 V=normalize(uEye-vW),N=normalize(vN);if(dot(N,V)<0.&&vT<.5)N=-N;bool fl=vT>.25&&vT<.75;vec3 dd=normalize(vD);vec2 uv=vec2(atan(dd.y,dd.x)/6.2831853+.5,acos(clamp(dd.z,-1.,1.))/3.14159265);vec4 k=textureLod(uS1,uv,0.);if(fl)k=vec4(vn(vD.xz*1.3+3.),vn(vD.xz*3.1),vn(vD.xz*16.),0.);
+ float sz=length(modelMatrix[0].xyz);float sweep=dot(vW.xz-modelMatrix[3].xz,vec2(.55,-.35))/sz*.16+(k.x-.5)*.42;float r=smoothstep(.0,.55,vL*1.55-.42-sweep);r*=step(.0001,vL);
+ vec2 q=vW.xz*21.+vW.y*13.;vec3 Ns=normalize(N+(vec3(vn(q),vn(q+17.),vn(q+31.))-.5)*.13);vec3 a=vec3(0);float ro=.4,ao=1.,co=0.;vec3 Nr=N;
+ if(vT<.25){vec4 c=textureLod(uS0,uv,0.);Nr=normalize(N+mat3(modelMatrix)/sz*c.xyz*.62);a=mix(vec3(.060,.105,.030),vec3(.150,.225,.060),c.w*.45+.7*(k.x-.25)+.3*(k.y-.4));a=mix(a,vec3(.27,.34,.13),smoothstep(.72,.80,k.z)*.45);ro=.32;co=.5;ao=.72+.28*c.w;}
+ else if(fl){a=vA*(.95+.1*k.z);ro=.34;co=.3;}else{a=vA*(.55+.9*k.w);ro=.42;co=.2;}
+ vec3 s=sandC(vW.xz+vW.y*.7,length(uEye-vW)*uTex);a=mix(s,a,r);N=normalize(mix(Ns,Nr,r));ro=mix(.95,ro,r);co*=r;ao=mix(1.,ao,r);
  float sh=shadow(vW+N*.02,.0014,.0016),nl=max(dot(N,uSun),0.);float low=mix(.55,1.,smoothstep(.0,.55,vW.y-sandT(vW.xz)));vec3 bounce=uSunC*vec3(.62,.58,.53)*.17*sat(.6-N.y);
- float so=vT>.25&&vT<.75?.22*r:0.;vec3 c=a*(uSunC*(nl*(1.-so)+so*sat((dot(N,uSun)+.7)/1.5))*sh+uAmb*ao*low*(.78+.22*N.y)+bounce*low);
+ float so=fl?.22*r:0.;vec3 c=a*(uSunC*(nl*(1.-so)+so*sat((dot(N,uSun)+.7)/1.5))*sh+uAmb*ao*low*(.78+.22*N.y)+bounce*low);
  vec3 H=normalize(uSun+V);float a2=ro*ro*ro*ro,nh=max(dot(N,H),0.),D=a2/(PI*pow(nh*nh*(a2-1.)+1.,2.));c+=uSunC*nl*sh*min(D,20.)*.045*.25*ao*r;vec3 R=reflect(-V,N);c+=uAmb*(.04+.96*pow(1.-max(dot(N,V),0.),5.))*(.4+co)*sat(R.y+.3)*ao*r;o=vec4(c,1.);}`
 export const finalFS=`in vec2 v;out vec4 o;uniform sampler2D t;uniform float uTime,uExp;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
