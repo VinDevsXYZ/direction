@@ -82,7 +82,7 @@ export const post={
   vec2 hz=ht<.002?vec2(0.):vec2(n(q*vec2(17.,9.)+vec2(0.,-uTime*1.15))-.5,n(q*vec2(13.,11.)+vec2(5.,-uTime*1.5))-.5)+.45*vec2(n(q*vec2(44.,20.)+vec2(3.,-uTime*2.6))-.5,n(q*vec2(38.,24.)+vec2(8.,-uTime*2.9))-.5);vec2 of=hz*ht*vec2(.0115,.0145)-F.xy*.033;vec2 a=v+of;
   float sp=min(ht*.03+length(F.xy)*.04,.05);vec3 c=vec3(pick(a+of*sp).r,pick(a).g,pick(a-of*sp).b);if(uShp>0.){vec2 e=.75/vec2(textureSize(t,0));vec3 m=(texture(t,a+vec2(e.x,0)).rgb+texture(t,a-vec2(e.x,0)).rgb+texture(t,a+vec2(0,e.y)).rgb+texture(t,a-vec2(0,e.y)).rgb)*.25;c+=clamp((c-m)*uShp*2.4,-c*.35,c*.35);}c+=texture(b,a).rgb*uBl;
   if(uRay>0.){vec2 z=a,s=(uSS-a)/20.*.8;float k=1.;vec3 r=vec3(0);z+=s*h(gl_FragCoord.xy);for(int i=0;i<20;i++){r+=min(texture(b,z).rgb,vec3(2.5))*k;k*=.93;z+=s;}c+=r/20.*uRay;}
-  vec2 we=1.6/vec2(textureSize(wb,0));float sd=(texture(wb,v).a*2.+texture(wb,v+we).a+texture(wb,v-we).a+texture(wb,v+vec2(we.x,-we.y)).a+texture(wb,v+vec2(-we.x,we.y)).a)/6.;sd=smoothstep(0.,.115,sd);c*=(1.-.66*sd)/(1.+sd*2.1*dot(c,vec3(.3,.6,.1)));
+  vec2 we=1.6/vec2(textureSize(wb,0));float sd=(texture(wb,v).a*2.+texture(wb,v+we).a+texture(wb,v-we).a+texture(wb,v+vec2(we.x,-we.y)).a+texture(wb,v+vec2(-we.x,we.y)).a)/6.;sd=smoothstep(0.,.115,sd)*mix(.42,1.,uDk);c*=(1.-.66*sd)/(1.+sd*2.1*dot(c,vec3(.3,.6,.1)));
   vec2 u=v-.5;c*=1.-dot(u,u)*mix(.62,1.05,uDk);c=agx(c*uExp);
   vec2 wo=of*1.35;float wr=texture(w,v+wo*(1.+sp*1.6)).a,wg=texture(w,v+wo).a,wl=texture(w,v+wo*(1.-sp*1.6)).a;c=mix(c,uInk,vec3(wr,wg,wl));
   c+=(h(gl_FragCoord.xy+fract(uTime)*61.)-.5)*.020;o=vec4(clamp(c,0.,1.),1.);}`.replace('float h(vec2 p)','float sat1(float x){return clamp(x,0.,1.);}float h(vec2 p)')}
