@@ -3,7 +3,7 @@ from PIL import Image
 from scipy.ndimage import distance_transform_edt as edt
 O='out/';R=lambda n:np.array(Image.open(O+n+'.png').convert('RGBA')).astype(np.float32);rows=[]
 def feather(a,p=.06,k=.85):                                      # a shadow never ends in a straight line
-    h,w=a.shape[:2];y=np.minimum(np.arange(h),np.arange(h)[::-1])/(h*p);x=np.minimum(np.arange(w),np.arange(w)[::-1])/(w*p);m=np.clip(np.minimum(y[:,None],x[None]),0,1);m=m*m*(3-2*m);s=(a[...,:3].max(2)<14)&(a[...,3]<250);a[...,3]=np.where(s|(a[...,3]<200),a[...,3]*m*k,a[...,3]);return a
+    h,w=a.shape[:2];y=np.minimum(np.arange(h),np.arange(h)[::-1])/(h*p);x=np.minimum(np.arange(w),np.arange(w)[::-1])/(w*p);m=np.clip(np.minimum(y[:,None],x[None]),0,1);m=m*m*(3-2*m);v=np.clip((a[...,3]-215)/38,0,1);v=np.where(a[...,:3].max(2)<14,0,v);a[...,3]*=v+(1-v)*m*k;return a
 S=lambda a,n,q:(Image.fromarray(np.clip(a+.5,0,255).astype('uint8')).save('web/'+n,quality=q,method=6,exact=False),print(n,os.path.getsize('web/'+n)//1024,'KB'))
 VS_=[v for v in(1,2) if os.path.exists(O+f'v{v}_id_r2.png')]
 for v in VS_:
