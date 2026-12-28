@@ -8,17 +8,17 @@ for d in glob.glob('/home/claude/direction/life/a/*'):
 os.makedirs(D+'a/'+h,exist_ok=True)
 for f in F:shutil.copy(f,D+'a/'+h+'/')
 W=[('ink','INK',['A consultancy that advises Saudi Aramco and the Ministry of Culture. I built their site and have kept it running since 2023.'],'https://ink.sa','Visit it'),
+('part','The part',['Change the size and watch the steel fold. You see the finished part and its price before you call the factory.'],'../price/','Fold it'),
 ('engines','Six engines',['They fire together and one opens late. The eye can&rsquo;t catch it. Slow time down, and it can.'],'valve/','Fire them'),
 ('avocados','Avocados',['Good fruit rots on the wrong shelf. This sends each crate where it can still be sold.','Thrown away before: 11.3%. After: 1.1%, over 1,000 simulated mornings.'],'fruit/','Send the crates'),
 ('court','The court',['You book a tennis court without knowing where the sun will be. Here you stand on it first, at the hour you want.'],'../court/','Stand on it'),
-('bill','The bill',['Nobody understands a dentist&rsquo;s bill. Touch a price, and the tooth it pays for lights up.'],'../bill/','Read the bill'),
-('part','The part',['Change the size and watch the steel fold. You see the finished part and its price before you call the factory.'],'../price/','Fold it')]
+('bill','The bill',['Nobody understands a dentist&rsquo;s bill. Touch a price, and the tooth it pays for lights up.'],'../bill/','Read the bill')]
 o=''
 for k,n,p,u,g in W:
     a=cv2.imread(f'web/{k}.webp');r=f'{a.shape[1]}/{a.shape[0]}';ext=u.startswith('http');at=f'href="{u}" target="_blank" rel="noopener"' if ext else f'href="{u}" data-of="{k}" data-name="{n}"'
     o+=f'<section class="work"><a class="pic" data-img="{k}" style="--r:{r}" {at} aria-label="{n}" tabindex="-1"></a><div class="say"><h2 data-w>{n}</h2>'+''.join(f'<p data-w>{x}</p>' for x in p)+f'<p class="go" data-w><a {at}>{g}</a></p></div><div class="name" data-w="name" aria-hidden="true">{n}</div></section>\n'
 P=''.join('<path class="p" d="M0 -5C6.6 -12 8.6 -26 5.2 -38C3.4 -43 -3.4 -43 -5.2 -38C-8.6 -26 -6.6 -12 0 -5Z"/>' for _ in range(13))
-s=open('src/index.html').read().replace('__CSS__',open('src/style.css').read().replace('\n','')).replace('__WORK__',o).replace('__PETALS__',P).replace('__A__',f'a/{h}/');open(D+'index.html','w').write(s)
+s=open('src/index.html').read().replace('__CV__',open('src/cv.html').read()).replace('__CSS__',open('src/style.css').read().replace('\n','')).replace('__WORK__',o).replace('__PETALS__',P).replace('__A__',f'a/{h}/');open(D+'index.html','w').write(s)
 for n in('fruit','valve'):
     shutil.copytree('/home/claude/direction/'+n,D+n,dirs_exist_ok=True)
     for f in('index.html','app.js'):
