@@ -2,17 +2,18 @@
 import subprocess,hashlib,shutil,glob,os,re,cv2
 B='/home/claude/build/mirage/';D='/home/claude/direction/life/';os.chdir(B)
 subprocess.run([B+'../life/node_modules/.bin/esbuild','src/main.js','--bundle','--minify','--format=iife','--target=es2020','--outfile=out/app.js','--log-level=error'],check=True)
-F=sorted(glob.glob('web/*.webp')+glob.glob('web/*.woff2'))+['src/AMS-icon.svg','web/Ahmed-Alshafee-CV.pdf','out/app.js'];h=hashlib.sha1(b''.join(open(f,'rb').read() for f in F)).hexdigest()[:8]
-for d in glob.glob('/home/claude/direction/life/a/*'):
-    if re.fullmatch(r'/home/claude/direction/life/a/[0-9a-f]{8}',d) and not d.endswith(h):shutil.rmtree(d)
+F=sorted(glob.glob('web/*.webp')+glob.glob('web/*.woff2'))+['src/AMS-icon.svg','out/app.js'];h=hashlib.sha1(b''.join(open(f,'rb').read() for f in F)).hexdigest()[:8]
+old=sorted((d for d in glob.glob('/home/claude/direction/life/a/*') if re.fullmatch(r'/home/claude/direction/life/a/[0-9a-f]{8}',d) and not d.endswith(h)),key=os.path.getmtime)
+for d in old[:-2]:shutil.rmtree(d) # pages already open keep their files
+shutil.copy('web/Ahmed-Alshafee-CV.pdf',D+'Ahmed-Alshafee-CV.pdf');shutil.copy('web/card.jpg',D+'card.jpg')
 os.makedirs(D+'a/'+h,exist_ok=True)
 for f in F:shutil.copy(f,D+'a/'+h+'/')
 W=[('ink','INK',['A consultancy that advises Saudi Aramco and the Ministry of Culture. I built their site and have kept it running since 2023.'],'https://ink.sa','Visit it'),
-('part','The part',['Change the size and watch the steel fold. You see the finished part and its price before you call the factory.'],'../price/','Fold it'),
+('part','The part',['Change the size and watch the steel fold. You see the finished part and its price before you call the factory.'],'/price/','Fold it'),
 ('engines','Six engines',['They fire together and one opens late. The eye can&rsquo;t catch it. Slow time down, and it can.'],'valve/','Fire them'),
 ('avocados','Avocados',['Good fruit rots on the wrong shelf. This sends each crate where it can still be sold.','Thrown away before: 11.3%. After: 1.1%, over 1,000 simulated mornings.'],'fruit/','Send the crates'),
-('court','The court',['You book a tennis court without knowing where the sun will be. Here you stand on it first, at the hour you want.'],'../court/','Stand on it'),
-('bill','The bill',['Nobody understands a dentist&rsquo;s bill. Touch a price, and the tooth it pays for lights up.'],'../bill/','Read the bill')]
+('court','The court',['You book a tennis court without knowing where the sun will be. Here you stand on it first, at the hour you want.'],'/court/','Stand on it'),
+('bill','The bill',['Nobody understands a dentist&rsquo;s bill. Touch a price, and the tooth it pays for lights up.'],'/bill/','Read the bill')]
 o=''
 for k,n,p,u,g in W:
     a=cv2.imread(f'web/{k}.webp');r=f'{a.shape[1]}/{a.shape[0]}';ext=u.startswith('http');at=f'href="{u}" target="_blank" rel="noopener"' if ext else f'href="{u}" data-of="{k}" data-name="{n}"'
