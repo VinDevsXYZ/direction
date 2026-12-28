@@ -2,7 +2,7 @@
 import subprocess,hashlib,shutil,glob,os,re,cv2
 B='/home/claude/build/mirage/';D='/home/claude/direction/life/';os.chdir(B)
 subprocess.run([B+'../life/node_modules/.bin/esbuild','src/main.js','--bundle','--minify','--format=iife','--target=es2020','--outfile=out/app.js','--log-level=error'],check=True)
-F=sorted(glob.glob('web/*.webp')+glob.glob('web/*.woff2'))+['out/app.js'];h=hashlib.sha1(b''.join(open(f,'rb').read() for f in F)).hexdigest()[:8]
+F=sorted(glob.glob('web/*.webp')+glob.glob('web/*.woff2'))+['web/Ahmed-Alshafee-CV.pdf','out/app.js'];h=hashlib.sha1(b''.join(open(f,'rb').read() for f in F)).hexdigest()[:8]
 for d in glob.glob('/home/claude/direction/life/a/*'):
     if re.fullmatch(r'/home/claude/direction/life/a/[0-9a-f]{8}',d) and not d.endswith(h):shutil.rmtree(d)
 os.makedirs(D+'a/'+h,exist_ok=True)
