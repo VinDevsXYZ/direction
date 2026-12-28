@@ -1,0 +1,36 @@
+// Cartons are photographs of a 3D model: the same 18 fruits at four ages, blended fruit by fruit, so each one ripens on its own.
+import META from './meta.json';
+import { FRUIT } from './plan';
+export type Carton = { x: number; y: number; s: number; v: number; flip: boolean; alpha: number; ripe: Float32Array; here: Float32Array; beam: number; seed: number };
+export type Table = { x: number; y: number; w: number; h: number; tall: boolean };
+const VS = `#version 300 es
+in vec2 p;uniform vec4 uR;uniform vec2 uV;out vec2 u;void main(){u=p;vec2 q=(uR.xy+p*uR.zw)/uV*2.-1.;gl_Position=vec4(q.x,-q.y,0.,1.);}`;
+const FC = `#version 300 es
+precision highp float;precision highp int;in vec2 u;out vec4 o;uniform sampler2D uE,uF,uA,uI;uniform float r[${FRUIT}],h[${FRUIT}];uniform float uAl,uFl,uBeam,uSeed;uniform vec4 uC;uniform vec3 uY,uH;
+float hs(float n){return fract(sin(n*12.9898+uSeed*78.233)*43758.5453);}
+float pr(vec2 g){ivec2 c=clamp(ivec2(floor(g)),ivec2(0),ivec2(5,2));return h[c.y*6+c.x];}
+void main(){vec2 t=vec2(uFl>.5?1.-u.x:u.x,u.y),k0=vec2(.25,1./(3.*uH.x)),gx=dFdx(t)*k0,gy=dFdy(t)*k0;vec2 g=vec2((t.x-uC.x)/uC.y*6.,(t.y-uC.z)/uC.w*3.),f=g-.5,k=smoothstep(.2,.8,fract(f));f=floor(f)+.5;
+ float m=mix(mix(pr(f),pr(f+vec2(1,0)),k.x),mix(pr(f+vec2(0,1)),pr(f+vec2(1,1)),k.x),k.y);vec4 c=mix(texture(uE,t),texture(uF,t),m);vec3 id=texture(uI,t).rgb*255.;
+ for(int q=0;q<3;q++){float y=(t.y-uY[q])/uH.x;if(y<0.||y>1.)continue;int i=int(id[q]/30.+.5)-1;if(i<0||i>5)continue;i+=q*6;float a=clamp(r[i],0.,3.),b=min(floor(a),2.),w=a-b;vec2 e=vec2(t.x,clamp(y,.002,.998)+float(q))/vec2(4.,3.);vec4 z=mix(textureGrad(uA,e+vec2(b*.25,0.),gx,gy),textureGrad(uA,e+vec2((b+1.)*.25,0.),gx,gy),w);z.rgb*=.90+.22*hs(float(i));z*=h[i];c=z+c*(1.-z.a);}
+ if(uBeam>=0.){float d=t.x-uBeam*1.3+.15,l=exp(-d*d*900.),tr=smoothstep(0.,-.35,d)*step(d,0.);c.rgb+=c.a*(vec3(1.,.55,.12)*l*.95+vec3(1.,.5,.1)*tr*.10);}
+ o=c*uAl;}`;
+const FT = `#version 300 es
+precision highp float;in vec2 u;out vec4 o;uniform sampler2D uE;void main(){o=texture(uE,u);}`;
+export async function start(cv: HTMLCanvasElement, base: string, tall: boolean, step: (n: number) => void) {
+  const gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false })!; if (!gl) throw new Error('no webgl2');
+  const mk = (f: string) => { const p = gl.createProgram()!; for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, f]] as const) { const h = gl.createShader(t)!; gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)!); gl.attachShader(p, h); } gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); const u: Record<string, WebGLUniformLocation> = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(p, i)!; u[a.name.replace('[0]', '')] = gl.getUniformLocation(p, a.name)!; } return { p, u }; };
+  const C = mk(FC), T = mk(FT); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  let done = 0; const tex = async (n: string, id = false) => { const r = await fetch(base + n); if (!r.ok) throw new Error(n); const b = await createImageBitmap(await r.blob(), { premultiplyAlpha: id ? 'none' : 'premultiply', colorSpaceConversion: 'none' }); const t = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !id); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b); if (!id) gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, id ? gl.NEAREST : gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, id ? gl.NEAREST : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); step(++done / 9); return t; };
+  const [table, ...v] = await Promise.all([tex(tall ? 'tall.webp' : 'wide.webp'), ...[1, 2].map((n) => Promise.all([tex(`e${n}.webp`), tex(`f${n}.webp`), tex(`a${n}.webp`), tex(`i${n}.png`, true)]))]) as unknown as [WebGLTexture, WebGLTexture[], WebGLTexture[]];
+  const bind = (u: any, n: string, t: WebGLTexture, i: number) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u[n], i); };
+  return { tall, draw(w: number, h: number, tables: Table[], cartons: Carton[]) { gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(T.p); gl.uniform2f(T.u.uV, w, h); bind(T.u, 'uE', table, 0); for (const t of tables) { gl.uniform4f(T.u.uR, t.x, t.y, t.w, t.h); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    gl.useProgram(C.p); const u = C.u; gl.uniform2f(u.uV, w, h); gl.uniform4f(u.uC, ...(META.cell as [number, number, number, number])); let last = -1;
+    for (const c of [...cartons].sort((a, b) => a.y - b.y)) { if (c.alpha <= 0) continue; if (last !== c.v) { last = c.v; const q = v[c.v]; bind(u, 'uE', q[0], 0); bind(u, 'uF', q[1], 1); bind(u, 'uA', q[2], 2); bind(u, 'uI', q[3], 3); const m = META.rows[c.v]; gl.uniform3f(u.uY, m[0], m[1], m[2]); gl.uniform3f(u.uH, m[3], 0, 0); }
+      const W = META.w * c.s, H = META.h * c.s; gl.uniform4f(u.uR, c.x - W / 2, c.y - H / 2, W, H); gl.uniform1f(u.uAl, c.alpha); gl.uniform1f(u.uFl, c.flip ? 1 : 0); gl.uniform1f(u.uBeam, c.beam); gl.uniform1f(u.uSeed, c.seed); gl.uniform1fv(u.r, c.ripe); gl.uniform1fv(u.h, c.here); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } } };
+}
+/** Where every spoiled fruit comes to rest: each one rolls to the lowest free spot near where it fell. */
+export function heap(n: number, w: number, r: number, seed: number) { const out: { x: number; y: number; a: number }[] = []; let q = seed; const rnd = () => ((q = (q * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < n; i++) { const c: [number, number][] = [], d = 2 * r * 0.93, bx = w / 2 + (rnd() + rnd() - 1) * w * 0.42; for (let k = 0; k < 14; k++) c.push([r + rnd() * (w - 2 * r), r]);
+    for (let a = 0; a < out.length; a++) { const A = out[a]; for (const wx of [r, w - r]) { const dx = wx - A.x; if (Math.abs(dx) < d) c.push([wx, A.y + Math.sqrt(d * d - dx * dx)]); } if (A.y < d + r) { const s = Math.sqrt(Math.max(0, d * d - (A.y - r) ** 2)); c.push([A.x + s, r], [A.x - s, r]); } for (let b = 0; b < a; b++) { const B = out[b], dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy); if (L > 2 * d || L < 1e-3) continue; const m = Math.sqrt(d * d - (L * L) / 4); let px = -dy / L, py = dx / L; if (py < 0) { px = -px; py = -py; } c.push([(A.x + B.x) / 2 + px * m, (A.y + B.y) / 2 + py * m]); } }
+    let best = Infinity, at: [number, number] = [w / 2, r]; for (const [x, y] of c) { if (x < r - 0.01 || x > w - r + 0.01 || y < r - 0.01) continue; if (out.some((o) => (o.x - x) ** 2 + (o.y - y) ** 2 < d * d - 0.05)) continue; const v = y + Math.abs(x - bx) * 0.32; if (v < best) { best = v; at = [x, y]; } } out.push({ x: at[0], y: at[1], a: rnd() * 6.28 }); } return out; }

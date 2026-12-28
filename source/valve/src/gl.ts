@@ -105,8 +105,8 @@ void main(){if(uK<.5){ // gas in a channel: vq = along, across, start of this pi
   // white-hot middle: a ragged tongue, a different length every instant
   float cl=(40.+30.*ns(vec3(sd+3.,T*9.,2.))+16.*ns(vec3(sd+9.,T*28.,6.))),cs=d/cl,cx=q.x+(ns(vec3(d*.07-T*19.,sd,T*5.))-.5)*7.*cs;float cw=7.6*(1.-.55*cs)*(1.+(ns(vec3(d*.13-T*26.,cx>0.?1.:9.,sd))-.5)*.75);
   float core=exp(-pow(abs(cx)/max(cw,1.4),2.)*1.35)*(1.-smoothstep(.45,1.12,cs+(f3-.5)*.55))*lip;
-  c+=vec3(1.15,1.30,1.45)*core*(.70+.65*f3)+vec3(.18,.46,1.)*exp(-pow(cx/(cw*2.1),2.))*(1.-smoothstep(.6,1.5,cs))*.55*lip;
-  c+=vec3(.012,.04,.21)*exp(-(x*x)/700.)*exp(-pow((d-34.)/52.,2.))*smoothstep(-2.,30.,d)*.7;c*=at;}
+  core*=1.-.55*up*(1.-smoothstep(-14.,8.,d));c+=vec3(1.15,1.30,1.45)*core*(.70+.65*f3)+vec3(.18,.46,1.)*exp(-pow(cx/(cw*2.1),2.))*(1.-smoothstep(.6,1.5,cs))*.55*lip;
+  c+=vec3(.010,.032,.17)*exp(-(x*x)/420.)*exp(-pow((d-44.)/46.,2.))*smoothstep(6.,40.,d)*.6;c*=at;}
  if(uSpace>0.){float T=uT*1.45,w=(22.+d*.62)*(.93+.14*ns(vec3(d*.02-T*8.,x>0.?2.:9.,T*3.))),a=x/w,k=fb(vec3(a*6.5+sd,d*.012-T*7.5,T*2.4)),m=1.-abs(2.*ns(vec3(a*15.+sd,d*.016-T*12.,T*3.))-1.);c+=(vec3(.16,.34,1.)*exp(-a*a*2.4)*exp(-d*.0085)*.55+vec3(.5,.7,1.)*exp(-pow(x/(6.+d*.10),2.))*exp(-d*(.022+.014*ns(vec3(T*11.,2.,sd))))*.75)*smoothstep(-3.,3.,d)*(.30+1.05*k+.45*m*m)*uSpace;}
  c*=uI;float pf=uA.w;if(pf>0.){float w=20.+d*mix(.18,.62,uSpace);float a=x/w;c+=vec3(.62,.70,.78)*exp(-a*a*2.)*smoothstep(-2.,8.,d)*exp(-d*.012)*pf*(.06+.55*fb(vec3(x*.035,vo.z*.022+uT*2.6,uT*.5)));}
  float ed=1.-vq.y*vq.y;c*=ed*ed*(1.-smoothstep(.72,1.,d/uL));vec3 q=c/(1.+.42*max(c.r,max(c.g,c.b)));q=pow(max(q,vec3(0)),vec3(1./1.75));q*=smoothstep(0.,.20,max(q.r,max(q.g,q.b)));o=vec4(q,0.);}`;

@@ -17,6 +17,7 @@ COPY pan /usr/share/nginx/html/pan
 COPY away /usr/share/nginx/html/away
 COPY thread /usr/share/nginx/html/thread
 COPY valve /usr/share/nginx/html/valve
+COPY fruit /usr/share/nginx/html/fruit
 COPY img /usr/share/nginx/html/img
 COPY fonts /usr/share/nginx/html/fonts
 EXPOSE 80

@@ -1,0 +1,17 @@
+{
+  "name": "fruit",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@fontsource-variable/source-sans-3": "^6.0.0",
+    "@fontsource/rajdhani": "^6.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0"
+  }
+}
