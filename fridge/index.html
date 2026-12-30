@@ -150,7 +150,7 @@ function plan(){
   $('sum').innerHTML=money(Object.values(FOOD).reduce((a,f)=>a+f[2],0))}
 function draw(){
   for(const f in foods){const d=dayOf(f),l=late(f),k=FOOD[f][1],el=foods[f];
-    const o=l>0?1:cl((d-t)/.35),w=l>0?cl((t-k)/.8):0;el.style.opacity=o;if(el.w)el.w.style.opacity=w;
+    const o=l>0?1:cl((d-t)/.35),w=l>0?cl((t-k)/.8):0;el.style.opacity=o;if(el.w){el.w.style.opacity=w;el.f.style.opacity=cl(2-2*w)}
     const there=o>.5;el.hit.hidden=!there;const past=l>0&&w>.6,g=tags[f];
     g.className='tag'+(past?' late':'')+((past&&t>4.6)||(open===f&&there)?' on':'');
     const a=past?'past its best':`good until ${k>5?'next week':DAY[k-1]}`;const txt=`${FOOD[f][0]}<small>${a}</small>`;if(g._t!==txt&&(g.classList.contains('on')||!g._t)){g.innerHTML=txt;g._t=txt;el.hit.setAttribute('aria-label',`${FOOD[f][0]}, ${a}, planned for ${DAY[d-1]}`)}}
