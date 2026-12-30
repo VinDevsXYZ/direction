@@ -11,10 +11,11 @@
 <meta property="og:image" content="https://direction.vindevs.xyz/fridge/a/share.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='2' width='18' height='28' rx='4' fill='%23e1171e'/%3E%3Cpath d='M7 12h18M11 6v3M11 15v6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="a/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="a/empty.webp" as="image">
+<link rel="preload" href="a/full.webp" as="image">
 <style>
 @font-face{font-family:Jakarta;src:url(a/jakarta.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:Inter;src:url(a/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@view-transition{navigation:auto}::view-transition-group(fridge){animation-duration:.7s;animation-timing-function:cubic-bezier(.3,.75,.2,1)}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
 :root{color-scheme:light;--cream:#fbf8f1;--grey:#f3f1ec;--line:#e9e6de;--ink:#2a2e3f;--ink2:#5c6070;--red:#e1171e;--red2:#c21218;--green:#2f7a1c;--late:#8a5a2b;--yel:#fdd92b;--ease:cubic-bezier(.25,.8,.25,1)}
 html{background:var(--cream);-webkit-text-size-adjust:100%}
@@ -24,9 +25,11 @@ button,input{font:inherit;color:inherit}button{background:none;border:0;padding:
 h1,h2{font-family:Jakarta,sans-serif;letter-spacing:-.025em;text-wrap:balance;word-spacing:.07em}
 .wrap{--h:clamp(600px,calc(100svh - 48px),940px);display:grid;grid-template-columns:auto minmax(420px,540px);gap:clamp(32px,4vw,72px);justify-content:center;padding:24px clamp(20px,3vw,48px)}
 .left{--ph:calc(var(--h) - 92px);width:calc(var(--ph)*1280/1500);max-width:50vw;position:sticky;top:24px;align-self:start;background:#fff;border-radius:28px;box-shadow:0 2px 4px rgba(60,50,30,.05),0 18px 50px rgba(60,50,30,.12);overflow:hidden}
-.pic{position:relative;aspect-ratio:1280/1500;background:#6d5b4d;overflow:hidden;isolation:isolate}
+.pic{view-transition-name:fridge;position:relative;aspect-ratio:1280/1500;background:#6d5b4d;overflow:hidden;isolation:isolate}
 .pic img{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.pic{border-radius:28px 28px 0 0}
 .pic>img{inset:0;width:100%;height:100%}.pic>.side{display:none;width:22.66%}.pic>.side.l{left:-22.5%}.pic>.side.r{left:99.84%}
+.pic>#full{z-index:2;transition:opacity .25s}
 .food{position:absolute;inset:0;transition:opacity .35s linear;pointer-events:none}
 .live .food{transition:none}
 .hit{position:absolute;border-radius:14px;z-index:3}
@@ -72,7 +75,7 @@ h2{font-size:23px;font-weight:300;line-height:1.2}h2 b{font-weight:800}
  .wrap{display:block;padding:0 0 28px;max-width:640px;margin:auto}
  .left{width:100%;max-width:none;position:sticky;top:0;z-index:10;border-radius:0 0 24px 24px;box-shadow:0 10px 30px rgba(60,50,30,.14)}
  .left{background:#6d5b4d}.pic{--w:min(100vw,640px,calc(46svh*1280/1500));width:var(--w);margin:auto}.bar{height:76px;background:#fff}
- .pic{overflow:visible}.pic>.side{display:block}.tag{padding:3px 9px;line-height:1.2}.stick{left:-24px;top:8px;width:88px}.stick b{font-size:21px}
+ .pic{overflow:visible;border-radius:0}.pic>.side{display:block}.tag{padding:3px 9px;line-height:1.2}.stick{left:-24px;top:8px;width:88px}.stick b{font-size:21px}
  .right{min-height:0;padding:24px 16px 0}h1{font-size:33px}
  .sheet{margin-inline:-4px;padding:18px 12px;border-radius:24px}.week{--r:100px;grid-template-columns:46px 1fr}.meal{grid-template-columns:62px minmax(0,1fr) 44px;gap:11px;padding:0 0 0 4px}.mvs{flex-direction:column;gap:0}
  .ing{flex-direction:column}
@@ -87,7 +90,7 @@ h2{font-size:23px;font-weight:300;line-height:1.2}h2 b{font-weight:800}
 <body>
 <main class="wrap">
  <section class="left" aria-label="Your fridge through the week">
-  <div class="pic" id="pic"><img class="side l" src="a/sideL.webp" alt=""><img class="side r" src="a/sideR.webp" alt=""><img src="a/empty.webp" alt="An open fridge in a family kitchen, with the food you would order this week." width="1280" height="1500">
+  <div class="pic" id="pic"><img class="side l" src="a/sideL.webp" alt=""><img class="side r" src="a/sideR.webp" alt=""><img src="a/empty.webp" alt="An open fridge in a family kitchen, with the food you would order this week." width="1280" height="1500"><img id="full" src="a/full.webp" alt="" fetchpriority="high">
    <div class="stick" id="stick" aria-hidden="true"><b id="s1">8 of 10</b><span>eaten</span></div></div>
   <div class="bar"><button class="sq" id="prev" aria-label="One day back"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
    <div class="when"><output id="day" for="t">Monday morning</output><input type="range" id="t" min="0" max="5" step="0.01" value="0" aria-label="Day of the week"></div>
@@ -166,7 +169,9 @@ $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('fresh').onclick=()=>{const all=score()===10;order=all?[...START]:['salmon','wrap','pasta','curry','soup'];bought=false;stop();plan();draw();if(!all){t=0;draw();play(5,5.5)}else play(5,.8)};
 $('buy').onclick=()=>{bought=!bought;plan();$('say').textContent=bought?'In your basket for Monday morning.':'You can change the week again.'};
 plan();draw();
-Promise.all([...pic.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0)).then(()=>{if(t===0&&!tw&&!drag)setTimeout(()=>{if(t===0&&!tw&&!drag)play(5,6)},900)});
+const shown=new Promise(r=>document.prerendering?document.addEventListener('prerenderingchange',r,{once:true}):r());
+const uncover=()=>{const f=$('full');if(f){f.style.opacity=0;setTimeout(()=>f.remove(),300)}};
+Promise.all([shown,...[...pic.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0)]).then(()=>{uncover();if(t===0&&!tw&&!drag)setTimeout(()=>{if(t===0&&!tw&&!drag)play(5,6)},900)});
 </script>
 </body>
 </html>
