@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next week's fridge - Ahmed Alshafee</title>
+<meta name="description" content="Move your dinners around and see which food gets eaten in time, before you order it.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf8f1">
+<meta property="og:title" content="See what gets eaten before you order it">
+<meta property="og:image" content="https://direction.vindevs.xyz/fridge/a/share.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='2' width='18' height='28' rx='4' fill='%23e1171e'/%3E%3Cpath d='M7 12h18M11 6v3M11 15v6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="a/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="a/empty.webp" as="image">
+<style>
+@font-face{font-family:Jakarta;src:url(a/jakarta.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Inter;src:url(a/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+:root{color-scheme:light;--cream:#fbf8f1;--grey:#f3f1ec;--line:#e9e6de;--ink:#2a2e3f;--ink2:#5c6070;--red:#e1171e;--red2:#c21218;--green:#2f7a1c;--late:#8a5a2b;--yel:#fdd92b;--ease:cubic-bezier(.25,.8,.25,1)}
+html{background:var(--cream);-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 Inter,system-ui,sans-serif;color:var(--ink);min-height:100svh;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2f6fb5;outline-offset:3px}
+h1,h2{font-family:Jakarta,sans-serif;letter-spacing:-.025em;text-wrap:balance;word-spacing:.07em}
+.wrap{--h:clamp(600px,calc(100svh - 48px),940px);display:grid;grid-template-columns:auto minmax(420px,540px);gap:clamp(32px,4vw,72px);justify-content:center;padding:24px clamp(20px,3vw,48px)}
+.left{--ph:calc(var(--h) - 92px);width:calc(var(--ph)*1280/1500);max-width:50vw;position:sticky;top:24px;align-self:start;background:#fff;border-radius:28px;box-shadow:0 2px 4px rgba(60,50,30,.05),0 18px 50px rgba(60,50,30,.12);overflow:hidden}
+.pic{position:relative;aspect-ratio:1280/1500;background:#6d5b4d;overflow:hidden;isolation:isolate}
+.pic img{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.pic>img{inset:0;width:100%;height:100%}.pic>.side{display:none;width:22.66%}.pic>.side.l{left:-22.5%}.pic>.side.r{left:99.84%}
+.food{position:absolute;inset:0;transition:opacity .35s linear;pointer-events:none}
+.live .food{transition:none}
+.hit{position:absolute;border-radius:14px;z-index:3}
+.hit:focus-visible{outline-color:#fff;box-shadow:0 0 0 6px #2f6fb5}
+.tag{position:absolute;z-index:4;background:#fff;border-radius:10px;padding:5px 11px;font-size:16px;line-height:1.3;font-weight:600;white-space:nowrap;box-shadow:0 4px 16px rgba(20,16,10,.28);pointer-events:none;transform:translateX(-50%);opacity:0;transition:opacity .2s}
+.tag.on{opacity:1}.tag small{display:block;font-size:16px;font-weight:450;color:var(--ink2)}.tag.late small{color:var(--late)}
+.stick{position:absolute;left:3%;top:3.2%;z-index:5;width:clamp(92px,19%,122px);aspect-ratio:1;border-radius:50% 50% 50% 8px;background:var(--yel);display:grid;place-content:center;text-align:center;font-family:Jakarta;line-height:1.05;transform:rotate(-5deg);box-shadow:0 6px 18px rgba(20,16,10,.22)}
+.stick b{font-size:clamp(23px,2.1vw,30px);font-weight:800;letter-spacing:-.03em}.stick span{font-size:16px;font-weight:650;margin-top:3px}
+.stick.pop{animation:pop .45s var(--ease)}@keyframes pop{40%{transform:rotate(-9deg) scale(1.13)}}
+.bar{height:92px;display:grid;grid-template-columns:48px 1fr 48px;gap:16px;align-items:center;padding:0 22px}
+.sq{width:48px;height:48px;border-radius:12px;background:var(--grey);display:grid;place-items:center;transition:background .15s}.sq:hover{background:#e8e5dd}.sq:disabled{opacity:.4;cursor:default}
+.sq svg,.mv svg{width:20px;height:20px;stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.when{display:grid;gap:4px;min-width:0}.when output{font-weight:650;text-align:center;font-size:18px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:28px;background:none;cursor:grab;touch-action:pan-y;--p:0%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ink) var(--p),#e4e1d9 var(--p))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ink) var(--p),#e4e1d9 var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.right{min-height:var(--h);display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(33px,3.1vw,44px);line-height:1.1;font-weight:300}h1 b{font-weight:800}
+.sub{margin-top:12px;color:var(--ink2);max-width:46ch}
+.sheet{margin-top:22px;background:#fff;border-radius:28px;padding:20px 20px 20px;box-shadow:0 2px 4px rgba(60,50,30,.04),0 14px 40px rgba(60,50,30,.08)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 4px 0 6px}
+h2{font-size:23px;font-weight:300;line-height:1.2}h2 b{font-weight:800}
+.btn{min-height:48px;border-radius:12px;padding:0 18px;font-weight:650;font-size:17px;white-space:nowrap;transition:background .15s,color .15s}
+.red{background:var(--red);color:#fff}.red:hover{background:var(--red2)}.quiet{background:var(--grey)}.quiet:hover{background:#e8e5dd}
+.week{--r:82px;position:relative;display:grid;grid-template-columns:54px 1fr;margin-top:10px;height:calc(var(--r)*5)}
+.days{list-style:none;padding:0}.days li{height:var(--r);display:flex;align-items:center;padding-left:6px;font-weight:650;color:var(--ink2);transition:color .2s}.days li.now{color:var(--red)}
+.meals{position:relative;list-style:none;padding:0}
+.meal{position:absolute;left:0;right:0;top:0;height:calc(var(--r) - 8px);display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:13px;align-items:center;border-radius:16px;background:#fff;padding:0 4px 0 6px;transform:translateY(calc(var(--y)*var(--r)));transition:transform .38s var(--ease),box-shadow .2s,background .2s;cursor:grab;user-select:none;-webkit-user-select:none}
+.meal:hover{background:#faf8f3}.meal.drag{transition:box-shadow .2s;cursor:grabbing;z-index:5;background:#fff;box-shadow:0 12px 34px rgba(60,50,30,.22)}
+.meal img{width:62px;height:62px;border-radius:14px;object-fit:cover;display:block;pointer-events:none}
+.meal h3{font:650 18px/1.25 Inter,sans-serif;letter-spacing:-.01em}
+.ing{display:flex;flex-wrap:wrap;column-gap:14px;font-size:16px;line-height:1.45;color:var(--ink2);margin-top:2px}
+.ing span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.ing i{width:18px;height:18px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
+.ing svg{width:11px;height:11px;stroke:#fff;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}.ing .late{color:var(--late);font-weight:600}.ing .late i{background:none;border:2px solid var(--late)}
+.mvs{display:flex;gap:2px}.mv{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}.mv:hover{background:var(--grey)}.mv:disabled{opacity:.22;cursor:default;background:none}.mv svg{width:18px;height:18px;stroke:var(--ink2)}
+.order{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:10px;padding:16px 4px 0 6px;border-top:1px solid var(--line)}
+.sum b{font-size:25px;font-weight:700;letter-spacing:-.02em;display:block;line-height:1.1}.sum sup{font-size:16px;vertical-align:6px;line-height:0;margin-left:1px}.sum span{font-size:16px;color:var(--ink2)}
+.foot{margin-top:18px;font-size:16px;color:var(--ink2);padding:0 6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:940px){
+ .wrap{display:block;padding:0 0 28px;max-width:640px;margin:auto}
+ .left{width:100%;max-width:none;position:sticky;top:0;z-index:10;border-radius:0 0 24px 24px;box-shadow:0 10px 30px rgba(60,50,30,.14)}
+ .left{background:#6d5b4d}.pic{--w:min(100vw,640px,calc(46svh*1280/1500));width:var(--w);margin:auto}.bar{height:76px;background:#fff}
+ .pic{overflow:visible}.pic>.side{display:block}.tag{padding:3px 9px;line-height:1.2}.stick{left:-24px;top:8px;width:88px}.stick b{font-size:21px}
+ .right{min-height:0;padding:24px 16px 0}h1{font-size:33px}
+ .sheet{margin-inline:-4px;padding:18px 12px;border-radius:24px}.week{--r:100px;grid-template-columns:46px 1fr}.meal{grid-template-columns:62px minmax(0,1fr) 44px;gap:11px;padding:0 0 0 4px}.mvs{flex-direction:column;gap:0}
+ .ing{flex-direction:column}
+}
+@media(max-width:940px){.first{display:flex;flex-direction:column}.right{display:flex}}
+@media(max-width:940px) and (max-height:560px){.left{position:relative}.pic{--w:min(100vw,640px)}}
+@media(max-width:430px){.head{flex-wrap:wrap}.head .btn{width:100%}.order{flex-wrap:wrap}.order .btn{width:100%}}
+@media(max-width:350px){.week{grid-template-columns:42px 1fr}.meal{grid-template-columns:48px minmax(0,1fr) 44px;gap:9px}.meal img{width:48px;height:48px}.meal h3{font-size:16px}.tag small{display:none}.tag.late{color:var(--late)}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <section class="left" aria-label="Your fridge through the week">
+  <div class="pic" id="pic"><img class="side l" src="a/sideL.webp" alt=""><img class="side r" src="a/sideR.webp" alt=""><img src="a/empty.webp" alt="An open fridge in a family kitchen, with the food you would order this week." width="1280" height="1500">
+   <div class="stick" id="stick" aria-hidden="true"><b id="s1">8 of 10</b><span>eaten</span></div></div>
+  <div class="bar"><button class="sq" id="prev" aria-label="One day back"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+   <div class="when"><output id="day" for="t">Monday morning</output><input type="range" id="t" min="0" max="5" step="0.01" value="0" aria-label="Day of the week"></div>
+   <button class="sq" id="next" aria-label="One day on"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>
+ </section>
+ <section class="right">
+  <h1><b>See what gets eaten</b> before you order it</h1>
+  <p class="sub">This is your fridge next week. Move a dinner to another day and watch what is still there on Friday.</p>
+  <div class="sheet">
+   <div class="head"><h2 id="res" aria-live="polite"></h2><button class="btn red" id="fresh">Fresh things first</button></div>
+   <div class="week"><ol class="days" id="days" aria-hidden="true"></ol><ol class="meals" id="meals" aria-label="Dinners this week"></ol></div>
+   <div class="order"><p class="sum"><b id="sum"></b><span id="slot">10 fresh things, Monday morning</span></p><button class="btn quiet" id="buy">Order this week</button></div>
+  </div>
+  <p class="foot">A concept by Ahmed Alshafee. The shop, prices and dates are made up, and nothing is ordered. Food photos from Unsplash.</p>
+ </section>
+</main>
+<p class="sr" id="say" aria-live="polite"></p>
+<script>
+const SP={"salmon":{"f":[22.891,42.4,25.547,14.6],"w":[22.891,42.333,25.547,14.667],"b":[26.37,47.32,46.99,56.37]},"chicken":{"f":[47.266,42.067,27.734,16.4],"w":[47.266,42.067,27.422,16.4],"b":[48.46,46.61,68.88,55.39]},"spinach":{"f":[23.047,17.6,22.109,25.133],"w":[23.047,17.667,22.109,25.067],"b":[25.75,21.62,40.44,37.66]},"cream":{"f":[54.375,14.733,17.266,11.267],"w":[54.375,14.0,17.266,12.0],"b":[60.7,15.12,67.66,21.4]},"mush":{"f":[49.688,25.533,25.938,17.133],"w":[49.688,25.533,25.938,17.133],"b":[52.75,30.35,69.3,38.05]},"coriander":{"f":[40.0,19.133,16.953,23.467],"b":[40.55,23.39,52.49,37.49]},"lettuce":{"f":[22.891,54.067,29.531,24.133],"b":[24.31,56.61,47.51,73.24]},"peppers":{"f":[47.812,57.333,28.516,18.2],"b":[47.21,60.64,69.94,70.1]},"carrots":{"f":[22.734,77.133,26.016,22.867],"b":[27.72,81.49,46.48,97.77]},"leeks":{"f":[44.766,76.4,33.281,23.6],"b":[47.45,81.76,71.68,98.57]}};
+// keep = last day the food is still good, counted from Monday = 1. Prices in cents.
+const FOOD={salmon:['Salmon',2,949],spinach:['Spinach',3,229],chicken:['Chicken',3,679],lettuce:['Lettuce',5,129],mush:['Mushrooms',4,199],cream:['Cream',4,135],peppers:['Peppers',7,249],coriander:['Coriander',5,119],carrots:['Carrots',10,129],leeks:['Leeks',9,169]};
+const MEALS={salmon:['Spinach salmon','salmon',['salmon','spinach']],wrap:['Chicken wraps','wrap',['chicken','lettuce']],pasta:['Mushroom pasta','pasta',['mush','cream']],curry:['Pepper curry','curry',['peppers','coriander']],soup:['Carrot soup','soup',['carrots','leeks']]};
+const DAY=['Monday','Tuesday','Wednesday','Thursday','Friday'],START=['soup','curry','wrap','pasta','salmon'];
+const $=i=>document.getElementById(i),TICK='<svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 7"/></svg>',still=matchMedia('(prefers-reduced-motion:reduce)');
+let order=[...START],t=0,drag=null,tw=0,bought=false,open=null;
+const cl=(a,b=0,c=1)=>Math.max(b,Math.min(c,a)),dayOf=f=>1+order.findIndex(m=>MEALS[m][2].includes(f)),late=f=>dayOf(f)-FOOD[f][1];
+const pic=$('pic'),foods={},tags={};
+for(const f in SP){
+  const d=document.createElement('div');d.className='food';
+  for(const k of ['f','w'])if(SP[f][k]){const i=new Image;i.src=`a/${f}_${k}.webp`;i.alt='';const b=SP[f][k];i.style.cssText=`left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%`;d.append(i);d[k]=i}
+  pic.insertBefore(d,$('stick'));foods[f]=d;
+  const [x0,y0,x1,y1]=SP[f].b,h=document.createElement('button');h.className='hit';h.style.cssText=`left:${x0}%;top:${y0}%;width:${x1-x0}%;height:${Math.min(y1,99)-y0}%`;
+  h.onclick=()=>{open=open===f?null:f;draw()};h.onpointerenter=e=>{if(e.pointerType==='mouse'){open=f;draw()}};h.onpointerleave=e=>{if(e.pointerType==='mouse'){open=null;draw()}};h.onfocus=()=>{if(h.matches(':focus-visible')){open=f;draw()}};h.onblur=()=>{if(open===f){open=null;draw()}};
+  const g=document.createElement('p');g.className='tag';g.setAttribute('aria-hidden','true');const low=f==='carrots'||f==='leeks',cx=f==='coriander'?47:x1<50?(low?35:31):67;g.style.cssText=`left:${cx}%;top:${low?y0-8:y1-1.5}%`;
+  pic.append(h,g);d.hit=h;tags[f]=g}
+$('days').innerHTML=DAY.map(d=>`<li>${d.slice(0,3)}</li>`).join('');
+const rows={};
+for(const m of START){const li=document.createElement('li');li.className='meal';li.innerHTML=`<img src="a/d_${MEALS[m][1]}.webp" alt="" width="62" height="62" draggable="false"><div><h3>${MEALS[m][0]}</h3><p class="ing"></p></div><div class="mvs"><button class="mv" data-d="-1"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button class="mv" data-d="1"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>`;
+  li.querySelectorAll('.mv').forEach(b=>b.onclick=()=>{const i=order.indexOf(m),j=i+ +b.dataset.d;if(j<0||j>4)return;[order[i],order[j]]=[order[j],order[i]];changed();$('say').textContent=`${MEALS[m][0]} is now on ${DAY[j]}. ${score()} of 10 fresh things get eaten.`;if(b.disabled)li.querySelector('.mv:not(:disabled)').focus()});
+  li.onpointerdown=e=>{if(e.target.closest('.mv')||e.button)return;if(e.pointerType!=='mouse'&&!e.target.closest('img'))return;e.preventDefault();stop();drag={m,li,y:e.clientY,p:order.indexOf(m),h:li.offsetHeight+8,id:e.pointerId};li.setPointerCapture(e.pointerId);li.classList.add('drag')};
+  li.onpointermove=e=>{if(!drag||drag.m!==m||e.pointerId!==drag.id)return;const p=cl(drag.p+(e.clientY-drag.y)/drag.h,-.15,4.15);li.style.setProperty('--y',p);const j=Math.round(cl(p,0,4)),i=order.indexOf(m);if(i!==j){order.splice(i,1);order.splice(j,0,m);changed()}};
+  const end=()=>{if(!drag||drag.m!==m)return;drag=null;li.classList.remove('drag');plan();$('say').textContent=`${MEALS[m][0]} is on ${DAY[order.indexOf(m)]}. ${score()} of 10 fresh things get eaten.`};
+  li.onpointerup=li.onpointercancel=li.onlostpointercapture=end;li.querySelector('img').style.touchAction='none';
+  $('meals').append(li);rows[m]=li}
+const score=()=>Object.keys(FOOD).filter(f=>late(f)<=0).length;
+function money(c){return `€ ${Math.floor(c/100)}<sup>${String(c%100).padStart(2,'0')}</sup>`}
+function changed(){stop();if(bought){bought=false}if(t<5&&!drag)play(5,1.2);plan();draw()}
+let last=null;
+function plan(){
+  order.forEach((m,i)=>{const li=rows[m];if(!drag||drag.m!==m)li.style.setProperty('--y',i);
+    li.querySelector('.ing').innerHTML=MEALS[m][2].map(f=>{const l=late(f);return l>0?`<span class="late"><i></i>${FOOD[f][0]} ${l} day${l>1?'s':''} late</span>`:`<span><i>${TICK}</i>${FOOD[f][0]}</span>`}).join('');
+    li.querySelectorAll('.mv').forEach(b=>{const j=i+ +b.dataset.d;b.disabled=j<0||j>4;b.setAttribute('aria-label',`Move ${MEALS[m][0]} to ${DAY[cl(j,0,4)]}`)})});
+  // keep the reading order the same as the order on screen, without disturbing a drag or the focus
+  if(!drag){const a=document.activeElement;order.forEach((m,i)=>{if($('meals').children[i]!==rows[m])$('meals').insertBefore(rows[m],$('meals').children[i])});if(a&&a!==document.activeElement&&a.isConnected)a.focus({preventScroll:true})}
+  const n=score(),all=n===10;$('res').innerHTML=all?'<b>All 10</b> get eaten in time':`<b>${n} of 10</b> get eaten in time`;$('s1').textContent=all?'All 10':`${n} of 10`;
+  if(last!==null&&last!==n){const s=$('stick');s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')}last=n;
+  $('fresh').textContent=all?'Back to the first plan':'Fresh things first';$('fresh').className='btn '+(all?'quiet':'red');
+  $('buy').className='btn '+(all&&!bought?'red':'quiet');$('buy').textContent=bought?'Change it':'Order this week';
+  $('slot').textContent=bought?'In your basket for Monday morning':'10 fresh things, Monday morning';
+  $('sum').innerHTML=money(Object.values(FOOD).reduce((a,f)=>a+f[2],0))}
+function draw(){
+  for(const f in foods){const d=dayOf(f),l=late(f),k=FOOD[f][1],el=foods[f];
+    const o=l>0?1:cl((d-t)/.35),w=l>0?cl((t-k)/.8):0;el.style.opacity=o;if(el.w)el.w.style.opacity=w;
+    const there=o>.5;el.hit.hidden=!there;const past=l>0&&w>.6,g=tags[f];
+    g.className='tag'+(past?' late':'')+((past&&t>4.6)||(open===f&&there)?' on':'');
+    const a=past?'past its best':`good until ${k>5?'next week':DAY[k-1]}`;const txt=`${FOOD[f][0]}<small>${a}</small>`;if(g._t!==txt&&(g.classList.contains('on')||!g._t)){g.innerHTML=txt;g._t=txt;el.hit.setAttribute('aria-label',`${FOOD[f][0]}, ${a}, planned for ${DAY[d-1]}`)}}
+  const r=$('t');r.value=t;r.style.setProperty('--p',`calc(14px + (100% - 28px)*${t/5})`);
+  const i=Math.max(1,Math.ceil(t-.001)),s=t<.02?'Monday morning':t>i-.36?DAY[i-1]+' evening':DAY[i-1];if($('day').textContent!==s)$('day').textContent=s;r.setAttribute('aria-valuetext',s);
+  $('prev').disabled=t<=0;$('next').disabled=t>=5;[...$('days').children].forEach((e,j)=>e.classList.toggle('now',t>.02&&j===i-1))}
+function stop(){cancelAnimationFrame(tw);tw=0;pic.classList.remove('live')}
+function play(to,sec){stop();if(still.matches){t=to;draw();return}pic.classList.add('live');const a=t,s=performance.now();const f=n=>{const p=cl((n-s)/1000/sec);t=a+(to-a)*p;draw();if(p<1)tw=requestAnimationFrame(f);else stop()};tw=requestAnimationFrame(f)}
+$('t').oninput=e=>{stop();pic.classList.add('live');t=+e.target.value;draw()};$('t').onchange=()=>pic.classList.remove('live');
+$('t').onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();step(d)}};
+function step(d){const g=cl(d>0?Math.floor(t+1.001):Math.ceil(t-1.001),0,5);play(g,.7)}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('fresh').onclick=()=>{const all=score()===10;order=all?[...START]:['salmon','wrap','pasta','curry','soup'];bought=false;stop();plan();draw();if(!all){t=0;draw();play(5,5.5)}else play(5,.8)};
+$('buy').onclick=()=>{bought=!bought;plan();$('say').textContent=bought?'In your basket for Monday morning.':'You can change the week again.'};
+plan();draw();
+Promise.all([...pic.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0)).then(()=>{if(t===0&&!tw&&!drag)setTimeout(()=>{if(t===0&&!tw&&!drag)play(5,6)},900)});
+</script>
+</body>
+</html>
