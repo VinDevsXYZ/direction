@@ -5,7 +5,7 @@ import { pic } from './pics.js';
 const $ = s => document.querySelector(s), el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, sheet = $('#sheet'), body = document.body, n = x => Math.round(x).toLocaleString('en');
 const ARROW = '<svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5"/></svg>';
-{ const q = pic('cup', 134, 84); $('#cup').append(q); }
+{ const q = pic('one', 134, 84); $('#one').append(q); }
 const HI_ = () => innerWidth < 761 ? .8 : .87;
 const LOW = () => innerWidth < 761 ? .36 : .405;
 let scene = null; try { scene = start($('#c'), calm); } catch (e) { console.warn(e); }
@@ -42,7 +42,7 @@ const btns = (b, ...x) => { const d = el('div', 'btns'); d.append(...x); b.appen
 const btn = (t, f, soft) => { const d = el('button', soft ? 'pill soft' : 'pill', t); d.onclick = f; return d; };
 
 // ---- 1. where they stop ----
-const per = x => x < 1 ? `${n(x * 12)} cups a year` : `${n(x)} cups a month`;
+const per = x => x < 1 ? `${n(x * 12)} umbrellas a year` : `${n(x)} umbrellas a month`;
 const LO = Math.log(5), HI = Math.log(E.PEOPLE), toPos = v => (Math.log(v) - LO) / (HI - LO) * 100, fromPos = p => Math.exp(LO + p / 100 * (HI - LO));
 const tidy = v => v < 100 ? Math.round(v) : v < 1000 ? Math.round(v / 10) * 10 : Math.round(v / 100) * 100;
 const TICKS = [10, 100, 1000, 10000];
@@ -50,7 +50,7 @@ function one() {
   talk(null); S.walkers = []; S.look(X.shop - (innerWidth > 760 ? 90 : 0), LOW(), 0); S.rainTo = 1; S.mum = false;
   step(1, b => {
     const t = top_(b, 1, '', ''), h = t.querySelector('h2'), sub = t.querySelector('p'); t.classList.add('steady');
-    const fr = el('div', 'frame', '<div class="white"><div class="row hd"><span>People who</span><span></span><span>Now</span><span>If she fixed only this</span></div></div><aside class="wov"><div class="note"><span>Right now her page sells</span><strong></strong></div></aside>'), tb = fr.firstChild; fr.lastChild.prepend(pic('cup', 170, 190)); b.append(fr);
+    const fr = el('div', 'frame', '<div class="white"><div class="row hd"><span>People who</span><span></span><span>Now</span><span>If she fixed only this</span></div></div><aside class="wov"><div class="note"><span>Right now her page lends</span><strong></strong></div></aside>'), tb = fr.firstChild; fr.lastChild.prepend(pic('one', 170, 190)); b.append(fr);
     const parts = E.STEPS.map(s => {
       const many = s.id === 'search', c = el('div', 'row', `<span class="nm">${s.name}</span><span class="bar"><i class="fill"></i>${many ? TICKS.map(k => `<em style="--p:${toPos(k) / 100}">${n(k)}</em>`).join('') : ''}<input type="range" min="${many ? 0 : 1}" max="100" step="${many ? .1 : 1}" aria-label="${s.name}"></span><span class="now"><b></b> <small>${many ? 'a month' : 'in 100'}</small></span><span class="then"></span>`);
       const r = c.querySelector('input'), fill = c.querySelector('.bar'), grow = () => fill.style.setProperty('--v', (r.value - r.min) / (100 - r.min)), set = () => { r.value = many ? toPos(st.v.search) : st.v[s.id]; }; set();
@@ -78,18 +78,18 @@ function one() {
 // ---- 2. where they are instead ----
 const CAM = { tram: 236, cafe: 712, office: 1088 };
 const quote = q => `<q class="${q[1] === 'cost' ? 'cost' : ''}">${q[0]}</q>`;
-const SHOW = { tram: [0, 6, 2], cafe: [0, 1, 3], office: [1, 0, 7] };
+const SHOW = { tram: [3, 0, 1], cafe: [0, 3, 2], office: [0, 1, 2] };
 function two() {
   st.place = null; S.mum = false; S.flow = null; S.walkers = []; S.look(CAM.tram, LOW(), 0); talk('tram', calm ? 0 : 2600);
   step(2, b => {
-    top_(b, 2, 'They don’t search. They complain.', 'So go where they already talk about it. Tap a place and listen. <mark>Gold</mark> means it costs them time or money.');
+    top_(b, 2, 'They don’t search. They complain.', 'So go where they already talk about the rain. Tap a place and listen. <mark>Gold</mark> means it costs them time or money.');
     const cols = el('div', 'cols c3'), best = E.bestPlace(); b.append(cols);
     for (const id in E.PLACES) {
-      const p = E.PLACES[id], k = E.costing(id), c = el('button', 'col', `<span class="ill">${SHOW[id].map(i => quote(p.says[i])).join('')}</span><span class="lab">${n(p.size)} ${p.who}</span><span class="h3">${p.name}</span><span class="tx">${k} of ${p.says.length} say it costs them time or money.</span>`);
+      const p = E.PLACES[id], k = E.costing(id), c = el('button', 'col', `<span class="ill">${SHOW[id].map(i => quote(p.says[i])).join('')}</span><span class="lab">${n(p.size)} ${p.who}</span><span class="h3">${p.name}</span><span class="tx">${k} of ${p.says.length} say the rain costs them time or money.</span>`);
       c.setAttribute('aria-pressed', false); c.onclick = () => { st.place = id; cols.querySelectorAll('.col').forEach(q => { q.classList.toggle('on', q === c); q.setAttribute('aria-pressed', q === c); }); S.look(CAM[id], LOW(), 0); talk(id, 500); note(); }; cols.append(c);
     }
     const say = el('p', 'say2'), next = btn('Plan her week ' + ARROW, three); b.append(say); btns(b, btn('Back', one, 1), next);
-    function note() { const p = st.place; next.disabled = !p; say.innerHTML = !p ? 'The biggest crowd isn’t always the right one.' : p === best ? '<b>Start here.</b> The tram stop has more people, but the café pays for the puddle.' : p === 'tram' ? 'A big crowd, and wet shoes are annoying. But only one of them lost any money.' : 'Some of them pay for it. The café pays more often.'; }
+    function note() { const p = st.place; next.disabled = !p; say.innerHTML = !p ? 'The biggest crowd isn’t always the right one.' : p === best ? '<b>Start here.</b> The tram stop has more people, but the ones in the café are stuck.' : p === 'tram' ? 'A big crowd, and they’re all wet. But only one of them lost any money.' : 'For some of them it costs something. In the café, it’s most of them.'; }
     note();
   });
 }
@@ -103,7 +103,7 @@ function three() {
     for (const k of E.NEVER) { const c = el('button', 'chip', `<i></i>${k.name.toLowerCase()}`); c.setAttribute('aria-pressed', st.never.has(k.id)); c.onclick = () => { st.never.has(k.id) ? st.never.delete(k.id) : st.never.add(k.id); c.setAttribute('aria-pressed', st.never.has(k.id)); paint(); }; nv.append(c); }
     const all = btn('Make it all sound like her', () => paint(E.PHRASES.filter(p => !st.banned.has(p))), 1); btns(b, btn('Back', two, 1), all, btn('Let the week pass ' + ARROW, four));
     let shown = []; const pl = E.PLACES[st.place];
-    function art(i) { const d = el('div', 'art'); if (i.re == null) d.append(pic(i.pic, 200, 92)); else { d.append(pic('puddle', 200, 92)); d.append(el('div', 'wrote', `<small>${pl.one}</small>${pl.says[i.re][0]}`)); d.classList.add('dim'); } return d; }
+    function art(i) { const d = el('div', 'art'); if (i.re == null) d.append(pic(i.pic, 200, 92)); else { d.append(pic('wet', 200, 92)); d.append(el('div', 'wrote', `<small>${pl.one}</small>${pl.says[i.re][0]}`)); d.classList.add('dim'); } return d; }
     function paint(ban) {
       if (ban) ban.forEach(x => st.banned.add(x)); const w = E.planWeek(st.place, st.never), short = st.never.has('long'); let left = 0;
       w.forEach((i, k) => {
@@ -128,18 +128,18 @@ function four() {
   S.onArrive = () => { c++; cnt.textContent = Math.min(c, st.sum); }; week(S, from, n_, span, trip);
   const t0 = S.time, len = span + trip + 1.2, end = X.shop - 40;
   S.follow = () => { const t = Math.min(1, Math.max(0, (S.time - t0 - 1) / (trip + .8))), e = t * t * (3 - 2 * t); return CAM[st.place] + (end - CAM[st.place]) * e; };
-  const tick = setInterval(() => { const t = (S.time - t0) / len; day.textContent = DAYS[Math.min(6, Math.floor(t * 7))]; S.rainTo = t > .7 ? .12 : 1; if (t >= 1.06 || c >= st.sum && t > .97) { clearInterval(tick); cnt.textContent = st.sum; day.textContent = DAYS[6]; setTimeout(() => { $('#pass').classList.remove('on'); S.look(end, LOW(), 0); five(); }, 1300); } }, 100);
+  const tick = setInterval(() => { const t = (S.time - t0) / len; day.textContent = DAYS[Math.min(6, Math.floor(t * 7))]; if (t >= 1.06 || c >= st.sum && t > .97) { clearInterval(tick); cnt.textContent = st.sum; day.textContent = DAYS[6]; setTimeout(() => { $('#pass').classList.remove('on'); S.look(end, LOW(), 0); five(); }, 1300); } }, 100);
 }
 
 // ---- 5. what it means ----
 function five() {
-  S.crowd.forEach((p, i) => { if (i % 3) p.cup = true; }); S.flow = { rate: .55, see: 1, click: 1, buy: .85 };
+  S.crowd.forEach((p, i) => { if (i % 4 && !p.own) p.lent = p.open = true; }); S.flow = { rate: .55, see: 1, click: 1, buy: .85 };
   step(5, b => {
     top_(b, 4, `${st.sum} people came. Nobody searched.`, 'It’s a guess, made from the numbers on the page before. The order is the real part: find where people stop, then work on that one thing.');
     const G = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg>';
-    b.append(el('div', 'cols c3 end', `<div><span class="ill"><span class="ui sr">${G}umbrella cup near me</span><span class="ui rs"><b>Tova’s umbrella cup</b>79 kronor, fits any umbrella</span></span><span class="lab">Hard to find</span><h3>SEO fixes this one</h3><p>People are searching and can’t find you. Better pages bring them in, and that’s worth paying for.</p></div><div><span class="ill"><span class="ui sr">${G}<span class="ph">Nobody typed anything</span></span><span class="ui rs"><b>0 searches today</b>8 people complained on the tram</span></span><span class="lab">Unknown</span><h3>SEO can’t fix this one</h3><p>Nobody types in the name of a thing they’ve never heard of. Someone has to go where they already are.</p></div><div><span class="ill"><span class="ui br"><i style="--w:8%" class="f"></i><i style="--w:92%"></i><i style="--w:41%"></i></span><span class="ui rs"><b>They stop at the first one</b>Work on that. Leave the rest.</span></span><span class="lab">So first</span><h3>Know which one you have</h3><p>A chat window only knows what you tell it. A real one of these would read the shop’s numbers every day, and say so when it changes.</p></div>`));
-    const a = btn('Start again', () => { st.v = { ...E.TOVA }; st.never.clear(); st.banned.clear(); S.walkers = []; S.flow = null; S.crowd.forEach(p => { p.cup = false; }); S.rainTo = 1; S.mum = true; step(0); S.look(X.shop - (innerWidth > 760 ? 60 : -14), HI_(), 1); $('#open h1').focus({ preventScroll: true }); }, 1), c = btn('Try another crowd ' + ARROW, () => { S.crowd.forEach(p => { p.cup = false; }); S.rainTo = 1; two(); }); btns(b, a, c); b.append(el('div', 'hatch'));
-    b.append(el('details', '', '<summary>What’s real here</summary><div class="g"><div><h3>Made up</h3><p>Tova, her cup, what people say and every number. The street is drawn after Gothenburg’s old wooden houses and trams.</p></div><div><h3>Working</h3><p>Change any number and it finds the new place they stop. Ban a word and it leaves every post. It’s plain code in this browser, and nothing is sent anywhere.</p></div><div><h3>What a real one needs</h3><p>The shop’s search and visitor numbers, read every day. A language model to read real messages and write first drafts. She counts the umbrellas herself, and she always presses send.</p></div></div>'));
+    b.append(el('div', 'cols c3 end', `<div><span class="ill"><span class="ui sr">${G}borrow an umbrella near me</span><span class="ui rs"><b>Tova lends umbrellas</b>20 kronor, bring it back tomorrow</span></span><span class="lab">Hard to find</span><h3>SEO fixes this one</h3><p>People are searching and can’t find you. Better pages bring them in, and that’s worth paying for.</p></div><div><span class="ill"><span class="ui sr">${G}<span class="ph">Nobody typed anything</span></span><span class="ui rs"><b>0 searches today</b>8 people complained at the tram stop</span></span><span class="lab">Unknown</span><h3>SEO can’t fix this one</h3><p>Nobody types in the name of a thing they’ve never heard of. Someone has to go where they already are.</p></div><div><span class="ill"><span class="ui br"><i style="--w:8%" class="f"></i><i style="--w:92%"></i><i style="--w:41%"></i></span><span class="ui rs"><b>They stop at the first one</b>Work on that. Leave the rest.</span></span><span class="lab">So first</span><h3>Know which one you have</h3><p>A chat window only knows what you tell it. A real one of these would read the shop’s numbers every day, and say so when it changes.</p></div>`));
+    const a = btn('Start again', () => { st.v = { ...E.TOVA }; st.never.clear(); st.banned.clear(); S.walkers = []; S.flow = null; S.crowd.forEach(p => { p.lent = false; p.open = p.own; }); S.rainTo = 1; S.mum = true; step(0); S.look(X.shop - (innerWidth > 760 ? 60 : -14), HI_(), 1); $('#open h1').focus({ preventScroll: true }); }, 1), c = btn('Try another crowd ' + ARROW, () => { S.crowd.forEach(p => { p.lent = false; p.open = p.own; }); S.rainTo = 1; two(); }); btns(b, a, c); b.append(el('div', 'hatch'));
+    b.append(el('details', '', '<summary>What’s real here</summary><div class="g"><div><h3>Made up</h3><p>Tova, her shop, what people say and every number. The street is drawn after Gothenburg’s old wooden houses and trams.</p></div><div><h3>Working</h3><p>Change any number and it finds the new place they stop. Ban a word and it leaves every post. It’s plain code in this browser, and nothing is sent anywhere.</p></div><div><h3>What a real one needs</h3><p>The shop’s search and visitor numbers, read every day. A language model to read real messages and write first drafts. She does the counting herself, and she always presses send.</p></div></div>'));
     b.append(el('div', 'by', '<span>A concept by Ahmed Alshafee.</span><a href="https://portfolio.vindevs.xyz">See my work</a><a href="engine.js">Read the logic</a>'));
   });
 }

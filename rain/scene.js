@@ -1,7 +1,7 @@
 // A rainy evening street in Gothenburg, drawn small in greys, then woven in gold thread by a shader.
 // Sources: Gothenburg's "landshövdingehus" (a stone ground floor under two wooden ones, 1870s to 1930s)
 // and the city's blue and white trams.
-// Red channel = light. Green channel = the lime of Tova's cup.
+// Red channel = light. Green channel = the green of Tova's umbrellas.
 
 export const ROWS = 420, GROUND = 352, WORLD = 1760;
 export const X = { tram: 250, cafe: 716, office: 1090, shop: 1530 };
@@ -66,9 +66,17 @@ function lamp(g, x) { // a street lamp
   box(g, x, GROUND - 134, 20, 2, .7); glow(g, x + 19, GROUND - 126, 74, .75); box(g, x + 13, GROUND - 133, 12, 4, .8); box(g, x + 15, GROUND - 129, 8, 4, 1);
 }
 function plant(g, x, y, r) { for (let i = 0; i < r * 5; i++) { const a = rnd(0, 7), d = Math.sqrt(R()) * r; box(g, x + Math.cos(a) * d, y - r * .6 + Math.sin(a) * d * .8, 2, 1, rnd(.25, .8)); } }
+export function greenDome(g, x, y, w, h) { // an open umbrella from Tova's shop. y is the bottom edge
+  const p = new Path2D(); p.moveTo(x - w, y); p.quadraticCurveTo(x - w * .9, y - h, x, y - h); p.quadraticCurveTo(x + w * .9, y - h, x + w, y); for (let i = 0; i < 4; i++) p.quadraticCurveTo(x + w - w / 2 * i - w / 4, y - 4, x + w - w / 2 * (i + 1), y);
+  g.fillStyle = LIME; g.fill(p); g.strokeStyle = L(0); g.lineWidth = 1.2; for (const d of [-.5, 0, .5]) { g.beginPath(); g.moveTo(x, y - h); g.quadraticCurveTo(x + d * w * .9, y - h * .75, x + d * w, y - 1); g.stroke(); }
+}
+export function greenFolded(g, x, y, h) { // hung by its handle. y is the tip at the bottom
+  g.fillStyle = L(0); g.beginPath(); g.moveTo(x - h * .15 - 1.5, y - h * .8); g.lineTo(x + h * .15 + 1.5, y - h * .8); g.lineTo(x + 1.6, y + 1); g.lineTo(x - 1.6, y + 1); g.fill();
+  g.fillStyle = LIME; g.beginPath(); g.moveTo(x - h * .15, y - h * .78); g.lineTo(x + h * .15, y - h * .78); g.lineTo(x + .8, y); g.lineTo(x - .8, y); g.fill(); box(g, x - .5, y - h, 1.4, h * .22, .1);
+}
 function umbrellaSign(g, x, y) { // hangs over Tova's door
   box(g, x, y - 12, 20, 2, .85); box(g, x + 4, y - 10, 1, 5, .7); box(g, x + 16, y - 10, 1, 5, .7);
-  g.fillStyle = L(.96); g.beginPath(); g.arc(x + 10, y + 5, 10, Math.PI, 0); g.fill(); box(g, x + 9, y + 5, 2, 9, .9); box(g, x + 9, y + 13, 5, 2, .9); g.fillStyle = LIME; g.fillRect(x + 8, y - 8, 4, 4);
+  box(g, x + 9, y + 5, 2, 10, .95); box(g, x + 9, y + 14, 5, 2, .95); g.fillStyle = L(0); g.beginPath(); g.arc(x + 10, y + 6, 15, Math.PI, 0); g.fill(); greenDome(g, x + 10, y + 5, 13, 13);
 }
 
 function street() {
@@ -96,7 +104,6 @@ function street() {
   for (const i of [645, 683]) { box(g, i, GROUND - 74, 1, 12, .2); g.fillStyle = L(.3); g.beginPath(); g.arc(i + .5, GROUND - 60, 5, Math.PI, 0); g.fill(); }
   door(g, 762, GROUND - 74, 28, 71, 1);
   for (let i = 0; i < 26; i++) { g.fillStyle = L(i % 2 ? .92 : .2); g.beginPath(); g.moveTo(580 + i * 8.5, GROUND - 90); g.lineTo(588.5 + i * 8.5, GROUND - 90); g.lineTo(586.5 + i * 8.9 - 2, GROUND - 74); g.lineTo(578 + i * 8.9 - 2, GROUND - 74); g.fill(); } // striped awning
-  box(g, 800, GROUND - 21, 14, 21, .85); box(g, 802, GROUND - 19, 10, 8, .1); // the wet floor sign, promoted to the pavement
   lamp(g, 536); lamp(g, 858);
 
   // the office: brick and tall windows
@@ -106,16 +113,15 @@ function street() {
     stone(g, x - 2, GROUND - 74, w + 4, 74, .28); box(g, x - 4, GROUND - 76, w + 8, 4, .8);
     for (const i of [922, 966, 1010, 1168, 1212]) { box(g, i - 2, GROUND - 62, 36, 46, .6); grad(g, i, GROUND - 60, 32, 42, i === 1168 ? .9 : .16, i === 1168 ? .6 : .04); box(g, i + 15, GROUND - 60, 2, 42, .55); }
     box(g, 1056, GROUND - 74, 82, 74, .5); grad(g, 1060, GROUND - 68, 74, 68, .97, .72); for (const i of [1078, 1096, 1114]) box(g, i, GROUND - 68, 2, 68, .45); box(g, 1048, GROUND - 82, 98, 8, .82); box(g, 1048, GROUND - 74, 98, 2, .08); // glass doors and a canopy
-    box(g, 1146, GROUND - 26, 15, 26, .7); for (let i = 0; i < 6; i++) box(g, 1147 + i * 2.4, GROUND - 38 + (i % 3) * 2, 2, 14, i % 2 ? .95 : .3); // the bin of umbrellas
   }
   lamp(g, 1300);
 
   // Tova's shop
   house(g, 1394, 58, .18, 2, [0, 1, 0, 0], { ch: [.5] }); win(g, 1412, GROUND - 74, 22, 42, 0);
   house(g, 1452, 172, .34, 5, [0, 0, 2, 0, 1, 3, 0, 0, 2, 0], { ch: [.3, .8], pipe: 168 });
-  box(g, 1532, GROUND - 82, 88, 70, .8); grad(g, 1536, GROUND - 78, 80, 62, 1, .86); box(g, 1536, GROUND - 60, 44, 2, .2); box(g, 1576, GROUND - 78, 1, 18, .4);
+  box(g, 1532, GROUND - 82, 88, 70, .8); grad(g, 1536, GROUND - 78, 80, 62, 1, .86); box(g, 1536, GROUND - 68, 46, 1.4, .1);
   door(g, 1492, GROUND - 76, 28, 73, 1); umbrellaSign(g, 1514, GROUND - 78); glow(g, 1576, GROUND - 46, 100, .4);
-  g.fillStyle = LIME; for (let i = 0; i < 5; i++) g.fillRect(1539 + i * 8, GROUND - 66, 5, 6);
+  for (let i = 0; i < 5; i++) greenFolded(g, 1541 + i * 9, GROUND - 38, 28);
   box(g, 1470, GROUND - 14, 16, 14, .4); box(g, 1470, GROUND - 14, 16, 1, .9); plant(g, 1478, GROUND - 16, 11);
   lamp(g, 1660); house(g, 1690, 90, .2, 3, [0, 0, 1, 0, 0, 0], { ch: [.4] });
 
@@ -125,9 +131,9 @@ function street() {
 }
 
 // ---- people, 1.75 m next to a 2.1 m door ----
-const FW = 56, FH = 98, FR = 8, KINDS = 12;
+export const FW = 56, FH = 98, FR = 8, KINDS = 12;
 const COAT = [.05, 1, .5, .05, .82, .34, .05, .62, 1, .05, .42, .86], UMB = [1, .08, .62, .92, .36, 1];
-function person(g, k, f, open, cup) { // drawn in a frame, feet at the bottom, facing right
+export function person(g, k, f, open, lent) { // drawn in a frame, feet at the bottom, facing right. open null: standing indoors
   const cx = 20, y = FH - 2, coat = COAT[k], rim = coat > .5 ? .05 : .95, still = f < 0, t = f / FR * Math.PI * 2;
   const s = still ? 0 : Math.sin(t), b = still ? 0 : Math.round(Math.abs(Math.sin(t)) * -1.6 + 1.2), tall = [0, 4, -3, 2, 5, -5][k % 6], top = y - 57 - tall + b;
   const poly = (v, p) => { g.fillStyle = L(v); g.beginPath(); p.forEach(([x, q], i) => i ? g.lineTo(x, q) : g.moveTo(x, q)); g.fill(); };
@@ -137,7 +143,7 @@ function person(g, k, f, open, cup) { // drawn in a frame, feet at the bottom, f
   poly(rim, [[cx, top + 13], [cx + 11, top + 13], [cx + 14 + sway, hem + 1], [cx - 4 + sway, hem + 1]]);
   poly(coat, [[cx + 1, top + 14], [cx + 10, top + 14], [cx + 13 + sway, hem], [cx - 3 + sway, hem]]);
   if (k % 5 === 0) for (let i = 0; i < 4; i++) box(g, cx + 5, top + 19 + i * 5, 2, 2, rim); else if (k % 5 === 2) box(g, cx - 2, top + 28, 14, 2, rim);
-  if (k % 4 === 1) { box(g, cx - 10, top + 28, 10, 13, rim); box(g, cx - 9, top + 29, 8, 11, coat > .5 ? .9 : .5); poly(rim, [[cx, top + 15], [cx + 1, top + 15], [cx - 5, top + 28], [cx - 6, top + 28]]); } // a bag
+  if (k % 4 === 1 && (open || k % 3 !== 1)) { box(g, cx - 10, top + 28, 10, 13, rim); box(g, cx - 9, top + 29, 8, 11, coat > .5 ? .9 : .5); poly(rim, [[cx, top + 15], [cx + 1, top + 15], [cx - 5, top + 28], [cx - 6, top + 28]]); } // a bag
   box(g, cx + 3, top + 9, 5, 5, .9); box(g, cx + 1, top, 10, 11, 1); box(g, cx + 11, top + 5, 1, 3, 1); // neck, face, nose
   const hair = k % 3 ? .06 : .55; poly(hair, [[cx - 1, top + (k % 2 ? 12 : 6)], [cx - 1, top], [cx + 2, top - 3], [cx + 9, top - 3], [cx + 11, top + 2], [cx + 4, top + 2], [cx + 3, top + 6]]);
   if (k % 4 === 3) { box(g, cx - 1, top - 4, 12, 4, .9); box(g, cx + 3, top - 7, 4, 3, .9); } // a hat with a bobble
@@ -146,21 +152,27 @@ function person(g, k, f, open, cup) { // drawn in a frame, feet at the bottom, f
     const ux = cx + 13, uy = top - 7, v = UMB[k % 6], u2 = v > .5 ? .08 : .95;
     box(g, ux, uy - 12, 1, 42, .95); box(g, cx + 7, top + 25, 7, 4, coat > .5 ? .85 : .5); box(g, cx + 11, top + 24, 4, 4, 1);
     const dome = v2 => { g.fillStyle = L(v2); g.beginPath(); g.moveTo(ux - 21, uy + 1); g.quadraticCurveTo(ux - 19, uy - 17, ux, uy - 18); g.quadraticCurveTo(ux + 19, uy - 17, ux + 21, uy + 1); for (let i = 0; i < 4; i++) g.quadraticCurveTo(ux + 21 - 10.5 * i - 5.2, uy - 4, ux + 21 - 10.5 * (i + 1), uy + 1); g.fill(); };
+    if (lent) { box(g, ux, uy - 21, 1, 4, 1); g.lineWidth = 2.4; g.strokeStyle = L(0); greenDome(g, ux + .5, uy + 1, 21, 20); return; }
     dome(v); g.save(); g.clip(); if (k % 3 === 1) { g.fillStyle = L(u2); for (const i of [-1, 1]) { g.beginPath(); g.moveTo(ux, uy - 18); g.quadraticCurveTo(ux + i * 5, uy - 15, ux + i * 2, uy + 1); g.lineTo(ux + i * 11, uy + 1); g.quadraticCurveTo(ux + i * 12, uy - 13, ux, uy - 18); g.fill(); } } g.restore();
     g.strokeStyle = L(v > .5 ? .1 : .95); g.lineWidth = 1; for (const d of [-10.5, 0, 10.5]) { g.beginPath(); g.moveTo(ux + .5, uy - 17); g.quadraticCurveTo(ux + d * .95, uy - 13, ux + d + .5, uy - 1); g.stroke(); }
     if (v < .5) { g.strokeStyle = L(.95); g.beginPath(); g.moveTo(ux - 21, uy + 1); g.quadraticCurveTo(ux - 19, uy - 17, ux, uy - 18); g.quadraticCurveTo(ux + 19, uy - 17, ux + 21, uy + 1); g.stroke(); }
-    box(g, ux, uy - 21, 1, 4, 1); if (cup) { g.fillStyle = LIME; g.fillRect(ux - 4, uy - 24, 9, 6); }
-  } else {
-    box(g, cx + 9, top + 22, 5, 5, 1); const v = UMB[k % 6]; poly(.95, [[cx + 10, top + 28], [cx + 16, top + 28], [cx + 14, y - 5], [cx + 12, y - 5]]); poly(v < .5 ? .1 : .6, [[cx + 11, top + 29], [cx + 15, top + 29], [cx + 13.5, y - 8], [cx + 12.5, y - 8]]);
-    box(g, cx + 12, top + 17, 2, 6, .9); if (cup) { g.fillStyle = LIME; g.fillRect(cx + 9, y - 8, 9, 6); }
+    box(g, ux, uy - 21, 1, 4, 1);
+  } else { // no umbrella. A newspaper, a bag, or just shoulders up
+    const h = open === null ? 2 : k % 3, a = coat > .5 ? .9 : .55;
+    if (h === 2) { poly(rim, [[cx - 2, top + 9], [cx + 13, top + 9], [cx + 13, top + 17], [cx - 2, top + 17]]); poly(coat, [[cx - 1, top + 10], [cx + 12, top + 10], [cx + 12, top + 17], [cx - 1, top + 17]]); box(g, cx + 7, top + 27, 8, 4, a); box(g, cx + 14, top + 27, 3, 4, 1); }
+    else {
+      poly(0, [[cx + 6, top + 17], [cx + 14, top + 17], [cx + 19, top - 5], [cx + 13, top - 6]]); poly(a, [[cx + 7, top + 17], [cx + 12, top + 18], [cx + 17, top - 3], [cx + 14, top - 4]]); box(g, cx + 13, top - 7, 5, 4, 1);
+      if (h === 0) { poly(0, [[cx - 9, top - 6], [cx + 21, top - 12], [cx + 22, top - 6], [cx - 8, top]]); poly(1, [[cx - 7, top - 5], [cx + 20, top - 10], [cx + 20, top - 7], [cx - 7, top - 2]]); for (let i = 0; i < 4; i++) box(g, cx - 3 + i * 6, top - 5 - i, 3, 1, .1); }
+      else { poly(0, [[cx - 7, top - 15], [cx + 19, top - 18], [cx + 20, top - 5], [cx - 6, top - 3]]); poly(.72, [[cx - 5, top - 13], [cx + 17, top - 16], [cx + 18, top - 7], [cx - 4, top - 5]]); box(g, cx + 4, top - 12, 5, 4, .1); }
+    }
   }
 }
 function sheet() { // every walk, once, so a crowd is cheap. A dark edge keeps people clear of the walls
   const [c, g] = make(FW * (FR + 1) * 2, FH * KINDS * 2), [one, o] = make(FW, FH), [ink, i] = make(FW, FH);
-  for (let k = 0; k < KINDS; k++) for (let cup = 0; cup < 2; cup++) for (let op = 0; op < 2; op++) for (let f = 0; f <= FR; f++) {
-    o.clearRect(0, 0, FW, FH); person(o, k, f === FR ? -1 : f, !!op, !!cup);
+  for (let k = 0; k < KINDS; k++) for (let lent = 0; lent < 2; lent++) for (let op = 0; op < 2; op++) for (let f = 0; f <= FR; f++) {
+    o.clearRect(0, 0, FW, FH); person(o, k, f === FR ? -1 : f, !!op, !!lent);
     i.globalCompositeOperation = 'source-over'; i.clearRect(0, 0, FW, FH); i.drawImage(one, 0, 0); i.globalCompositeOperation = 'source-in'; i.fillStyle = L(.0); i.fillRect(0, 0, FW, FH);
-    const x = FW * (f + op * (FR + 1)), y = FH * (k + cup * KINDS);
+    const x = FW * (f + op * (FR + 1)), y = FH * (k + lent * KINDS);
     g.save(); g.beginPath(); g.rect(x, y, FW, FH); g.clip(); for (const [a, b] of [[-2, 0], [2, 0], [0, -2], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]]) g.drawImage(ink, x + a, y + b); g.drawImage(one, x, y); g.restore();
   }
   return c;
@@ -233,20 +245,20 @@ export function start(canvas, still) {
   }
   // the crowds that are always there
   const add = (x, o) => S.crowd.push({ x, k: S.crowd.length * 5 % KINDS, open: true, dir: 1, sp: 0, ...o });
-  for (let i = 0; i < 24; i++) { const x = 58 + i * 15.6 + rnd(-5, 5), under = x > 172 && x < 316 && i % 3; add(x, { open: !under, dir: R() < .66 ? 1 : -1, drip: true, y: [2, 6, 10][i % 3] }); }
-  add(748, { open: false, dir: 1, drip: true, y: 3 }); add(806, { open: true, dir: -1, y: 5 }); add(842, { open: true, dir: -1, y: 4 });
-  add(1040, { open: true, dir: 1, y: 4 }); add(1082, { open: false, drip: true, dir: 1, y: 3 }); add(1126, { open: false, drip: true, dir: -1, y: 5 }); add(1170, { open: true, dir: -1, y: 3 });
-  for (let i = 0; i < 6; i++) add(rnd(400, 1420), { sp: rnd(.4, .62), dir: R() < .5 ? 1 : -1, range: [400, 1420], y: 7 });
+  for (let i = 0; i < 24; i++) { const x = 58 + i * 15.6 + rnd(-5, 5); add(x, { open: i % 6 === 2, dir: R() < .66 ? 1 : -1, y: [2, 6, 10][i % 3] }); }
+  add(748, { open: false, dir: 1, y: 3 }); add(782, { open: false, dir: 1, y: 6 }); add(812, { open: false, dir: -1, y: 4 }); add(850, { open: true, dir: -1, y: 5 });
+  add(1040, { open: false, dir: 1, y: 4 }); add(1078, { open: false, dir: 1, y: 3 }); add(1112, { open: true, dir: -1, y: 5 }); add(1150, { open: false, dir: -1, y: 3 }); add(1186, { open: false, dir: 1, y: 6 });
+  for (let i = 0; i < 6; i++) add(rnd(400, 1420), { open: i % 3 === 0, sp: rnd(.4, .62), dir: R() < .5 ? 1 : -1, range: [400, 1420], y: 7 });
   S.crowd.sort((a, b) => (a.y || 3) - (b.y || 3));
-  const mopper = { x: 706 };
+  for (const p of S.crowd) p.own = p.open;
   const drops = Array.from({ length: 420 }, () => ({ x: rnd(0, 1), y: rnd(0, 1), s: rnd(.8, 1.25), l: Math.round(rnd(7, 16)) })), hits = [];
 
   function draw(p, t) {
     const x = Math.round(p.x - S.left), y = GROUND + (p.y || 3); if (x < -60 || x > cols + 60) return;
     const moving = p.sp > 0, f = moving ? Math.floor((p.x * (p.dir > 0 ? 1 : -1) / 5.2 % FR + FR) % FR) : FR;
-    const sx = FW * (f + (p.open ? FR + 1 : 0)), sy = FH * (p.k + (p.cup ? KINDS : 0));
+    const sx = FW * (f + (p.open ? FR + 1 : 0)), sy = FH * (p.k + (p.lent ? KINDS : 0));
     if (p.dir < 0) { g.save(); g.translate(x, 0); g.scale(-1, 1); g.drawImage(ppl, sx, sy, FW, FH, -25, y - FH + 2, FW, FH); g.restore(); } else g.drawImage(ppl, sx, sy, FW, FH, x - 25, y - FH + 2, FW, FH);
-    if (p.drip && !p.cup && !p.open && S.rain > .1) { const q = (t * .9 + p.k * .37 + p.x * .11) % 1, dx = x + (p.dir > 0 ? 8 : -8); box(g, dx, y - 6 + q * 6, 2, 2, 1); box(g, dx - 7, y + 1, 15, 1, 1); box(g, dx - 4, y + 2, 9, 1, .9); }
+    if (!p.open && S.rain > .1 && !p.inside) for (let i = 0; i < 3; i++) { const q = (t * 2.3 + p.k * .37 + p.x * .013 + i / 3) % 1, tx = x - 10 + (i * 11 + Math.floor(t * 2.3 + p.k + i / 3) * 7) % 24; if (q < .5) { const hy = y - 68 - [0, 4, -3, 2, 5, -5][p.k % 6] - (p.k % 3 === 1 ? 10 : 0); box(g, tx - q * 7, hy - q * 7, 1, 1, 1); box(g, tx + q * 7, hy - q * 7, 1, 1, 1); } } // rain landing on them
   }
   let flowT = .4, last = 0, tramX = -400, tramWait = 2;
   function frame(ms) {
@@ -256,30 +268,29 @@ export function start(canvas, still) {
     S.cam += (S.camTo - S.cam) * ease; S.ground += (S.groundTo - S.ground) * (1 - Math.pow(.93, f)); S.calm += (S.calmTo - S.calm) * ease; S.rain += (S.rainTo - S.rain) * (1 - Math.pow(.985, f));
     const half = vw / cell / 2; S.left = Math.round(Math.max(0, Math.min(WORLD - half * 2, S.cam - half))); S.up = Math.round(GROUND - S.ground * vh / cell);
     g.clearRect(0, 0, cols, ROWS); g.drawImage(bg, S.left, 0, cols, ROWS, 0, 0, cols, ROWS);
-    // light through windows breathes a little, the mop goes back and forth
-    { const x = Math.round(mopper.x + Math.sin(t * .8) * 13 - S.left); if (x > -60 && x < cols + 60) { const d = Math.round(Math.sin(t * 3.2) * 8); box(g, x + 1, GROUND - 58, 9, 10, .1); box(g, x, GROUND - 61, 11, 4, .3); g.fillStyle = L(.06); g.beginPath(); g.moveTo(x, GROUND - 48); g.lineTo(x + 11, GROUND - 48); g.lineTo(x + 14, GROUND - 17); g.lineTo(x - 3, GROUND - 17); g.fill(); g.strokeStyle = L(.02); g.lineWidth = 2; g.beginPath(); g.moveTo(x + 8, GROUND - 48); g.lineTo(x + 20 + d, GROUND - 19); g.stroke(); g.lineWidth = 1; box(g, x + 12 + d, GROUND - 20, 16, 4, .02); } }
     const inside = (wx, v, hair) => { const x = Math.round(wx - S.left); if (x < -40 || x > cols + 40) return; g.fillStyle = L(v); g.beginPath(); g.moveTo(x, GROUND - 50); g.lineTo(x + 12, GROUND - 50); g.lineTo(x + 15, GROUND - 17); g.lineTo(x - 3, GROUND - 17); g.fill(); box(g, x + 1, GROUND - 61, 10, 12, .42); box(g, x + 2, GROUND - 60, 8, 10, .97); box(g, x, GROUND - 64, 12, 5, hair); box(g, x, GROUND - 60, 3, 9, hair); };
+    for (const [x, v, h] of [[634, .1, .1], [656, .3, .06], [672, .06, .35], [694, .2, .06], [712, .08, .08]]) inside(x, v, h); // stuck in the café, looking at the rain
     inside(1596, .06, .06); if (S.mum) inside(1560, .42, .3); // Tova behind the counter, and her mum
-    { const x = Math.round(1536 - S.left); if (x > -90 && x < cols) { box(g, x, GROUND - 34, 80, 18, .16); box(g, x, GROUND - 35, 80, 2, .95); g.fillStyle = LIME; for (const i of [6, 14, 50]) g.fillRect(x + i, GROUND - 41, 5, 6); box(g, x - 4, GROUND - 16, 88, 4, .8); } }
+    { const x = Math.round(1536 - S.left); if (x > -90 && x < cols) { box(g, x, GROUND - 34, 80, 18, .16); box(g, x, GROUND - 35, 80, 2, .95);  box(g, x - 4, GROUND - 16, 88, 4, .8); } }
     // the tram comes, waits, and goes
     if (!still) { if (tramX < -330) { tramWait -= dt; if (tramWait < 0) { tramX = -329; tramWait = 5; } } else if (tramX > 78 && tramX < 84 && tramWait > 0) tramWait -= dt; else { tramX += f * (tramX < 84 ? Math.max(.25, (84 - tramX) / 60) : Math.min(4, (tramX - 80) / 26 + .2)); if (tramX > 520) { tramX = -400; tramWait = 7; } } } else tramX = 82;
     const inFront = () => { const x = Math.round(tramX - S.left); if (x > -340 && x < cols && tramX > -330 && tramX < 520) { const a = tramX > 390 ? Math.max(0, 1 - (tramX - 390) / 130) : 1; g.globalAlpha = a; g.drawImage(car, x, GROUND - 88); g.globalAlpha = 1; } };
     inFront();
     for (const p of S.crowd) { if (p.sp && !still) { p.x += p.sp * p.dir * f; if (p.x < p.range[0]) p.dir = 1; if (p.x > p.range[1]) p.dir = -1; } draw(p, t); }
     if (S.flow && !still) { // the page's numbers, as people on the street
-      flowT -= dt; if (flowT < 0 && S.walkers.length < 46) { flowT = 1 / S.flow.rate * rnd(.6, 1.4); S.walkers.push({ flow: true, x: Math.max(1120, S.left - 40), k: Math.floor(rnd(0, KINDS)), open: true, dir: 1, sp: rnd(1.1, 1.6), y: rnd(2, 8), sees: R() < S.flow.see, clicks: R() < S.flow.click, buys: R() < S.flow.buy }); }
+      flowT -= dt; if (flowT < 0 && S.walkers.length < 46) { flowT = 1 / S.flow.rate * rnd(.6, 1.4); S.walkers.push({ flow: true, x: Math.max(1120, S.left - 40), k: Math.floor(rnd(0, KINDS)), open: false, dir: 1, sp: rnd(1.1, 1.6), y: rnd(2, 8), sees: R() < S.flow.see, clicks: R() < S.flow.click, buys: R() < S.flow.buy }); }
     }
     for (const p of S.walkers) {
       if (p.gone) continue; if (p.wait > 0) { p.wait -= dt; continue; }
-      if (p.hold > 0) { p.hold -= dt; if (p.inside) { if (p.hold <= 0) { p.inside = false; p.cup = p.buys; p.done = true; p.dir = R() < .6 ? 1 : -1; } continue; } const sp = p.sp; p.sp = 0; draw(p, t); p.sp = sp; if (p.hold <= 0) { if (p.clicks) { p.dir = -1; p.toDoor = true; } else p.done = true; } continue; }
+      if (p.hold > 0) { p.hold -= dt; if (p.inside) { if (p.hold <= 0) { p.inside = false; p.lent = p.open = p.buys; p.done = true; p.dir = R() < .6 ? 1 : -1; } continue; } const sp = p.sp; p.sp = 0; draw(p, t); p.sp = sp; if (p.hold <= 0) { if (p.clicks) { p.dir = -1; p.toDoor = true; } else p.done = true; } continue; }
       p.x += p.sp * p.dir * f; draw(p, t);
       if (p.flow) {
         if (!p.done && p.sees && !p.toDoor && p.x >= 1566) { p.x = 1566; p.hold = 1; }
         if (p.toDoor && !p.done && p.x <= DOOR) { p.x = DOOR; p.hold = 1.2; p.inside = true; }
         if (p.x > WORLD + 30 || p.done && p.x < S.left - 60) p.gone = true; continue;
       }
-      if (p.dir > 0 && p.x >= DOOR && !p.cup) { p.cup = true; p.dir = p.back; p.sp = rnd(1, 1.4); p.x = DOOR; S.onArrive && S.onArrive(); }
-      if (p.cup && (p.x > WORLD + 20 || p.x < DOOR - 420)) p.gone = true;
+      if (p.dir > 0 && p.x >= DOOR && !p.lent) { p.lent = p.open = true; p.dir = p.back; p.sp = rnd(1, 1.4); p.x = DOOR; S.onArrive && S.onArrive(); }
+      if (p.lent && (p.x > WORLD + 20 || p.x < DOOR - 420)) p.gone = true;
     }
     if (S.walkers.length > 60) S.walkers = S.walkers.filter(p => !p.gone); else if (S.flow) S.walkers = S.walkers.filter(p => !p.gone);
     // rain
@@ -301,5 +312,5 @@ export function start(canvas, still) {
 }
 
 export function week(S, from, n, days, trip) { // n people leave a place and walk to the shop
-  S.walkers = Array.from({ length: n }, (_, i) => ({ x: from - 40 + rnd(0, 80), k: Math.floor(rnd(0, KINDS)), open: true, dir: 1, back: R() < .5 ? 1 : -1, sp: (DOOR - from) / (trip * 60) * rnd(.92, 1.12), wait: i / n * days, drip: false, y: rnd(1, 7) }));
+  S.walkers = Array.from({ length: n }, (_, i) => ({ x: from - 40 + rnd(0, 80), k: Math.floor(rnd(0, KINDS)), open: false, dir: 1, back: R() < .5 ? 1 : -1, sp: (DOOR - from) / (trip * 60) * rnd(.92, 1.12), wait: i / n * days, y: rnd(1, 7) }));
 }
