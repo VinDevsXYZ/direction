@@ -53,9 +53,9 @@ function one() {
     const fr = el('div', 'frame', '<div class="white"><div class="row hd"><span>People who</span><span></span><span>Now</span><span>If she fixed only this</span></div></div><aside class="wov"><div class="note"><span>Right now her page sells</span><strong></strong></div></aside>'), tb = fr.firstChild; fr.lastChild.prepend(pic('cup', 170, 190)); b.append(fr);
     const parts = E.STEPS.map(s => {
       const many = s.id === 'search', c = el('div', 'row', `<span class="nm">${s.name}</span><span class="bar"><i class="fill"></i>${many ? TICKS.map(k => `<em style="--p:${toPos(k) / 100}">${n(k)}</em>`).join('') : ''}<input type="range" min="${many ? 0 : 1}" max="100" step="${many ? .1 : 1}" aria-label="${s.name}"></span><span class="now"><b></b> <small>${many ? 'a month' : 'in 100'}</small></span><span class="then"></span>`);
-      const r = c.querySelector('input'), set = () => { r.value = many ? toPos(st.v.search) : st.v[s.id]; }; set();
-      r.oninput = () => { st.v[s.id] = many ? tidy(fromPos(+r.value)) : +r.value; ask(); };
-      tb.append(c); return { s, c, r, set, fill: c.querySelector('.bar'), now: c.querySelector('b'), then: c.querySelector('.then') };
+      const r = c.querySelector('input'), fill = c.querySelector('.bar'), grow = () => fill.style.setProperty('--v', (r.value - r.min) / (100 - r.min)), set = () => { r.value = many ? toPos(st.v.search) : st.v[s.id]; }; set();
+      r.oninput = () => { grow(); st.v[s.id] = many ? tidy(fromPos(+r.value)) : +r.value; ask(); };
+      tb.append(c); return { s, c, r, set, grow, now: c.querySelector('b'), then: c.querySelector('.then') };
     });
     tb.append(el('p', 'tip', 'Drag any bar and watch the street. The place where they stop will move.'));
     const next = btn('Go and find them ' + ARROW, two), back = btn('Put her numbers back', () => { st.v = { ...E.TOVA }; parts.forEach(p => p.set()); paint(); }, 1); btns(b, back, next);
@@ -65,7 +65,7 @@ function one() {
       const f = E.findBlock(st.v), w = E.headline(st.v);
       if (was !== w.h) { h.textContent = w.h; sub.textContent = w.p; if (was) { t.classList.remove('sw'); void t.offsetWidth; t.classList.add('sw'); } parts.forEach(p => p.c.classList.toggle('on', !w.none && p.s.id === f.block)); was = w.h; }
       parts.forEach((p, i) => {
-        const v = st.v[p.s.id], many = p.s.id === 'search'; p.fill.style.setProperty('--v', many ? p.r.value / 100 : (v - 1) / 99);
+        const v = st.v[p.s.id], many = p.s.id === 'search'; p.grow();
         if (many) p.c.querySelectorAll('em').forEach(q => { q.style.opacity = +q.style.getPropertyValue('--p') > p.r.value / 100 + .09 ? 1 : 0; }); p.now.textContent = n(v); p.then.textContent = per(f.steps[i].then); p.r.setAttribute('aria-valuetext', many ? `${n(v)} people a month` : `${v} in 100`);
       });
       sold.textContent = per(f.now); next.hidden = w !== E.WORDS.search; back.hidden = Object.keys(E.TOVA).every(k => st.v[k] === E.TOVA[k]);
