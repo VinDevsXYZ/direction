@@ -21,6 +21,7 @@ COPY fruit /usr/share/nginx/html/fruit
 COPY leak /usr/share/nginx/html/leak
 COPY rain /usr/share/nginx/html/rain
 COPY fridge /usr/share/nginx/html/fridge
+COPY box /usr/share/nginx/html/box
 COPY life /usr/share/nginx/html/life
 COPY img /usr/share/nginx/html/img
 COPY fonts /usr/share/nginx/html/fonts
