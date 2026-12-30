@@ -12,7 +12,7 @@ header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:f
 h1{font-weight:700;font-size:40px;line-height:44px;letter-spacing:-.03em;text-wrap:balance}header p{color:var(--soft);margin-top:8px;max-width:56ch;text-wrap:pretty}
 .up{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:1px solid var(--ink);border-radius:24px;font-weight:600;white-space:nowrap}.up:hover{background:#f3f3f3}.up input{position:absolute;opacity:0;width:1px;height:1px}.up:focus-within{outline:3px solid #8fd3ab;outline-offset:2px}
 .left{position:sticky;top:24px}
-.stage{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#d4d4d4;touch-action:pan-y}.stage canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#d4d4d4 url(a/scene.webp) 50% 45%/cover;touch-action:pan-y}.stage canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .25s}.stage.in canvas.gl{opacity:1}.tag:empty{display:none}
 .stage.over{box-shadow:0 0 0 3px var(--g)}
 .ar{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:rgba(23,23,23,.62);color:#fff;display:grid;place-items:center}.ar:hover{background:var(--ink)}.ar svg{width:20px;height:20px}#pv{left:16px}#nx{right:16px}
 .tag{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:20px;padding:8px 16px;font-weight:600;font-variant-numeric:tabular-nums;max-width:calc(100% - 32px)}
@@ -139,8 +139,8 @@ async function take(f){if(!f)return;$('ut').textContent='Opening it';try{let im;
     F=read(im,1);if(F.lost)F.to=swapTo(F.lost.c);cache={};fix={edge:0,words:0,sharp:0,colour:0};copy=start();TH6=[];$('ut').textContent='Try another one';ui()}catch(e){$('ut').textContent='That file didn’t open. Try a PDF, JPG or PNG';console.warn(e)}}
 $('f').onchange=e=>{take(e.target.files[0]);e.target.value=''};for(const t of['dragover','dragleave','drop'])document.addEventListener(t,e=>{e.preventDefault();st.classList.toggle('over',t=='dragover');if(t=='drop')take(e.dataTransfer.files[0])});
 const start=()=>{let b=0,m=0;for(let i=0;i<1000;i++){const[x,y]=CUT[i],e=(x>.3)+(y<-.75&&y>-1.15)*2+(x>.55);if(e>m){m=e;b=i}}return b};
-const im=u=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src=u});
+const im=(u,t=0)=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=()=>t<4?setTimeout(()=>im(u.split('?')[0]+'?'+(t+1),t+1).then(y,n),600*(t+1)):n(u);i.src=u});
 const[sc,ids,fl]=await Promise.all([im('a/scene.webp'),im('a/ids.webp'),im('a/flyer.webp')]);
-prog();up('scene',sc,0);up('ids',ids,1);F=read(fl,0);{const l=mk(420,596),g=cx(l);g.imageSmoothingQuality='high';g.drawImage(F.hi,0,0,420,596);F.lo=mk(TW,TH);const q=cx(F.lo,{willReadFrequently:true});q.imageSmoothingQuality='high';q.drawImage(l,0,0,TW,TH);F.dpi=DPI(420);F.px=420}
-if(F.lost)F.to=swapTo(F.lost.c);copy=start();ready=1;ui();new ResizeObserver(draw).observe($('gl'));window.__=()=>({F,fix,good:good(),need:need(),copy,CUT});
+if(!gl)throw(st.style.backgroundImage='url(a/share.jpg)');prog();up('scene',sc,0);up('ids',ids,1);F=read(fl,0);{const l=mk(420,596),g=cx(l);g.imageSmoothingQuality='high';g.drawImage(F.hi,0,0,420,596);F.lo=mk(TW,TH);const q=cx(F.lo,{willReadFrequently:true});q.imageSmoothingQuality='high';q.drawImage(l,0,0,TW,TH);F.dpi=DPI(420);F.px=420}
+if(F.lost)F.to=swapTo(F.lost.c);copy=start();ready=1;ui();st.classList.add('in');new ResizeObserver(draw).observe($('gl'));window.__=()=>({F,fix,good:good(),need:need(),copy,CUT});
 </script></body></html>
