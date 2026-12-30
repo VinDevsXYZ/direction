@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The rack’s taken - a concept by Ahmed Alshafee</title><meta name="description" content="Tap what’s in use at the gym and the rest of your workout moves around it."><meta name="robots" content="noindex"><meta property="og:title" content="The rack’s taken"><meta property="og:description" content="Tap what’s in use and the rest of your workout moves around it."><meta property="og:image" content="https://direction.vindevs.xyz/rack/share.jpg"><meta name="theme-color" content="#ffffff">
+<link rel="preload" as="image" href="a/free.webp?v=2" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="inter.woff2" crossorigin>
+<style>
+[hidden]{display:none!important}
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#111318;--mut:#565c66;--line:#e3e6ea;--blue:#007aff;--deep:#0060cc;--tint:#eaf3ff;--soft:#f5f6f8}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{font:500 17px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:12px}
+.w{max-width:1360px;margin:0 auto;padding:34px 40px 60px}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 432px;gap:20px 48px;align-items:start}
+h1{font-size:clamp(38px,4.3vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.s{margin-top:12px;font-size:19px;color:var(--mut);max-width:34em}
+  .fl{position:relative;margin:0 -6px;aspect-ratio:2000/1152;user-select:none}
+.fl img{position:absolute;display:block;pointer-events:none}.fl .b{inset:0;width:100%;height:100%}
+.tw{opacity:0;transform:translateY(-10px);transition:opacity .22s,transform .32s cubic-bezier(.3,1.3,.5,1)}.tw.on{opacity:1;transform:none}
+.ol{opacity:0;transition:opacity .16s}.ol.on{opacity:1}.hv{opacity:.45}
+.hit{position:absolute;border-radius:18px}
+.ask{margin-top:2px;min-height:76px;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.ask p{font-size:19px;font-weight:650;letter-spacing:-.01em;flex:1 1 250px}
+.ask .n{display:flex;gap:8px}
+.n button{min-width:60px;height:60px;border-radius:16px;background:var(--soft);font-weight:700;font-size:20px;transition:background .15s,color .15s,transform .1s}.n button:active,.go:active{transform:scale(.97)}
+.n button[aria-pressed=true]{background:var(--ink);color:#fff}.n .f{padding:0 20px;font-size:17px}
+.ch{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.ch button{min-height:66px;border-radius:14px;border:2px solid var(--line);padding:8px 10px;text-align:left;line-height:1.2;font-weight:650;font-size:16px;transition:border-color .15s,background .15s}
+.ch span{display:block;font-weight:500;color:var(--mut);margin-top:3px}
+.ch .on{background:var(--ink);border-color:var(--ink);color:#fff}.ch .on span{color:#c9ced6}.ch .sel{border-color:var(--blue)}
+.p{background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px 26px 22px;box-shadow:0 1px 2px rgba(20,30,50,.05),0 18px 44px -20px rgba(20,30,50,.22)}
+.h2{font-size:29px;line-height:1.14;letter-spacing:-.025em;font-weight:780;min-height:3.42em;text-wrap:balance;font-feature-settings:normal}
+.dn{display:flex;gap:10px;margin:14px 0 8px}.dn div{flex:1;background:var(--soft);border-radius:14px;padding:11px 14px;color:var(--mut);line-height:1.25;font-size:16px}.dn b{display:block;font-feature-settings:normal;font-size:25px;letter-spacing:-.02em;color:var(--ink);font-weight:760}.dn .me{background:var(--tint);color:#23476f}.dn .me b{color:var(--deep)}
+ol{list-style:none;padding:0;position:relative}
+li{display:grid;grid-template-columns:62px 1fr auto;gap:4px 10px;align-items:center;min-height:55px;padding:6px 0;border-top:1px solid var(--line);background:#fff}li:first-child{border-top:0}
+li time{color:var(--mut);font-weight:600}li b{font-weight:680;font-size:18px;letter-spacing:-.01em;display:block;line-height:1.2}li i{font-style:normal;color:var(--mut);font-size:16px;line-height:1.25;display:block}
+li .t{font-size:16px;font-weight:650;color:var(--deep);background:var(--tint);border-radius:9px;padding:4px 9px;white-space:nowrap}
+li.wt{min-height:44px;color:var(--mut)}li.wt b{font-weight:600;font-size:17px}li.ok b,li.ok time,li.ok i{color:#8a9099}li.ok .t{background:none;color:#8a9099;padding-right:2px}
+.go{width:100%;min-height:64px;border-radius:32px;background:var(--blue);color:#fff;font-size:20px;font-weight:720;letter-spacing:-.01em;margin-top:10px;transition:background .15s}.go:hover{background:#006fe8}
+.x{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px 48px;border-top:1px solid var(--line);margin-top:44px;padding-top:28px;font-size:17px;color:var(--mut)}.x b{color:var(--ink);display:block;font-weight:700;margin-bottom:4px}
+.by{margin-top:30px;color:var(--mut);font-size:16px}.by a{color:var(--deep);display:inline-block;padding:12px 0;font-weight:600}
+@media(max-width:1180px){.g{grid-template-columns:minmax(0,1fr) 380px;gap:16px 28px}.w{padding:26px 24px 50px}.ch{grid-template-columns:repeat(3,1fr)}.p{padding:22px 20px}.h2{font-size:26px}}
+@media(max-width:860px){.w{padding:20px 16px 40px}.g{display:block}h1{font-size:40px}.s{font-size:18px;margin-top:8px}.fl{margin:4px -12px 0}.ch{grid-template-columns:repeat(3,1fr)}.ch button{font-size:16px;padding:8px}.ask{min-height:118px}.ask p{flex-basis:100%;font-size:18px}.ask .n{width:100%}.n button{flex:1;min-width:0}.n .f{flex:1.9;padding:0 6px}.p{margin-top:16px;border-radius:24px;padding:20px 18px}.h2{font-size:25px}.x{grid-template-columns:1fr;margin-top:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main class="w"><div class="g"><section><h1>The rack’s taken.</h1><p class="s">It’s six o’clock and everyone’s here. Tap what’s in use, and the rest of your workout moves around it.</p>
+<div class="fl" id="fl"><img class="b" src="a/free.webp?v=2" alt="A gym floor from above: squat rack, lat pulldown, leg press, bench press, cable row and dumbbells" width="2000" height="1152"></div>
+<div class="ask" id="ask" aria-live="polite"></div><div class="ch" id="ch"></div></section>
+<aside class="p"><p class="h2" id="hd" aria-live="polite"></p><div class="dn"><div class="me"><b id="mine"></b>this way</div><div><b id="wait"></b>if you just wait</div></div><ol id="ol"></ol><button class="go" id="go"></button></aside></div>
+<div class="x"><p><b>It moves things before it swaps them</b>It tries every order first. A different exercise only comes in when no order gets you out on time.</p><p><b>Heavy lifts stay early</b>Squat and bench are hardest when you’re tired, so it keeps them near the start whenever it can.</p><p><b>One guess I had to make</b>I counted three minutes a set for everyone. An app that already logs your rest would use your own number.</p></div>
+<p class="by">A concept by Ahmed Alshafee - <a href="https://portfolio.vindevs.xyz">see more of my work</a></p></main>
+<script>
+const $=q=>document.querySelector(q),G={"st":{"rack":{"t":[16.85,25.087,13.65,30.208],"o":[10.15,3.472,22.7,50.174],"h":[9.85,3.299,23.25,50.781]},"pulldown":{"t":[44.9,16.406,12.35,32.899],"o":[42.85,3.299,12.15,43.056],"h":[42.55,3.125,12.7,43.663]},"legpress":{"t":[64.1,26.389,11.6,24.132],"o":[64.8,15.451,21.05,33.681],"h":[64.5,15.278,21.6,34.288]},"bench":{"t":[14.25,55.903,13.15,31.684],"o":[10.35,50.087,21.35,35.851],"h":[10.05,49.913,21.9,36.458]},"row":{"t":[49.0,65.972,10.5,17.882],"o":[38.2,41.059,22.85,41.667],"h":[37.9,40.885,23.4,42.274]},"dumbbells":{"t":[74.75,68.837,13.35,17.622],"o":[70.3,51.042,19.3,32.812],"h":[70.0,50.868,19.85,33.42]}}};
+const ST={rack:'Squat rack',pulldown:'Lat pulldown',legpress:'Leg press',bench:'Bench press',row:'Cable row',dumbbells:'Dumbbells'},THE={rack:'the rack',pulldown:'the pulldown',legpress:'the leg press',bench:'the bench',row:'the cable row',dumbbells:'the dumbbells'},FREE={rack:'rack’s',pulldown:'pulldown’s',legpress:'leg press is',bench:'bench is',row:'row’s',dumbbells:'dumbbells are'};
+const EX=[{n:'Squat',o:[['Squat','rack'],['Leg press','legpress'],['Goblet squat','dumbbells']],h:1},{n:'Bench press',o:[['Bench press','bench'],['Dumbbell bench press','dumbbells']],h:1},{n:'Cable row',o:[['Cable row','row'],['Dumbbell row','dumbbells']]},{n:'Lat pulldown',o:[['Lat pulldown','pulldown'],['Pull-ups','rack']]},{n:'Dumbbell press',o:[['Dumbbell press','dumbbells'],['Barbell press','rack']]}];
+const SET=3,DUR=10,T0=18*60+4;let now,busy,done,left,sel,plan;
+const clock=m=>`${m/60|0}:${String(m%60).padStart(2,'0')}`,low=s=>s[0].toLowerCase()+s.slice(1);
+function run(order,opt){let t=now,w=0;const s=[];for(const e of order){const [n,st]=EX[e].o[opt[e]||0],a=Math.max(t,busy[st]||0);if(a>t)w+=a-t;s.push({e,n,st,at:a,gap:a-t,sw:opt[e]||0});t=a+DUR}return{s,end:t,w}}
+function solve(){let best=null,bc=1e9;const L=left.length,opt={};
+  const tryAll=(ord,inv)=>{const rec=(i)=>{if(i===L){const r=run(ord,opt);let c=r.w+inv*.6;for(const e of ord)if(opt[e])c+=6+opt[e];ord.forEach((e,k)=>{if(EX[e].h&&k+done.length>2)c+=4});if(c<bc-1e-9){bc=c;best=r}return}
+    const e=left[i];for(let k=0;k<EX[e].o.length;k++){opt[e]=k;rec(i+1)}opt[e]=0};rec(0)};
+  const perm=(a,rest,inv)=>{if(!rest.length)return tryAll(a,inv);rest.forEach((e,i)=>perm([...a,e],rest.filter((_,j)=>j!==i),inv+i))};perm([],left,0);return best}
+function say(){const s=plan.s;if(!s.length)return `That’s all five. Done at ${clock(now)}.`;const f=s[0],sw=s.filter(x=>x.sw),nat=left[0];
+  if(f.gap)return `Everything you need is busy. ${THE[f.st][0].toUpperCase()+THE[f.st].slice(1)} ${f.st==='dumbbells'?'free':'frees'} up first, in ${f.gap} minutes.`;
+  let a=(f.e!==nat||f.sw)?`${f.n} first.`:`Go ahead with ${low(f.n)}.`;const o=s.find(x=>x.e===nat);
+  const rs=sw.filter(x=>x!==f);if(f.sw)a=`${f.n} first, instead of ${low(EX[f.e].n)}.`;
+  if(rs.length)a+=` ${rs.map(x=>`${x.n} instead of ${low(EX[x.e].n)}`).join(', and ').replace(/^./,c=>c.toUpperCase())}.`;
+  else if(o!==f&&busy[o.st]>now&&!f.sw)a+=` ${o.n} at ${clock(o.at)}, when the ${FREE[o.st]} free.`;
+  else if(!f.sw&&o===f&&!Object.values(busy).some(b=>b>now))a='Nothing’s in your way. Go in order.';else if(!f.sw&&o===f)a='Go in order. They’ll be done by the time you get there.';return a}
+const fl=$('#fl'),els={};
+for(const [k,g] of Object.entries(G.st)){const mk=(c,b,src)=>{const i=new Image;i.className=c;i.alt='';i.src=src;i.style.cssText=`left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%`;fl.append(i);return i};
+  const ol=mk('ol',g.o,`a/o-${k}.webp?v=2`),tw=mk('tw',g.t,`a/t-${k}.webp?v=2`),h=document.createElement('button');h.className='hit';h.style.cssText=`left:${g.h[0]}%;top:${g.h[1]}%;width:${g.h[2]}%;height:${g.h[3]}%`;h.setAttribute('aria-label',ST[k]);h.tabIndex=-1;h.onclick=()=>tap(k);h.onpointerenter=e=>{if(e.pointerType==='mouse')ol.classList.add('hv')};h.onpointerleave=()=>ol.classList.remove('hv');fl.append(h);
+  const c=document.createElement('button');c.onclick=()=>tap(k);$('#ch').append(c);els[k]={ol,tw,c}}
+function tap(k){if(!(busy[k]>now)){busy[k]=now+3*SET}sel=k;draw()}
+function ask(){const a=$('#ask');if(!sel){a.innerHTML='<p>Tap anything someone’s using.</p>';return}const n=busy[sel]>now?Math.ceil((busy[sel]-now)/SET):0;
+  a.innerHTML=`<p>How many sets left on ${THE[sel]}?</p><div class="n">${[1,2,3,4].map(i=>`<button data-n="${i}" aria-pressed="${n===i}" aria-label="${i} ${i>1?'sets':'set'}">${i}</button>`).join('')}<button class="f" data-n="0" aria-pressed="${n===0}">It’s free</button></div>`;
+  a.querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=+b.dataset.n;busy[sel]=v?now+v*SET:0;draw();$('#ask').querySelector(`[data-n="${v}"]`).focus({preventScroll:true})})}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(){plan=left.length?solve():{s:[],end:now,w:0};const base=run(left,{});ask();
+  for(const k in els){const b=busy[k]>now,m=b?Math.ceil((busy[k]-now)/SET):0,e=els[k];e.tw.classList.toggle('on',b);e.ol.classList.toggle('on',sel===k);e.c.className=(b?'on ':'')+(sel===k?'sel':'');e.c.innerHTML=`${ST[k]}<span>${b?`${m} ${m>1?'sets':'set'} left`:'Free'}</span>`}
+  $('#hd').textContent=say();$('#mine').textContent=clock(plan.end);$('#wait').textContent=clock(base.end);
+  const ol=$('#ol'),old={};[...ol.children].forEach(l=>old[l.dataset.k]=l.getBoundingClientRect().top);
+  ol.innerHTML=done.map(d=>`<li class="ok" data-k="${d.e}"><time>${clock(d.at)}</time><b>${d.n}</b><span class="t">Done</span></li>`).join('')+plan.s.map(x=>(x.gap?`<li class="wt" data-k="w${x.e}"><time>${clock(x.at-x.gap)}</time><b>Wait ${x.gap} ${x.gap>1?'minutes':'minute'}</b></li>`:'')+`<li data-k="${x.e}"><time>${clock(x.at)}</time><span><b>${x.n}</b><i>${x.sw?`instead of ${low(EX[x.e].n)}`:'3 sets'}</i></span>${x.sw?'<span class="t">Swapped</span>':''}</li>`).join('');
+  if(!still)[...ol.children].forEach(l=>{const p=old[l.dataset.k],q=l.getBoundingClientRect().top;if(p==null)l.animate([{opacity:0},{opacity:1}],{duration:260});else if(Math.abs(p-q)>1)l.animate([{transform:`translateY(${p-q}px)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.25,.9,.3,1)'})});
+  $('#go').textContent=plan.s.length?`Done with ${low(plan.s[0].n)}`:'Start again'}
+$('#go').onclick=()=>{if(!plan.s.length)return reset();const x=plan.s[0];done.push(x);left=left.filter(e=>e!==x.e);now=x.at+DUR;if(sel&&!(busy[sel]>now))sel=null;draw()};
+function reset(){now=T0;busy={rack:T0+3*SET};done=[];left=[0,1,2,3,4];sel='rack';draw()}
+reset();
+</script></body></html>
