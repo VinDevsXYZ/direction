@@ -58,7 +58,7 @@ def mix(m,c):
     global C;C=C*(1-m[...,None])+np.asarray(c)*m[...,None]
 sm=lambda a,b,x:np.clip((x-a)/(b-a),0,1)**2*(3-2*np.clip((x-a)/(b-a),0,1))
 C[:]=lin(92,104,58);mix(sm(.35,.7,nz),lin(116,118,72));mix(sm(.45,.7,nf)*.6,lin(76,92,50))
-mix(sm(150,330,alt+(nz-.5)*160),lin(132,126,84));rock=sm(.62,1.0,slope+(nf-.5)*.35);strata=.5+.5*np.sin(H*.42+nz*14);mix(rock,lin(126,120,112));C*= (1-rock*.35*strata)[...,None];C*=(1-rock*.3*(nf<.45))[...,None]
+mix(sm(150,330,alt+(nz-.5)*160),lin(132,126,84));rock=sm(.62,1.0,slope+(nf-.5)*.35);strata=(.5+.5*np.sin(H*.17+nz*26+nf*3))*(.3+.7*(fbm(N,22,3,160)>.52));mix(rock,lin(126,120,112));C*= (1-rock*.17*strata)[...,None];C*=(1-rock*.3*(nf<.45))[...,None]
 snow=sm(395,470,alt+(nz-.5)*170-slope*70);mix(snow,lin(232,236,242))
 # fields by the river
 fm=(DR>16)&(DR<175)&(slope<.16)&(alt<60);fi=np.floor(ZN*17+np.sin(XN*9)*.3)+31*np.floor(XN*13);fr=(np.sin(fi*127.1)*43758.5453)%1
