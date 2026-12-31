@@ -24,6 +24,7 @@ COPY fridge /usr/share/nginx/html/fridge
 COPY box /usr/share/nginx/html/box
 COPY word /usr/share/nginx/html/word
 COPY rack /usr/share/nginx/html/rack
+COPY start /usr/share/nginx/html/start
 COPY life /usr/share/nginx/html/life
 COPY img /usr/share/nginx/html/img
 COPY fonts /usr/share/nginx/html/fonts
