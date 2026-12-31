@@ -26,6 +26,7 @@ COPY word /usr/share/nginx/html/word
 COPY rack /usr/share/nginx/html/rack
 COPY heavy /usr/share/nginx/html/heavy
 COPY start /usr/share/nginx/html/start
+COPY messy /usr/share/nginx/html/messy
 COPY life /usr/share/nginx/html/life
 COPY img /usr/share/nginx/html/img
 COPY fonts /usr/share/nginx/html/fonts
