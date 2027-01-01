@@ -32,6 +32,7 @@ COPY ready /usr/share/nginx/html/ready
 COPY said /usr/share/nginx/html/said
 COPY locked /usr/share/nginx/html/locked
 COPY freja /usr/share/nginx/html/freja
+COPY check /usr/share/nginx/html/check
 COPY petrol /usr/share/nginx/html/petrol
 COPY mirror /usr/share/nginx/html/mirror
 COPY desks /usr/share/nginx/html/desks
