@@ -40,6 +40,7 @@ COPY missing /usr/share/nginx/html/missing
 COPY grain /usr/share/nginx/html/grain
 COPY ridge /usr/share/nginx/html/ridge
 COPY life /usr/share/nginx/html/life
+COPY ward /usr/share/nginx/html/ward
 COPY img /usr/share/nginx/html/img
 COPY fonts /usr/share/nginx/html/fonts
 EXPOSE 80
