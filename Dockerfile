@@ -31,6 +31,7 @@ COPY inbox /usr/share/nginx/html/inbox
 COPY ready /usr/share/nginx/html/ready
 COPY said /usr/share/nginx/html/said
 COPY locked /usr/share/nginx/html/locked
+COPY freja /usr/share/nginx/html/freja
 COPY mirror /usr/share/nginx/html/mirror
 COPY desks /usr/share/nginx/html/desks
 COPY missing /usr/share/nginx/html/missing

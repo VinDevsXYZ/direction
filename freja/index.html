@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Freja found her parcel - Ahmed Alshafee</title>
+<meta name="description" content="Five messages, four places. Join the ones that come from the same person before you answer."><meta property="og:title" content="Freja found her parcel. You still paid for it three times."><meta property="og:description" content="Five messages, four places. Join the ones that come from the same person before you answer."><meta property="og:image" content="https://direction.vindevs.xyz/freja/a/share.jpg"><meta name="theme-color" content="#fff8ec">
+<link rel="icon" href="data:,"><link rel="preload" href="a/onest.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:ON;font-weight:100 900;src:url(a/onest.woff2) format("woff2");font-display:swap}
+:root{--bg:#fff8ec;--ink:#1d1a2b;--soft:#635d70;--line:#eadfca;--no:#c9302c;--yes:#0a6b4a;--one:#4a3aff}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}body{background:var(--bg);color:var(--ink);font:500 18px/26px ON,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left;-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid #2b62d9;outline-offset:3px}
+.w{max-width:1320px;margin:0 auto;padding:32px 32px 24px}
+h1{font-size:56px;line-height:60px;font-weight:750;letter-spacing:-.035em;max-width:24ch;min-height:120px;text-wrap:balance}h1 b{font-weight:750;color:var(--no)}h1.ok b{color:var(--yes)}
+.m{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:190px;margin-top:24px}.m>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.m>svg path{fill:none;stroke-width:4;stroke-linecap:round;transition:d .5s cubic-bezier(.3,.7,.2,1),stroke .3s}
+.l{display:grid;gap:12px}.c{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:2px 16px;align-items:center;background:#fff;border-radius:18px;padding:13px 18px 13px 14px;box-shadow:inset 0 0 0 2px var(--line);transition:box-shadow .25s;width:100%}.c:hover{box-shadow:inset 0 0 0 2px #cbbd9f}.c[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--one)}.c[aria-pressed=true].bad{box-shadow:inset 0 0 0 3px var(--no)}
+.ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;grid-row:1/3}.ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.c small{font-size:16px;line-height:22px;color:var(--soft)}.c small mark{background:none;color:var(--ink);font-weight:700}.c q{quotes:none;grid-column:2/4;text-wrap:pretty}.c time{font-size:16px;color:var(--soft)}
+.r{position:relative}.p{position:absolute;left:0;right:0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;transition:top .5s cubic-bezier(.3,.7,.2,1)}.f{width:52px;height:52px;border-radius:26px;background:#efe2c6;overflow:hidden}.f svg{display:block;width:52px;height:52px}.p b{display:block;font-weight:700;line-height:24px}.p span{display:block;color:var(--soft);line-height:23px;font-size:17px;text-wrap:pretty}.p .k{color:var(--no);font-weight:700}.p .g{color:var(--yes);font-weight:700}
+.b{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.b button{min-height:54px;border-radius:27px;padding:0 26px;font-weight:700;background:var(--ink);color:#fff}.b button:hover{background:#3b3650}.b #x{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+footer{margin-top:22px;color:var(--soft);font-size:16px;line-height:23px}
+@media(max-width:1120px){.m{grid-template-columns:minmax(0,1fr) 300px;gap:90px}h1{font-size:46px;line-height:50px;min-height:100px}}
+@media(max-width:800px){.w{padding:18px 16px 24px}h1{font-size:33px;line-height:37px;min-height:111px}.m{display:block;margin-top:12px}.m>svg{display:none}.l{gap:9px}.c{padding:11px 14px 11px 11px;gap:2px 12px}.r{margin-top:20px;height:auto!important;display:grid;gap:14px}.p{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="w"><h1 id="h" aria-live="polite"></h1>
+<div class="m" id="m"><svg id="s" aria-hidden="true"></svg><div class="l" id="l"></div><div class="r" id="r"></div></div>
+<div class="b"><button id="go">Join the ones that match</button><button id="x" hidden>Start again</button></div>
+<footer>A concept by Ahmed Alshafee. Tap a message to join it to the others. The shop and both Frejas are made up.</footer></div>
+<script>
+const $=i=>document.getElementById(i),I={mail:['#c2552d','<path d="M3 6h20v14H3zM3 7l10 8 10-8"/>'],insta:['#a5309b','<rect x="4" y="4" width="18" height="18" rx="5"/><circle cx="13" cy="13" r="4.500"/><path d="M18.500 7.500v.01"/>'],phone:['#2a5bd7','<path d="M8 4l3 5-2.500 2.500c1 2.500 3.500 5 6 6L17 15l5 3c0 3-2 4.500-4.500 4C10 20.500 5.500 16 4 8.500 3.500 6 5 4 8 4z"/>'],sms:['#0a7d57','<path d="M4 5h18v13H12l-5 4v-4H4z"/>']};
+// where it came from, who it says it is, the clue, what it says, what gets sent if nobody looks at the rest
+const M=[['mail','Freja Lund','Order 4471','08:12','My parcel says delivered. There’s nothing here.','pay','Gets her money back'],
+['insta','freja.lund','Same name as order 4471','08:40','hey my jacket never came??','pay','Gets a new jacket'],
+['phone','A number ending in 82','The number on order 4471','09:05','Hi, I’m calling about a blue jacket that didn’t turn up.','pay','Gets her money back again'],
+['mail','Freja Holm','Order 4502','09:14','Hi! Where’s my order? Love, Freja','','Hears that it comes tomorrow'],
+['sms','A number ending in 82','The number on order 4471','09:20','Found it! The neighbour had it all along. Sorry!','fixed','Gets a thumbs up']];
+const P=449,OTHER=3;let on=new Set(),clue=false;
+const face=h=>`<div class="f"><svg viewBox="0 0 52 52"><path d="M11 40V23c0-9 7-15 15-15s15 6 15 15v17z" fill="${h}"/><path d="M7 54c0-10 8-14 19-14s19 4 19 14z" fill="${h=='#5b3420'?'#2f5fd0':'#7c8798'}"/><path d="M22 34h8v7c-2 3-6 3-8 0z" fill="#e5b894"/><path d="M17 24c0 16 18 16 18 0 0-3-1-6-3-7-4 3-10 3-13 2-1 1-2 3-2 5z" fill="#f4d3b4"/></svg></div>`;
+$('l').innerHTML=M.map((m,i)=>`<button class="c" data-i="${i}"><span class="ic" style="background:${I[m[0]][0]}"><svg viewBox="0 0 26 26">${I[m[0]][1]}</svg></span><small></small><time>${m[3]}</time><q>${m[4]}</q></button>`).join('');
+const C=[...document.querySelectorAll('.c')],kr=n=>n.toLocaleString('en-GB')+' kr';
+function draw(){const g=[...on].sort(),wrong=g.length>1&&g.includes(OTHER),one=g.length>1,fixed=g.some(i=>M[i][5]=='fixed');
+  const ppl=[];if(one)ppl.push({ids:g,t:wrong?'Two Frejas, one answer':'Freja Lund',s:wrong?'Freja Holm now knows about a stranger’s jacket.':fixed?'Gets one answer: glad the neighbour had it.':'Gets one answer, and her money back once.',c:wrong?'k':fixed?'g':'k',n:fixed?0:P});
+  M.forEach((m,i)=>{if(one&&on.has(i))return;ppl.push({ids:[i],t:m[1],s:m[6]+'.',n:m[5]=='pay'?P:0,c:'k',o:i==OTHER})});
+  const cost=ppl.reduce((t,p)=>t+p.n,0),pays=ppl.filter(p=>p.n).length,done=one&&!wrong&&g.length==M.length-1;
+  $('h').className=done?'ok':'';$('h').innerHTML=wrong?'You just told <b>a stranger</b> about Freja’s parcel':done?'Freja found her parcel. <b>You paid nothing.</b>':pays?`Freja found her parcel. You still paid for it <b>${['','once','twice','three times'][pays]}</b>.`:'Freja found her parcel. Somebody’s still answering her twice.';
+  C.forEach((b,i)=>{b.setAttribute('aria-pressed',on.has(i));b.classList.toggle('bad',wrong&&i==OTHER);b.querySelector('small').innerHTML=clue||on.has(i)?`${M[i][1]} - <mark>${M[i][2]}</mark>`:M[i][1]});
+  $('r').innerHTML=ppl.map(p=>`<div class="p">${face(p.o?'#c9a25a':'#5b3420')}<div><b>${p.t}</b><span>${p.s}</span>${p.n?`<span class="k">${kr(p.n)}</span>`:p.ids.length>1&&!wrong?'<span class="g">0 kr</span>':''}</div></div>`).join('');
+  $('x').hidden=!on.size;$('go').hidden=done;last=ppl;lay()}
+let last=[];
+function lay(){const B=$('m').getBoundingClientRect(),el=[...$('r').children];if(innerWidth<=800){return}
+  const mid=i=>{const b=C[i].getBoundingClientRect();return b.top-B.top+b.height/2},H=$('l').offsetHeight;$('r').style.height=H+'px';
+  const o=last.map((p,k)=>({p,e:el[k],h:el[k].offsetHeight,y:p.ids.reduce((t,i)=>t+mid(i),0)/p.ids.length})).sort((a,b)=>a.y-b.y);
+  for(let n=0;n<60;n++)for(let k=1;k<o.length;k++){const d=(o[k-1].h+o[k].h)/2+14-(o[k].y-o[k-1].y);if(d>0){o[k-1].y-=d/2;o[k].y+=d/2}}
+  let s='';const x1=$('l').offsetWidth+8,x2=B.width-$('r').offsetWidth-12,cx=(x1+x2)/2;const wr=on.has(OTHER)&&on.size>1;
+  o.forEach(q=>{q.e.style.top=q.y-q.h/2+'px';q.p.ids.forEach(i=>{const col=q.p.ids.length>1?(wr&&i==OTHER?'#c9302c':'#4a3aff'):'#d9ccb2';s+=`<path stroke="${col}" d="M${x1} ${mid(i)}C${cx} ${mid(i)} ${cx} ${q.y} ${x2} ${q.y}"/>`})});
+  $('s').innerHTML=s}
+$('l').onclick=e=>{const b=e.target.closest('.c');if(!b)return;const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);draw()};
+let T;$('go').onclick=()=>{clearInterval(T);clue=true;on.delete(OTHER);draw();T=setInterval(()=>{const i=M.findIndex((m,i)=>i!=OTHER&&!on.has(i));if(i<0)return clearInterval(T);on.add(i);draw()},520)};
+$('x').onclick=()=>{clearInterval(T);on.clear();clue=false;draw();$('go').focus()};
+draw();addEventListener('resize',lay);document.fonts&&document.fonts.ready.then(lay);
+</script></body></html>
