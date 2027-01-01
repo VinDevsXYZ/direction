@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Who gets locked out? - Ahmed Alshafee</title>
+<meta name="description" content="One safety rule, twelve companies. See who can’t work on Monday before you turn it on."><meta property="og:title" content="Who gets locked out?"><meta property="og:description" content="One safety rule, twelve companies. See who can’t work on Monday before you turn it on."><meta property="og:image" content="https://direction.vindevs.xyz/locked/a/share.jpg"><meta name="theme-color" content="#e9efe9">
+<link rel="icon" href="data:,"><link rel="preload" href="a/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:SG;font-weight:400 900;src:url(a/schibsted.woff2) format("woff2");font-display:swap}
+:root{--bg:#e9efe9;--ink:#12241c;--soft:#4b5f55;--dot:#a9bcb0;--no:#cf3a14;--yes:#12241c;--line:#c8d4cb}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}body{background:var(--bg);color:var(--ink);font:500 18px/26px SG,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid #2b62d9;outline-offset:2px}
+.w{max-width:1360px;margin:0 auto;padding:32px 32px 24px}
+.ru{display:flex;gap:8px;flex-wrap:wrap}.ru button{min-height:48px;padding:0 20px;border-radius:24px;font-weight:650;background:#d8e2da}.ru button:hover{background:#cbd8ce}.ru button[aria-pressed=true]{background:var(--ink);color:#fff}
+h1{font-size:60px;line-height:62px;font-weight:800;letter-spacing:-.035em;margin-top:20px;max-width:27ch;min-height:124px;text-wrap:balance}h1 b{font-weight:800;color:var(--no);white-space:nowrap}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:52px;margin-top:26px;align-items:start}
+.co{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px}.co div{border-top:2px solid var(--line);padding-top:10px;transition:border-color .3s}.co .hit{border-color:var(--no)}.co p{font-weight:650;line-height:22px;font-size:17px}
+.ds{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.ds i{width:13px;height:13px;border-radius:7px;background:var(--dot);transition:background .35s,transform .35s}.ds i.x{background:var(--no);transform:scale(1.28)}.ds i.ok{background:var(--yes)}
+.li{display:grid;gap:10px}.v{background:#fff;border-radius:14px;padding:14px 16px 14px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.v b{font-weight:700;display:block}.v span{color:var(--soft);display:block;text-wrap:pretty}.v button{min-height:46px;border-radius:23px;background:var(--no);color:#fff;font-weight:700;padding:0 18px;justify-self:start}.v button:hover{background:#ac2d0d}.v.d{background:none;box-shadow:inset 0 0 0 2px var(--line)}.v.d button{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.go{min-height:58px;border-radius:29px;font-weight:700;font-size:19px;background:var(--ink);color:#fff;margin-top:4px}.go:disabled{background:#cdd8cf;color:#54665c;cursor:default}.go:not(:disabled):hover{background:#2b443a}
+footer{margin-top:26px;color:var(--soft);font-size:16px;line-height:23px}
+@media(max-width:1120px){.main{grid-template-columns:minmax(0,1fr) 370px;gap:32px}.co{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:48px;line-height:51px;min-height:102px}}
+@media(max-width:800px){.w{padding:16px 16px 24px}.ru{gap:6px}.ru button{padding:0 15px;font-size:17px}h1{font-size:35px;line-height:38px;min-height:114px;margin-top:14px}.main{display:flex;flex-direction:column-reverse;align-items:stretch;gap:24px;margin-top:12px}.co{gap:16px 20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="w"><div class="ru" id="ru" role="group" aria-label="The rule"></div><h1 id="h" aria-live="polite"></h1>
+<div class="main"><div class="co" id="co"></div><div class="li" id="li"></div></div>
+<footer>A concept by Ahmed Alshafee. Each dot is a person. The companies are made up.</footer></div>
+<script>
+const $=i=>document.getElementById(i);
+const CO=[['Hollins Dental',18],['Marsh Accountants',34],['Bright Nursery',22],['Peel Joinery',15],['Fern Vets',27],['Oakway Lettings',19],['Tully Roofing',12],['North Quay Hotel',46],['Sable Legal',25],['Green Lane Farm',9],['Dunn Transport',38],['Kite Print',16]];
+// company, how many people, what happens, why, what fixes it
+const R=[['Ask for a code at sign-in',[[0,4,'The front desk at Hollins Dental','Four people share one computer, and the code goes to a phone that one of them took home.','Give the desk a key'],[1,1,'Gary at Marsh Accountants','He scans the post all day. The scanner signs in to email it, and it can’t type a code.','Give the scanner its own way in'],[2,1,'Denise at Bright Nursery','Phones stay in a locker while the children are there.','Send Denise a key'],[3,1,'The owner of Peel Joinery','He changed his number in May. The code still goes to the old one.','Change the number']]],
+['Work computers only',[[8,1,'The bookkeeper at Sable Legal','She comes on Tuesdays with her own laptop.','Lend her a laptop'],[4,3,'The night vets at Fern Vets','They check blood results from home at two in the morning.','Let them read results, nothing else'],[7,2,'Reception at North Quay Hotel','They check guests in on a tablet nobody ever registered.','Register the tablet']]],
+['Block sign-ins from abroad',[[10,5,'Five drivers at Dunn Transport','They’re in Calais, Ghent and Lille this week.','Allow France and Belgium'],[5,1,'The owner of Oakway Lettings','She’s in Spain until the 14th and signs every contract.','Allow her until the 14th'],[11,1,'The designer at Kite Print','He lives in Porto. He always has.','Allow Portugal for him']]]];
+let r=0,done=new Set(),on=false;
+$('co').innerHTML=CO.map(c=>`<div><p>${c[0]}</p><span class="ds">${'<i></i>'.repeat(c[1])}</span></div>`).join('');
+$('ru').innerHTML=R.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('');
+function draw(){const V=R[r][1],left=V.reduce((t,v,i)=>t+(done.has(i)?0:v[1]),0);
+  [...$('ru').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==r));
+  $('h').innerHTML=on?'It’s on, and nobody noticed':left?`Turn it on tonight and <b>${left} ${left>1?'people':'person'}</b> can’t work on Monday`:'Now you can turn it on';
+  [...$('co').children].forEach((d,c)=>{const i=V.findIndex(v=>v[0]==c),n=i<0?0:V[i][1];d.className=n&&!done.has(i)?'hit':'';d.querySelectorAll('i').forEach((e,k)=>e.className=on?'ok':k<n?(done.has(i)?'ok':'x'):'')});
+  $('li').innerHTML=V.map((v,i)=>`<div class="v ${done.has(i)?'d':''}"><div><b>${v[2]}</b><span>${v[3]}</span></div><button data-i="${i}" ${on?'hidden':''}>${done.has(i)?'Undo':v[4]}</button></div>`).join('')+`<button class="go" id="go" ${left?'disabled':''}>${on?'Turn it off':'Turn it on for all twelve'}</button>`}
+$('ru').onclick=e=>{const b=e.target.closest('button');if(b){r=+b.dataset.i;done.clear();on=false;draw()}};
+$('li').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='go')on=!on;else{const i=+b.dataset.i;done.has(i)?done.delete(i):done.add(i)}const k=b.id?'#go':`[data-i="${b.dataset.i}"]`;draw();$('li').querySelector(k)?.focus({preventScroll:true})};
+draw();
+</script></body></html>

@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Who actually said that? - Ahmed Alshafee</title>
+<meta name="description" content="AI read twelve interviews and wrote one finding. Move a person and watch the finding rewrite itself."><meta property="og:title" content="Who actually said that?"><meta property="og:description" content="AI read twelve interviews and wrote one finding. Move a person and watch the finding rewrite itself."><meta property="og:image" content="https://direction.vindevs.xyz/said/a/share.jpg"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,"><link rel="preload" href="a/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:NR;font-weight:200 800;src:url(a/newsreader.woff2) format("woff2");font-display:swap}@font-face{font-family:FT;font-weight:300 900;src:url(a/figtree.woff2) format("woff2");font-display:swap}
+:root{--ink:#17191c;--soft:#5b6068;--line:#dfe2e6;--cap:#0b6b57;--capl:#d3efe6;--price:#a8430b;--pricel:#ffe3cf;--neither:#555b66;--neitherl:#e9ebef}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}body{background:#fff;color:var(--ink);font:500 18px/26px FT,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid #2b62d9;outline-offset:2px}
+.w{max-width:1360px;margin:0 auto;padding:34px 32px 26px}
+.top{position:sticky;top:0;background:#fff;z-index:2;padding-bottom:20px}
+h1{font:500 64px/66px NR,Georgia,serif;letter-spacing:-.025em;text-wrap:balance;max-width:26ch;min-height:132px}h1 mark{background:none;color:var(--cap)}h1.p mark{color:var(--price)}h1.n mark{color:var(--neither)}
+.bar{display:flex;gap:4px;height:56px;margin-top:20px}.bar div{display:flex;align-items:center;padding:0 16px;border-radius:10px;font-weight:700;white-space:nowrap;overflow:hidden;transition:flex-grow .45s cubic-bezier(.3,.6,.3,1);min-width:0;flex-basis:0}.bar div.z{padding:0;flex-grow:0!important}
+.c0{background:var(--capl);color:var(--cap)}.c1{background:var(--pricel);color:var(--price)}.c2{background:var(--neitherl);color:var(--neither)}
+.was{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;margin-top:14px;color:var(--soft);min-height:48px}.was button{min-height:48px;border-radius:24px;border:2px solid var(--ink);color:var(--ink);padding:0 22px;font-weight:700}.was button:hover{background:#f1f2f4}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
+.q{border-top:2px solid var(--line);padding:16px 0 18px;display:flex;flex-direction:column}.q p{font:500 21px/29px NR,Georgia,serif;text-wrap:pretty;flex:1}.q small{display:block;font-size:16px;line-height:22px;color:var(--soft);margin-bottom:6px}.q p mark{color:inherit;background:linear-gradient(transparent 58%,var(--hl,#eee) 58%);transition:background .3s}
+.s{display:flex;gap:6px;margin-top:12px}.s button{min-height:44px;padding:0 15px;border-radius:22px;background:#f4f5f7;color:var(--soft);font-weight:600}.s button:hover{background:#e7e9ed}.s button[aria-pressed=true]{font-weight:700}.s button:nth-child(1)[aria-pressed=true]{background:var(--cap);color:#fff}.s button:nth-child(2)[aria-pressed=true]{background:var(--price);color:#fff}.s button:nth-child(3)[aria-pressed=true]{background:var(--neither);color:#fff}
+footer{margin-top:14px;color:var(--soft);font-size:16px;line-height:23px}
+@media(max-width:1080px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:50px;line-height:53px;min-height:106px}}
+@media(max-width:700px){.w{padding:0 16px 24px}.top{padding:14px 0 12px;margin:0 -16px;padding-left:16px;padding-right:16px;box-shadow:0 1px 0 var(--line)}h1{font-size:33px;line-height:36px;min-height:108px}.bar{height:46px;margin-top:10px}.bar div{padding:0 11px;font-size:16px}.was{margin-top:8px;font-size:16px;line-height:21px;flex-wrap:nowrap}.was button{flex:none;padding:0 16px}.g{display:block}.q p{font-size:20px;line-height:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="w"><div class="top"><h1 id="h" aria-live="polite"></h1><div class="bar" id="bar"><div class="c0"></div><div class="c1"></div><div class="c2"></div></div><div class="was"><span id="was"></span><button id="bt"></button></div></div>
+<div class="g" id="g"></div><footer>A concept by Ahmed Alshafee. The people and the shampoo are made up.</footer></div>
+<script>
+const $=i=>document.getElementById(i);
+// what the person said, where the AI put them, where they belong
+const Q=[['Ines, 34','The new cap [leaks in my gym bag]. Twice was enough for me.',0,0],
+['Tom, 41','I can’t open it with wet hands. [I need my teeth for it.]',0,0],
+['Farah, 29','Oh, the cap looks nice! [It went up to six pounds though], so I left it.',0,1],
+['Jules, 52','My mum has arthritis and [she can’t press the new one].',0,0],
+['Wiktor, 38','Same shampoo, new cap, and [it costs more]. Come on.',0,1],
+['Nadia, 26','[It snapped off] the first week and I never bought another.',0,0],
+['Per, 47','I saw the new cap in the shop. [I’m still using the old bottle], ask me in spring.',0,2],
+['Chloe, 31','[Half of it came out at once.] On the floor, mostly.',0,0],
+['Sam, 23','Honestly? [The one next to it was two pounds less.]',1,1],
+['Aisha, 44','With three kids in the house [I buy what’s on offer].',1,1],
+['Luca, 36','I didn’t stop. [My wife buys it now.]',2,2],
+['Marta, 58','The cap is fine, love. [It’s the smell they changed.]',0,2]];
+let at=Q.map(q=>q[2]);const N=Q.length,L=['The cap','The price','Neither'],HL=['#bfe8da','#ffd0ae','#dcdfe5'];
+const word=n=>n==N?'Everyone':n>N*.65?'Most people':n>N/2?'Just over half':n==N/2?'Half the people':n>=N/3?'Some people':n>1?'A few people':n==1?'One person':'Nobody';
+function line(a){const n=[0,1,2].map(k=>a.filter(x=>x==k).length),top=n[0]>=n[1]?0:1;if(n[0]==n[1]&&n[0])return['As many people left over the price as the cap','n',n];
+  if(!n[0]&&!n[1])return['Nobody left over the cap or the price','n',n];return[`${word(n[top])} stopped buying <mark>because of the ${top?'price':'new cap'}</mark>`,top?'p':'',n]}
+$('g').innerHTML=Q.map((q,i)=>`<div class="q"><small>${q[0]}</small><p>${q[1].replace('[','<mark>').replace(']','</mark>')}</p><div class="s" role="group" aria-label="Why ${q[0].split(',')[0]} stopped buying">${L.map((l,k)=>`<button data-i="${i}" data-k="${k}">${l}</button>`).join('')}</div></div>`).join('');
+const cards=[...document.querySelectorAll('.q')];
+function draw(){const[t,c,n]=line(at);$('h').innerHTML=t;$('h').className=c;[...$('bar').children].forEach((d,k)=>{d.style.flexGrow=n[k];d.classList.toggle('z',!n[k]);d.textContent=!n[k]?'':n[k]<2&&innerWidth<700?n[k]:n[k]+' '+['cap','price','neither'][k]});
+  cards.forEach((d,i)=>{d.style.setProperty('--hl',HL[at[i]]);d.querySelectorAll('.s button').forEach((b,k)=>b.setAttribute('aria-pressed',k==at[i]))});
+  const ai=Q.every((q,i)=>at[i]==q[2]);$('was').textContent=ai?'That’s what the AI wrote. Read them and move anyone it got wrong.':`The AI said “${line(Q.map(q=>q[2]))[0].replace(/<[^>]+>/g,'')}”.`;$('bt').textContent=ai?'Show me':'Start again'}
+$('g').onclick=e=>{const b=e.target.closest('button');if(b){clearInterval(T);at[+b.dataset.i]=+b.dataset.k;draw()}};
+let T;$('bt').onclick=()=>{clearInterval(T);if($('bt').textContent=='Start again'){at=Q.map(q=>q[2]);return draw()}
+  T=setInterval(()=>{const i=Q.findIndex((q,i)=>at[i]!=q[3]);if(i<0)return clearInterval(T);at[i]=Q[i][3];draw()},700)};
+draw();
+</script></body></html>

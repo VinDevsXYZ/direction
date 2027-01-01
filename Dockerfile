@@ -28,6 +28,9 @@ COPY heavy /usr/share/nginx/html/heavy
 COPY start /usr/share/nginx/html/start
 COPY messy /usr/share/nginx/html/messy
 COPY inbox /usr/share/nginx/html/inbox
+COPY ready /usr/share/nginx/html/ready
+COPY said /usr/share/nginx/html/said
+COPY locked /usr/share/nginx/html/locked
 COPY mirror /usr/share/nginx/html/mirror
 COPY desks /usr/share/nginx/html/desks
 COPY missing /usr/share/nginx/html/missing
