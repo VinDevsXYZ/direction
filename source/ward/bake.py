@@ -53,17 +53,19 @@ only=os.environ.get('ONLY','')
 for o in list(O.values()):pass
 def splitn(o):  # flat faces keep their own corners so that light doesn't smear round an edge
     pass
-if only in('','mesh'):
-    for k in mods:
+if only=='door':
+    D=dict(np.load('/home/claude/build/ward/mesh.npz',allow_pickle=True))
+if only in('','mesh','door'):
+    for k in (mods if only!='door' else ()):
         put('props'+str(k),O['props'+str(k)],vbake(O['props'+str(k)]))
         if k>=0:
             for p in('dress','sign'):
                 o=dress[k if p=='dress' else 's'+str(k)];put(p+str(k),o,vbake(o))
             o=dress['p'+str(k)];put('pic'+str(k),o,vbake(o))
         print('props',k,time.time()-T0,flush=True)
-    if HER:
+    if HER and only!='door':
         for n,o in zip(('scarf','stick'),HER):put(n,o,vbake(o))
-    for i,(a,b) in enumerate(chairs if not QUICK else chairs[:4]):
+    for i,(a,b) in enumerate(chairs if not QUICK and only!='door' else chairs[:4] if QUICK else []):
         la,lb=vbake(a),vbake(b)
         if i==0:put('pads',a,la);put('frame',b,lb)
         D[f'pads_l{i}']=la;D[f'frame_l{i}']=lb
@@ -73,6 +75,7 @@ if only in('','mesh'):
         gone=[o for o in bpy.data.objects if o.type in('MESH','LIGHT') and not o.name.startswith('chairx') and any(o.name==p+str(k) for k in range(e,M) for p in('floor','ceil','left','right','props','led','dress','sign','pic','sky','sun'))]+[o for i in range(e*4,28) for o in chairs[i]]
         for o in gone:o.hide_render=True
         bb=[quad('bk',(-W,e*L+2.2,0),(W,e*L+2.2,0),(W,e*L+2.2,H),(-W,e*L+2.2,H),mat('wall',(.8,.8,.76))),quad('bk2',(-W,e*L,H),(W,e*L,H),(W,e*L+2.2,H),(-W,e*L+2.2,H),mat('wall',(.8,.8,.76)))]
+        dq=quad('dq',(-.95,e*L-.03,0),(.95,e*L-.03,0),(.95,e*L-.03,2.25),(-.95,e*L-.03,2.25),mat('dq',(.3,.5,.5)));D[f'door{e}_d']=tbake(dq,256,'DIRECT',SPP);D[f'door{e}_i']=tbake(dq,96,'INDIRECT',SPP);bpy.data.objects.remove(dq)
         t=theatre(e*L)
         put(f'dframe{e}',t['dframe'],vbake(t['dframe']))
         for (a,b),c in zip(t['leaves'],'LR'):put(f'leaf{c}{e}',a,vbake(a));put(f'trim{c}{e}',b,vbake(b))

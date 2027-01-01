@@ -52,7 +52,7 @@ def theatre(y):
         cx=s*(dw/4+.0);w=dw/2-.006;vx=s*(.16);vw,vz,vh=.2,1.48,.62
         # leaf with a porthole slot, built from four blocks so that light really comes through
         x0,x1=cx-w/2,cx+w/2;g0,g1=vx+ (0 if s>0 else -vw)+s*.05,0;g1=g0+vw
-        L_=[box('d',((x0+g0)/2,y,dh/2),(g0-x0,.044,dh-.01),tl,.002),box('d',((g1+x1)/2,y,dh/2),(x1-g1,.044,dh-.01),tl,.002),box('d',((g0+g1)/2,y,(vz-vh/2)/2+.003),(vw,.044,vz-vh/2-.005),tl,.002),box('d',((g0+g1)/2,y,(vz+vh/2+dh-.005)/2),(vw,.044,dh-.005-vz-vh/2),tl,.002)]
+        L_=[box('d',((x0+g0)/2,y,dh/2),(g0-x0,.044,dh-.01),tl,0),box('d',((g1+x1)/2,y,dh/2),(x1-g1,.044,dh-.01),tl,0),box('d',((g0+g1)/2,y,(vz-vh/2)/2+.003),(vw,.044,vz-vh/2-.005),tl,0),box('d',((g0+g1)/2,y,(vz+vh/2+dh-.005)/2),(vw,.044,dh-.005-vz-vh/2),tl,0)]
         tr=[box('k',(cx,y-.0235,.17),(w-.05,.003,.3),st,.001),box('p',(s*.09 if s>0 else -.09,y-.0235,1.02),(.1,.003,.34),st,.001)]
         tr+=[box('vf',(g,y,vz),(.014,.056,vh+.02),st,.003) for g in(g0,g1)]+[box('vf',((g0+g1)/2,y,z),(vw+.014,.056,.014),st,.003) for z in(vz-vh/2,vz+vh/2)]
         ds.append((cut(join(L_,'leaf'+('L' if s<0 else 'R')),.16),join(tr,'trim'+('L' if s<0 else 'R'))))

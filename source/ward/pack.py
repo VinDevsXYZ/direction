@@ -44,6 +44,8 @@ for e in(5,7):
     group(f'dframe{e}',[f'dframe{e}'])
     for c in'LR':group(f'leaf{c}{e}',[f'leaf{c}{e}',f'trim{c}{e}'])
     d=D[f'end{e}_d']+cv2.resize(cv2.GaussianBlur(D[f'end{e}_i'],(0,0),1.5),(256,256),interpolation=cv2.INTER_CUBIC);Image.fromarray(np.round(enc(d)*255).astype('uint8')[::-1]).save(A+f'end{e}L.webp',quality=90)
+for e in(5,7):
+    d=D[f'door{e}_d']+cv2.resize(cv2.GaussianBlur(D[f'door{e}_i'],(0,0),1.5),(256,256),interpolation=cv2.INTER_CUBIC);Image.fromarray(np.round(enc(cv2.bilateralFilter(d.astype('f'),0,.25,2))*255).astype('uint8')[::-1]).save(A+f'door{e}L.webp',quality=92)
 open(A+'ward.bin','wb').write(buf);json.dump(man,open(A+'ward.json','w'),separators=(',',':'));print(len(buf))
 for t in('floor','scuff','ceil','paint','oak'):Image.open(B+f't/{t}.webp').save(A+t+'.webp',quality=84)
 # outside
