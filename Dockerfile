@@ -27,6 +27,8 @@ COPY rack /usr/share/nginx/html/rack
 COPY heavy /usr/share/nginx/html/heavy
 COPY start /usr/share/nginx/html/start
 COPY messy /usr/share/nginx/html/messy
+COPY inbox /usr/share/nginx/html/inbox
+COPY mirror /usr/share/nginx/html/mirror
 COPY desks /usr/share/nginx/html/desks
 COPY missing /usr/share/nginx/html/missing
 COPY grain /usr/share/nginx/html/grain
