@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>There was enough petrol for everyone - Ahmed Alshafee</title>
+<meta name="description" content="900 drivers, eight petrol stations and one news story. Watch a shortage appear in a town that had enough."><meta property="og:title" content="There was enough petrol for everyone"><meta property="og:description" content="900 drivers, eight petrol stations and one news story. Watch a shortage appear in a town that had enough."><meta property="og:image" content="https://direction.vindevs.xyz/petrol/a/share.jpg"><meta name="theme-color" content="#f3f5f0">
+<link rel="icon" href="data:,"><link rel="preload" href="a/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:IS;font-weight:400 700;src:url(a/instrument.woff2) format("woff2");font-display:swap}
+:root{--ink:#15211f;--soft:#54625e;--line:#cfd8d0;--hot:#d9480f}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}body{background:#f3f5f0;color:var(--ink);font:500 18px/26px IS,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid #2b62d9;outline-offset:3px}
+.w{max-width:1360px;margin:0 auto;padding:26px 32px 22px}
+h1{font-size:54px;line-height:58px;font-weight:700;letter-spacing:-.035em;min-height:58px}h1 b{font-weight:700;color:var(--hot)}
+#c{display:block;width:100%;height:480px;margin-top:18px;border-radius:20px;background:#dbe3d9}
+.b{display:grid;grid-template-columns:400px minmax(0,1fr);gap:56px;margin-top:20px;align-items:start}
+.r{display:flex;justify-content:space-between;align-items:center;min-height:60px;border-bottom:2px solid var(--line)}.st{display:flex;align-items:center;gap:4px}.st button{width:46px;height:46px;border-radius:23px;background:#e0e7df;font-size:24px;font-weight:600}.st button:hover{background:#cfdacf}.st output{min-width:74px;text-align:center;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+.sw{width:76px;height:44px;border-radius:22px;background:#c3cec5;position:relative;transition:background .2s}.sw:after{content:"";position:absolute;left:4px;top:4px;width:36px;height:36px;border-radius:18px;background:#fff;transition:transform .2s}.sw[aria-checked=true]{background:var(--ink)}.sw[aria-checked=true]:after{transform:translateX(32px)}
+.go{width:100%;min-height:54px;border-radius:27px;background:var(--ink);color:#fff;font-weight:700;margin-top:14px}.go:hover{background:#33433f}
+.ch{position:relative}.ch p{display:flex;gap:8px 24px;flex-wrap:wrap;color:var(--soft)}.ch p span:before{content:"";display:inline-block;width:22px;height:4px;border-radius:2px;background:var(--ink);margin-right:9px;vertical-align:5px}.ch p span+span:before{width:17px;height:17px;border-radius:9px;background:none;border:3px solid var(--hot);vertical-align:-3px}
+.ch svg{display:block;width:100%;height:128px;margin-top:8px;overflow:visible}.ax{display:flex;justify-content:space-between;color:var(--soft);font-size:16px;line-height:22px;margin-top:6px}
+footer{margin-top:18px;color:var(--soft);font-size:16px;line-height:23px}footer a{color:inherit}
+@media(max-width:1000px){.b{grid-template-columns:320px minmax(0,1fr);gap:32px}h1{font-size:42px;line-height:46px;min-height:92px}}
+@media(max-width:760px){.w{padding:16px 16px 22px}h1{font-size:33px;line-height:36px;min-height:72px}#c{height:430px;margin-top:10px;border-radius:14px}.b{display:block;margin-top:8px}.ch{margin-top:22px}}
+</style></head><body><div class="w"><h1 id="h" aria-live="off"></h1><canvas id="c" role="img" aria-label="A town seen from above. 900 drivers and eight petrol stations."></canvas>
+<div class="b"><div><div class="r"><span>Drivers who read the story</span><span class="st"><button id="mi" aria-label="Fewer">−</button><output id="rd"></output><button id="pl" aria-label="More">+</button></span></div><div class="r"><span id="ll">Stations stop at £30 each</span><button class="sw" id="lim" role="switch" aria-checked="false" aria-labelledby="ll"></button></div><button class="go" id="go">Run it again</button></div>
+<div class="ch"><p><span>Petrol left in this town</span><span>Britain, 2021</span></p><svg id="g" preserveAspectRatio="none" aria-hidden="true"></svg><div class="ax"><span>Thu 23 Sep</span><span>3 Oct</span><span>Wed 13 Oct</span></div></div></div>
+<footer>A concept by Ahmed Alshafee. The drivers follow a few simple rules that I set by hand. Real figures: <a href="https://www.gov.uk/government/statistics/average-road-fuel-sales-and-stock-levels">UK government fuel statistics</a>.</footer></div>
+<script>
+// A town of drivers with five simple rules. No driver knows what the others will do.
+function town(o){const N=900,S=8,USE=1/9,RATE=100/S,CAP=7.8*RATE,H=4,q=o.seed||5;let s=q*7919%2147483647||1;const R=()=>(s=s*16807%2147483647)/2147483647;
+  const st=[[196,160],[436,90],[676,175],[916,90],[1156,250],[276,405],[596,410],[916,400]].map((p,i)=>({x:p[0],y:p[1],cap:CAP,fuel:0,line:[],acc:0,dry:false}));
+  const lv=[.13,.55,.2,.24,.5,.46,.16,.3];st.forEach((t,i)=>t.fuel=CAP*lv[i]);
+  const d=[];for(let i=0;i<N;i++){const h=R()<.5,x=h?30+R()*1180:10+80*Math.floor(R()*16),y=h?40+80*Math.floor(R()*7):30+R()*500;const near=st.map((t,k)=>[Math.hypot(t.x-x,t.y-y)*(.8+R()*.4),k]).sort((a,b)=>a[0]-b[0]).map(e=>e[1]);
+    d.push({x,y,near,tank:.22+R()*.78,use:USE*(.6+R()*.8),low:.12+R()*.16,w:0,at:-1,calm:R(),out:0,cool:0})}
+  const nb=d.map(a=>d.map((b,j)=>[(a.x-b.x)**2+(a.y-b.y)**2,j]).sort((p,r)=>p[0]-r[0]).slice(1,7).map(e=>e[1]));
+  const T={d,st,day:0,step:0,sold:0,soldDay:[0],stock:[],stranded:0,dry:()=>st.filter(t=>t.fuel<.5).length,level:()=>st.reduce((a,t)=>a+t.fuel,0)/(S*CAP)};T.stock.push(T.level());
+  T.tick=()=>{const hr=(T.step%(24*H))/H,awake=hr>=6&&hr<22;T.day=T.step/(24*H);
+    if(T.step==Math.round(24*H*1.28))d.forEach(c=>{if(R()<o.read)c.w=Math.max(c.w,.5+R()*.5)});
+    if(hr==5)st.forEach(t=>{t.fuel=Math.min(CAP,t.fuel+RATE*(T.day<4?.84:1.03)*(t.fuel<CAP*.1?1.2:1))});
+    if(awake)for(let i=0;i<N;i++){const c=d[i];c.tank=Math.max(0,c.tank-c.use/(16*H));if(c.tank<=0&&!c.out){c.out=1;T.stranded++}if(c.at>=0)continue;if(c.cool>0){c.cool--;continue}
+      // sees a queue or a closed station on the way, or hears it from a neighbour
+      if(R()<.05){const t=st[c.near[0]];if(t.fuel<.5||t.line.length>5){if(R()>c.calm*.95)c.w=Math.min(1,c.w+.5)}const m=d[nb[i][Math.floor(R()*6)]];if(m.w>.6&&R()<.34*(1-c.calm))c.w=Math.min(1,c.w+.3)}
+      const want=c.low+(.86-c.low)*c.w;if(c.tank<want&&R()<(c.w>.3?.05:.08)){const k=c.near.find(k=>st[k].fuel>=.5);if(k!=null){c.at=k;st[k].line.push(i)}else c.cool=8*H}}
+    st.forEach(t=>{if(t.fuel<.5){t.line.forEach(i=>{const c=d[i];c.at=-1;c.cool=Math.floor(R()*6*H);c.w=Math.min(1,c.w+.35)});t.line=[];t.acc=0;return}
+      if(!awake)return;t.acc+=2.7/H;while(t.acc>=1&&t.line.length){t.acc--;const c=d[t.line.shift()],f=Math.min(1-c.tank,T.step>24*H*1.3&&o.limit||1,t.fuel);c.tank+=f;t.fuel-=f;T.sold+=f;T.soldDay[Math.floor(T.day)]=(T.soldDay[Math.floor(T.day)]||0)+f;c.at=-1;c.out=0;c.w*=.25;c.cool=10*H}t.acc=Math.min(t.acc,1)});
+    d.forEach(c=>{c.w*=.9975});T.step++;if(T.step%(24*H)==0)T.stock.push(T.level())};return T}
+const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d'),DAYS=['Thursday','Friday','Saturday','Sunday','Monday','Tuesday','Wednesday'];
+// share of the tanks still full at the end of the day, Great Britain. Day 0 is Thursday 23 September 2021
+const REAL=[[0,32],[1,20],[2,15],[17,37]],END=20;
+let read=30,lim=false,T,P,W,H,raf,last,port,done;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){const r=cv.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*k;cv.height=H*k;x.setTransform(k,0,0,k,0,0);port=W<640}
+const at=(a,b)=>port?[b/548*W,a/1240*H]:[a/1240*W,b/548*H];
+// a queue runs from the station up the street, then round the corner
+function slot(t,i){const rx=t.x-26,ry=Math.floor((t.y-60)/80)*80+40,n=Math.max(0,Math.floor((t.y+10-ry)/9));return i<n?at(rx,t.y+10-i*9):at(rx+(i-n)*9*(t.x>640?-1:1),ry)}
+function start(){cancelAnimationFrame(raf);T=town({read:read/100,limit:lim?.45:0,seed:11});done=false;P=T.d.map(c=>at(c.x,c.y));last=0;$('rd').textContent=read+'%';$('lim').setAttribute('aria-checked',lim);if(still){while(T.day<END+1)T.tick();draw(1);return end()}raf=requestAnimationFrame(loop)}
+let acc=0,peak=0;
+function loop(t){const dt=Math.min(.05,last?(t-last)/1000:.016);last=t;const d=T.day,sec=d<1.2?1.5:d<6?2.3:.62;acc+=dt/sec*96;while(acc>=1&&T.day<END+1){T.tick();acc--}draw(dt);if(T.day>=END+1)return end();raf=requestAnimationFrame(loop)}
+function draw(dt){x.fillStyle='#dbe3d9';x.fillRect(0,0,W,H);x.strokeStyle='#f6f8f4';x.lineCap='round';x.lineWidth=port?6:9;
+  for(let i=0;i<16;i++){const a=at(10+80*i,-20),b=at(10+80*i,580);x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()}for(let i=0;i<7;i++){const a=at(-20,40+80*i),b=at(1280,40+80*i);x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()}
+  const e=Math.min(1,dt*9),g={};T.st.forEach((s,k)=>s.line.forEach((i,n)=>g[i]=slot(s,n)));const r=port?2.1:3;
+  T.d.forEach((c,i)=>{const q=g[i]||at(c.x,c.y),p=P[i];p[0]+=(q[0]-p[0])*e;p[1]+=(q[1]-p[1])*e;x.fillStyle=c.out?'#15211f':g[i]||c.w>.3?'#e8590c':'#8ba399';x.beginPath();x.arc(p[0],p[1],g[i]?r*1.35:r,0,7);x.fill()});
+  const z=port?15:21;T.st.forEach(s=>{const[a,b]=at(s.x,s.y),f=Math.max(0,s.fuel/s.cap),dry=s.fuel<.5;x.fillStyle='#fff';x.strokeStyle=dry?'#d9480f':'#15211f';x.lineWidth=3;x.beginPath();x.roundRect(a-z,b-z,z*2,z*2,7);x.fill();x.save();x.clip();x.fillStyle=dry?'#ffd8c7':'#1f7a5a';const h=Math.max(f>0&&!dry?3:0,f*z*2);x.fillRect(a-z,dry?b-z:b+z-h,z*2,dry?z*2:h);x.restore();x.stroke();if(dry){x.beginPath();x.moveTo(a-z*.45,b-z*.45);x.lineTo(a+z*.45,b+z*.45);x.moveTo(a+z*.45,b-z*.45);x.lineTo(a-z*.45,b+z*.45);x.stroke()}});
+  words();chart()}
+function words(){const k=T.dry(),d=DAYS[Math.floor(T.day)%7],q=T.st.reduce((a,s)=>a+s.line.length,0);if(done)return;
+  $('h').innerHTML=T.day<1.28?`${d}. Nobody’s worried.`:T.day<1.5?`${d}. A news story says petrol might run out.`:k?`${d}. <b>${k} of 8 stations ${k>1?'are':'is'} empty.</b>`:q>12?`${d}. <b>${q} cars are queuing.</b>`:`${d}. The pumps are open.`}
+function chart(){const w=600,h=120,X=d=>d/END*w,Y=v=>h-v/40*h;let p='';T.stock.slice(1).forEach((v,i)=>{if(i<=END)p+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(v*100).toFixed(1)});
+  const W2=$('g').clientWidth||600;$('g').setAttribute('viewBox',`0 0 ${w} ${h}`);$('g').innerHTML=`<path d="M0 ${h}H${w}" stroke="#cfd8d0" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="${p}" fill="none" stroke="#15211f" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`+REAL.map(([d,v])=>`<ellipse cx="${X(d)}" cy="${Y(v)}" rx="${7*w/W2}" ry="${7*h/128}" fill="#f3f5f0" stroke="#d9480f" stroke-width="3" vector-effect="non-scaling-stroke"/>`).join('')}
+function end(){done=true;peak=T.peak;$('h').textContent='There was enough petrol for everyone'}
+$('mi').onclick=()=>{read=Math.max(0,read-10);start()};$('pl').onclick=()=>{read=Math.min(60,read+10);start()};$('lim').onclick=()=>{lim=!lim;start()};$('go').onclick=start;
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{size();P=T.d.map(c=>at(c.x,c.y));draw(1)},120)});
+size();start();
+</script></body></html>
